@@ -18,7 +18,7 @@ export declare class PolicyService {
         user: {
             id: string;
             email: string | undefined;
-            role: "ADMIN" | "DRE" | "ESCOLA" | "PRODUTOR" | "REPRESENTANTE" | "EXTENSIONISTA";
+            role: "DRE" | "ADMIN" | "ESCOLA" | "EXTENSIONISTA" | "PRODUTOR" | "REPRESENTANTE";
         };
         pendencias: string[];
         vinculos: {

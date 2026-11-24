@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.MapeamentoProdutoEditalDto = exports.CatalogoSolicitacaoDto = exports.AssistenciaTecnicaDto = exports.LogisticaDto = exports.DisponibilidadeDto = exports.ListagemProdutorQueryDto = exports.SazonalidadeDto = exports.SafraProducaoDto = exports.ProdutoProdutorPainelDto = exports.UnidadeProdutivaDto = void 0;
+exports.MapeamentoProdutoEditalDto = exports.CatalogoRevisaoDto = exports.CatalogoQueryDto = exports.CatalogoSolicitacaoDto = exports.AssistenciaTecnicaDto = exports.LogisticaDto = exports.DisponibilidadeDto = exports.ListagemProdutorQueryDto = exports.SazonalidadeDto = exports.SafraProducaoDto = exports.ProdutoProdutorPainelDto = exports.UnidadeProdutivaDto = void 0;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class UnidadeProdutivaDto {
@@ -520,6 +520,58 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CatalogoSolicitacaoDto.prototype, "justificativa", void 0);
+class CatalogoQueryDto {
+    busca;
+    categoria;
+    ativo;
+    pagina;
+    limite;
+}
+exports.CatalogoQueryDto = CatalogoQueryDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CatalogoQueryDto.prototype, "busca", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CatalogoQueryDto.prototype, "categoria", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsIn)(['true', 'false']),
+    __metadata("design:type", String)
+], CatalogoQueryDto.prototype, "ativo", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(1),
+    __metadata("design:type", Number)
+], CatalogoQueryDto.prototype, "pagina", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.Max)(100),
+    __metadata("design:type", Number)
+], CatalogoQueryDto.prototype, "limite", void 0);
+class CatalogoRevisaoDto {
+    status;
+    observacoes;
+}
+exports.CatalogoRevisaoDto = CatalogoRevisaoDto;
+__decorate([
+    (0, class_validator_1.IsIn)(['APROVADA', 'REJEITADA']),
+    __metadata("design:type", String)
+], CatalogoRevisaoDto.prototype, "status", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CatalogoRevisaoDto.prototype, "observacoes", void 0);
 class MapeamentoProdutoEditalDto {
     produtoProdutorId;
     produtoReferenciaId;

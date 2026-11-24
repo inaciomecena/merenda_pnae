@@ -25,11 +25,11 @@ export declare class ContratosController {
                 updatedAt: Date;
                 createdBy: string | null;
                 updatedBy: string | null;
-                deletedAt: Date | null;
                 nome: string;
-                uf: string;
                 ativo: boolean;
+                deletedAt: Date | null;
                 nomeNormalizado: string | null;
+                uf: string;
                 codigoIbge: string | null;
             } | null;
             escolas: {
@@ -45,14 +45,14 @@ export declare class ContratosController {
             } & {
                 id: string;
                 dreId: string;
+                escolaId: string;
                 createdAt: Date;
                 updatedAt: Date;
                 createdBy: string | null;
                 updatedBy: string | null;
-                escolaId: string;
+                ativo: boolean;
                 vigenciaInicio: Date;
                 vigenciaFim: Date | null;
-                ativo: boolean;
             })[];
         };
         propostas: {
@@ -126,23 +126,23 @@ export declare class ContratosController {
     listarDocumentos(id: string, req: Request): Promise<{
         arquivoPath: undefined;
         assinaturaDigital: boolean;
+        contratoId: string;
         id: string;
+        versao: number;
         createdAt: Date;
         createdBy: string | null;
-        titulo: string;
-        observacao: string | null;
-        versao: number;
         tipo: import(".prisma/client").$Enums.TipoDocumentoContrato;
-        geradoEm: Date | null;
-        geradoPor: string | null;
+        titulo: string;
         arquivoNome: string | null;
         mimeType: string | null;
-        hashSha256: string | null;
-        contratoId: string;
-        aditivoId: string | null;
         tamanhoBytes: number | null;
+        hashSha256: string | null;
         formalizado: boolean;
         origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaContrato | null;
+        geradoEm: Date | null;
+        geradoPor: string | null;
+        observacao: string | null;
+        aditivoId: string | null;
     }[]>;
     anexar(id: string, arquivo: Express.Multer.File, dto: AnexoDocumentoDto, req: Request): Promise<{
         id: string;
@@ -188,8 +188,8 @@ export declare class ContratosController {
     criarAditivo(id: string, dto: CreateAditivoDto, req: Request): Promise<{
         itens: {
             id: string;
-            aditivoId: string;
             contratoItemId: string;
+            aditivoId: string;
             quantidadeAnterior: import("@prisma/client/runtime/library").Decimal;
             quantidadeNova: import("@prisma/client/runtime/library").Decimal;
             valorUnitarioAnterior: import("@prisma/client/runtime/library").Decimal;
@@ -198,21 +198,21 @@ export declare class ContratosController {
             valorTotalNovo: import("@prisma/client/runtime/library").Decimal;
         }[];
     } & {
+        contratoId: string;
         id: string;
         status: import(".prisma/client").$Enums.StatusAditivoContrato;
-        responsavelId: string | null;
+        justificativa: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
         deletedAt: Date | null;
-        data: Date | null;
-        justificativa: string;
         tipo: import(".prisma/client").$Enums.TipoAditivoContrato;
+        data: Date | null;
         vigenciaInicio: Date | null;
         vigenciaFim: Date | null;
+        responsavelId: string | null;
         numeroSequencial: number;
-        contratoId: string;
         tipoOutro: string | null;
         valorAlteracao: import("@prisma/client/runtime/library").Decimal;
         formalizadoEm: Date | null;

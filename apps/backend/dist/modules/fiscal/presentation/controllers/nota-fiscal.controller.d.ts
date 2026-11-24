@@ -51,23 +51,23 @@ export declare class NotaFiscalController {
     }>;
     findOne(id: string, req: Request): Promise<import("../../application/services/fiscal-presenter").NotaFiscalDetail>;
     conciliar(id: string, req: Request): Promise<{
-        id: string;
+        contratoId: string;
         numero: string;
-        status: import(".prisma/client").$Enums.StatusNotaFiscal;
+        id: string;
         observacoes: string | null;
+        status: import(".prisma/client").$Enums.StatusNotaFiscal;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
         deletedAt: Date | null;
-        valorTotal: import("@prisma/client/runtime/library").Decimal;
-        dataRecebimento: Date;
-        contratoId: string;
         fornecedorId: string;
+        valorTotal: import("@prisma/client/runtime/library").Decimal;
         serie: string | null;
         modelo: string | null;
         chaveAcesso: string | null;
         dataEmissao: Date;
+        dataRecebimento: Date;
         cnpjEmitente: string | null;
         cpfEmitente: string | null;
         documentoDestinatario: string | null;

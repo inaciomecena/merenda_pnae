@@ -11,10 +11,10 @@ export declare class UsersService {
     }): Promise<{
         items: {
             id: string;
-            municipioId: string | null;
-            name: string;
             escolaId: string | null;
+            municipioId: string | null;
             active: boolean;
+            name: string;
             email: string;
             role: import(".prisma/client").$Enums.Role;
         }[];
@@ -25,33 +25,33 @@ export declare class UsersService {
     }>;
     create(body: any): Promise<{
         id: string;
-        municipioId: string | null;
-        name: string;
         escolaId: string | null;
+        municipioId: string | null;
         active: boolean;
+        name: string;
         email: string;
         role: import(".prisma/client").$Enums.Role;
     }>;
     update(id: string, body: any, actor?: AuthenticatedUser): Promise<{
         id: string;
-        municipioId: string | null;
-        name: string;
         escolaId: string | null;
+        municipioId: string | null;
         active: boolean;
+        name: string;
         email: string;
         role: import(".prisma/client").$Enums.Role;
     }>;
     remove(id: string, actor?: AuthenticatedUser): Promise<{
         id: string;
-        municipioId: string | null;
+        escolaId: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        name: string;
-        escolaId: string | null;
         deletedAt: Date | null;
+        municipioId: string | null;
         active: boolean;
+        name: string;
         email: string;
         passwordHash: string;
         role: import(".prisma/client").$Enums.Role;

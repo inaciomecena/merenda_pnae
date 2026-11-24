@@ -10,11 +10,11 @@ export declare class MunicipiosController {
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             nome: string;
-            uf: string;
             ativo: boolean;
+            deletedAt: Date | null;
             nomeNormalizado: string | null;
+            uf: string;
             codigoIbge: string | null;
         }[];
         total: number;
@@ -28,11 +28,11 @@ export declare class MunicipiosController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
-        uf: string;
         ativo: boolean;
+        deletedAt: Date | null;
         nomeNormalizado: string | null;
+        uf: string;
         codigoIbge: string | null;
     }>;
     create(dto: CreateMunicipioDto): Promise<{
@@ -41,11 +41,11 @@ export declare class MunicipiosController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
-        uf: string;
         ativo: boolean;
+        deletedAt: Date | null;
         nomeNormalizado: string | null;
+        uf: string;
         codigoIbge: string | null;
     }>;
     update(id: string, dto: UpdateMunicipioDto): Promise<{
@@ -54,11 +54,11 @@ export declare class MunicipiosController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
-        uf: string;
         ativo: boolean;
+        deletedAt: Date | null;
         nomeNormalizado: string | null;
+        uf: string;
         codigoIbge: string | null;
     }>;
     remove(id: string): Promise<{
@@ -67,11 +67,11 @@ export declare class MunicipiosController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
-        uf: string;
         ativo: boolean;
+        deletedAt: Date | null;
         nomeNormalizado: string | null;
+        uf: string;
         codigoIbge: string | null;
     }>;
 }

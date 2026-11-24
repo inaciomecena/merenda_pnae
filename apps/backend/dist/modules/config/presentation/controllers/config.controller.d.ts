@@ -6,8 +6,8 @@ export declare class ConfigController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        descricao: string | null;
         tipo: string;
+        descricao: string | null;
         chave: string;
         valor: string;
     }[]>;
@@ -20,8 +20,8 @@ export declare class ConfigController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        descricao: string | null;
         tipo: string;
+        descricao: string | null;
         chave: string;
         valor: string;
     }>;
@@ -34,8 +34,8 @@ export declare class ConfigController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        descricao: string | null;
         tipo: string;
+        descricao: string | null;
         chave: string;
         valor: string;
     }[]>;
@@ -43,8 +43,8 @@ export declare class ConfigController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        descricao: string | null;
         tipo: string;
+        descricao: string | null;
         chave: string;
         valor: string;
     }[]>;

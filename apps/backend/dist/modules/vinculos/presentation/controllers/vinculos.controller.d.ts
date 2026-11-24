@@ -8,8 +8,8 @@ export declare class VinculosController {
     constructor(vinculosService: VinculosService, bootstrapService: BootstrapVinculoService);
     bootstrap(dto: BootstrapVinculoDto, req: Request): Promise<{
         id: string;
-        vigenciaInicio: Date;
         ativo: boolean;
+        vigenciaInicio: Date;
         userId: string;
         funcao: import(".prisma/client").$Enums.Role;
     }>;
@@ -18,11 +18,11 @@ export declare class VinculosController {
             id: string;
             nome: string;
         } | null;
-        municipio: {
+        escola: {
             id: string;
             nome: string;
         } | null;
-        escola: {
+        municipio: {
             id: string;
             nome: string;
         } | null;
@@ -34,16 +34,16 @@ export declare class VinculosController {
     } & {
         id: string;
         dreId: string | null;
-        municipioId: string | null;
+        escolaId: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        escolaId: string | null;
+        ativo: boolean;
+        municipioId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        ativo: boolean;
         userId: string;
         funcao: import(".prisma/client").$Enums.Role;
     }>;
@@ -53,28 +53,28 @@ export declare class VinculosController {
             nome: string;
             codigo: string | null;
         } | null;
-        municipio: {
-            id: string;
-            nome: string;
-        } | null;
         escola: {
             id: string;
             nome: string;
             codigo: string | null;
         } | null;
+        municipio: {
+            id: string;
+            nome: string;
+        } | null;
     } & {
         id: string;
         dreId: string | null;
-        municipioId: string | null;
+        escolaId: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        escolaId: string | null;
+        ativo: boolean;
+        municipioId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        ativo: boolean;
         userId: string;
         funcao: import(".prisma/client").$Enums.Role;
     })[]>;
@@ -102,10 +102,10 @@ export declare class RepresentacoesController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        ativo: boolean;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        ativo: boolean;
         userId: string;
         tipoRepresentacao: string;
         permissoes: string;
@@ -126,10 +126,10 @@ export declare class RepresentacoesController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        ativo: boolean;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        ativo: boolean;
         userId: string;
         tipoRepresentacao: string;
         permissoes: string;
@@ -147,10 +147,10 @@ export declare class RepresentacoesController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        ativo: boolean;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        ativo: boolean;
         userId: string;
         tipoRepresentacao: string;
         permissoes: string;

@@ -18,11 +18,11 @@ export declare class EscolasController {
                 updatedAt: Date;
                 createdBy: string | null;
                 updatedBy: string | null;
-                deletedAt: Date | null;
                 nome: string;
-                uf: string;
                 ativo: boolean;
+                deletedAt: Date | null;
                 nomeNormalizado: string | null;
+                uf: string;
                 codigoIbge: string | null;
             };
             vinculosDRE: ({
@@ -34,29 +34,29 @@ export declare class EscolasController {
             } & {
                 id: string;
                 dreId: string;
+                escolaId: string;
                 createdAt: Date;
                 updatedAt: Date;
                 createdBy: string | null;
                 updatedBy: string | null;
-                escolaId: string;
+                ativo: boolean;
                 vigenciaInicio: Date;
                 vigenciaFim: Date | null;
-                ativo: boolean;
             })[];
         } & {
             id: string;
-            municipioId: string;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             nome: string;
+            codigo: string | null;
+            deletedAt: Date | null;
+            municipioId: string;
             endereco: string | null;
             telefone: string | null;
-            active: boolean;
-            codigo: string | null;
             responsavel: string | null;
+            active: boolean;
             restricaoAtendimento: string | null;
             localizacao: string | null;
             localidadeDiferenciada: string | null;
@@ -83,11 +83,11 @@ export declare class EscolasController {
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             nome: string;
-            uf: string;
             ativo: boolean;
+            deletedAt: Date | null;
             nomeNormalizado: string | null;
+            uf: string;
             codigoIbge: string | null;
         };
         vinculosDRE: ({
@@ -99,29 +99,29 @@ export declare class EscolasController {
         } & {
             id: string;
             dreId: string;
+            escolaId: string;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            escolaId: string;
+            ativo: boolean;
             vigenciaInicio: Date;
             vigenciaFim: Date | null;
-            ativo: boolean;
         })[];
     } & {
         id: string;
-        municipioId: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
+        codigo: string | null;
+        deletedAt: Date | null;
+        municipioId: string;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        codigo: string | null;
         responsavel: string | null;
+        active: boolean;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;
@@ -138,18 +138,18 @@ export declare class EscolasController {
     }>;
     create(dto: CreateEscolaDto): Promise<{
         id: string;
-        municipioId: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
+        codigo: string | null;
+        deletedAt: Date | null;
+        municipioId: string;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        codigo: string | null;
         responsavel: string | null;
+        active: boolean;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;
@@ -166,18 +166,18 @@ export declare class EscolasController {
     }>;
     update(id: string, dto: UpdateEscolaDto, req: Request): Promise<{
         id: string;
-        municipioId: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
+        codigo: string | null;
+        deletedAt: Date | null;
+        municipioId: string;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        codigo: string | null;
         responsavel: string | null;
+        active: boolean;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;
@@ -194,18 +194,18 @@ export declare class EscolasController {
     }>;
     remove(id: string): Promise<{
         id: string;
-        municipioId: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
         nome: string;
+        codigo: string | null;
+        deletedAt: Date | null;
+        municipioId: string;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        codigo: string | null;
         responsavel: string | null;
+        active: boolean;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;

@@ -92,6 +92,17 @@ export declare class CatalogoSolicitacaoDto {
     unidadePadrao?: string;
     justificativa?: string;
 }
+export declare class CatalogoQueryDto {
+    busca?: string;
+    categoria?: string;
+    ativo?: string;
+    pagina?: number;
+    limite?: number;
+}
+export declare class CatalogoRevisaoDto {
+    status: string;
+    observacoes?: string;
+}
 export declare class MapeamentoProdutoEditalDto {
     produtoProdutorId: string;
     produtoReferenciaId?: string;

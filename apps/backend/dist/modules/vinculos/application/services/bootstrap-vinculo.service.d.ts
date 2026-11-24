@@ -9,8 +9,8 @@ export declare class BootstrapVinculoService {
     constructor(prisma: PrismaService, audit: AuditService);
     executar(tokenInformado: string | undefined, user: AuthenticatedUser): Promise<{
         id: string;
-        vigenciaInicio: Date;
         ativo: boolean;
+        vigenciaInicio: Date;
         userId: string;
         funcao: import(".prisma/client").$Enums.Role;
     }>;

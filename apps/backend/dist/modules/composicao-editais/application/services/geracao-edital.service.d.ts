@@ -22,33 +22,20 @@ export declare class GeracaoEditalService {
         nome?: string;
         ip?: string;
     }): Promise<{
-        municipio: {
-            id: string;
-            createdAt: Date;
-            updatedAt: Date;
-            createdBy: string | null;
-            updatedBy: string | null;
-            deletedAt: Date | null;
-            nome: string;
-            uf: string;
-            ativo: boolean;
-            nomeNormalizado: string | null;
-            codigoIbge: string | null;
-        } | null;
         escola: {
             id: string;
-            municipioId: string;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             nome: string;
+            codigo: string | null;
+            deletedAt: Date | null;
+            municipioId: string;
             endereco: string | null;
             telefone: string | null;
-            active: boolean;
-            codigo: string | null;
             responsavel: string | null;
+            active: boolean;
             restricaoAtendimento: string | null;
             localizacao: string | null;
             localidadeDiferenciada: string | null;
@@ -63,23 +50,36 @@ export declare class GeracaoEditalService {
             latitude: import("@prisma/client/runtime/library").Decimal | null;
             longitude: import("@prisma/client/runtime/library").Decimal | null;
         } | null;
+        municipio: {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            createdBy: string | null;
+            updatedBy: string | null;
+            nome: string;
+            ativo: boolean;
+            deletedAt: Date | null;
+            nomeNormalizado: string | null;
+            uf: string;
+            codigoIbge: string | null;
+        } | null;
         itens: {
             id: string;
-            editalId: string;
-            status: import(".prisma/client").$Enums.StatusItemEdital;
             observacoes: string | null;
+            status: import(".prisma/client").$Enums.StatusItemEdital;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
             deletedAt: Date | null;
-            valorTotal: import("@prisma/client/runtime/library").Decimal | null;
-            especificacao: string | null;
-            quantidade: import("@prisma/client/runtime/library").Decimal | null;
+            editalId: string;
             unidade: string | null;
-            precoUnitario: import("@prisma/client/runtime/library").Decimal | null;
+            valorTotal: import("@prisma/client/runtime/library").Decimal | null;
             numeroItem: number | null;
             produtoOriginal: string;
+            especificacao: string | null;
+            quantidade: import("@prisma/client/runtime/library").Decimal | null;
+            precoUnitario: import("@prisma/client/runtime/library").Decimal | null;
             produtoReferenciaId: string | null;
             pendenteEdicao: boolean;
             importadoAutomaticamente: boolean;
@@ -87,18 +87,18 @@ export declare class GeracaoEditalService {
         escolasVinculadas: ({
             escola: {
                 id: string;
-                municipioId: string;
                 createdAt: Date;
                 updatedAt: Date;
                 createdBy: string | null;
                 updatedBy: string | null;
-                deletedAt: Date | null;
                 nome: string;
+                codigo: string | null;
+                deletedAt: Date | null;
+                municipioId: string;
                 endereco: string | null;
                 telefone: string | null;
-                active: boolean;
-                codigo: string | null;
                 responsavel: string | null;
+                active: boolean;
                 restricaoAtendimento: string | null;
                 localizacao: string | null;
                 localidadeDiferenciada: string | null;
@@ -115,14 +115,14 @@ export declare class GeracaoEditalService {
             };
         } & {
             id: string;
-            editalId: string;
-            createdAt: Date;
             escolaId: string;
+            createdAt: Date;
+            editalId: string;
         })[];
         documento: ({
             versoes: {
-                id: string;
                 numero: number;
+                id: string;
                 createdAt: Date;
                 createdBy: string | null;
                 documentoId: string;
@@ -132,18 +132,18 @@ export declare class GeracaoEditalService {
             }[];
             anexos: ({
                 templateVersao: {
-                    id: string;
                     numero: number;
+                    id: string;
                     createdAt: Date;
                     createdBy: string | null;
                     titulo: string;
-                    observacao: string | null;
                     vigenciaInicio: Date | null;
                     vigenciaFim: Date | null;
+                    observacao: string | null;
                     formato: import(".prisma/client").$Enums.FormatoTemplate;
-                    arquivoBase: string | null;
-                    conteudo: string | null;
                     templateId: string;
+                    conteudo: string | null;
+                    arquivoBase: string | null;
                 } | null;
                 template: {
                     id: string;
@@ -151,32 +151,32 @@ export declare class GeracaoEditalService {
                     updatedAt: Date;
                     createdBy: string | null;
                     updatedBy: string | null;
-                    titulo: string;
-                    descricao: string | null;
+                    ativo: boolean;
                     deletedAt: Date | null;
                     tipo: import(".prisma/client").$Enums.TipoDocumentoTemplate;
+                    titulo: string;
                     vigenciaInicio: Date | null;
                     vigenciaFim: Date | null;
-                    ativo: boolean;
+                    descricao: string | null;
+                    formato: import(".prisma/client").$Enums.FormatoTemplate;
                     versaoAtual: number;
+                    ordem: number;
+                    conteudo: string | null;
+                    arquivoBase: string | null;
                     numeroAnexo: number | null;
                     finalidade: string;
                     perfilFornecedor: string | null;
                     codigoModelo: string | null;
-                    ordem: number;
-                    formato: import(".prisma/client").$Enums.FormatoTemplate;
-                    arquivoBase: string | null;
-                    conteudo: string | null;
                 } | null;
             } & {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
+                tipo: import(".prisma/client").$Enums.TipoDocumentoTemplate;
                 titulo: string;
                 documentoId: string;
-                tipo: import(".prisma/client").$Enums.TipoDocumentoTemplate;
-                conteudoManual: string | null;
                 ordem: number;
+                conteudoManual: string | null;
                 templateId: string | null;
                 templateVersaoId: string | null;
                 incluido: boolean;
@@ -185,28 +185,28 @@ export declare class GeracaoEditalService {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
-                documentoId: string;
-                origem: string;
                 chave: string;
-                statusRevisao: string;
+                documentoId: string;
+                escopo: string;
+                origem: string;
                 valor: string | null;
                 valorExtraido: string | null;
                 confianca: string | null;
                 paginaOrigem: number | null;
                 obrigatorio: boolean;
                 sensivel: boolean;
-                escopo: string;
+                statusRevisao: string;
             }[];
             geracoes: {
                 id: string;
-                editalId: string;
                 status: import(".prisma/client").$Enums.StatusGeracaoDocumento;
                 createdAt: Date;
-                documentoId: string;
                 arquivoPath: string | null;
+                editalId: string;
                 formato: string;
-                ipAddress: string | null;
+                documentoId: string;
                 mensagem: string | null;
+                ipAddress: string | null;
                 versaoId: string | null;
                 versaoNumero: number;
                 usuarioId: string | null;
@@ -214,17 +214,18 @@ export declare class GeracaoEditalService {
             }[];
         } & {
             id: string;
-            editalId: string;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
+            editalId: string;
             arquivoFonte: string | null;
             origem: string;
+            versaoAtual: number;
+            dataRecebimento: Date | null;
             statusComposicao: import(".prisma/client").$Enums.StatusComposicaoEdital;
             processoAdministrativo: string | null;
             localRecebimento: string | null;
-            dataRecebimento: Date | null;
             horarioRecebimento: string | null;
             comissao: string | null;
             legislacaoAplicavel: string | null;
@@ -238,27 +239,26 @@ export declare class GeracaoEditalService {
             observacoesDocumento: string | null;
             importacaoId: string | null;
             conteudoManual: string | null;
-            versaoAtual: number;
             publicadoEm: Date | null;
         }) | null;
     } & {
-        id: string;
         numero: string;
-        objeto: string | null;
-        municipioId: string | null;
-        status: import(".prisma/client").$Enums.StatusEdital;
+        id: string;
+        escolaId: string | null;
         observacoes: string | null;
+        status: import(".prisma/client").$Enums.StatusEdital;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        ano: number;
+        deletedAt: Date | null;
+        municipioId: string | null;
         titulo: string;
+        objeto: string | null;
         descricao: string | null;
-        escolaId: string | null;
+        ano: number;
         arquivoFonte: string | null;
         dataPublicacao: Date | null;
-        deletedAt: Date | null;
     }>;
     private renderPacotePdf;
     arquivo(editalId: string, formato: string): Promise<{

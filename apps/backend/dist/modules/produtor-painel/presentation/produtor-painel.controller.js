@@ -280,7 +280,9 @@ let CatalogoProdutosController = class CatalogoProdutosController {
     constructor(service) {
         this.service = service;
     }
-    listar() { return this.service.catalogo(); }
+    listar(query) { return this.service.catalogo(query); }
+    solicitacoes(req) { return this.service.solicitacoesCatalogo(req.user); }
+    revisarSolicitacao(id, dto, req) { return this.service.revisarSolicitacaoCatalogo(id, dto, req.user); }
     nutricao(id) { return this.service.nutricao(id); }
     obter(id) { return this.service.catalogoItem(id); }
     solicitar(dto, req) { return this.service.solicitarCatalogo(dto, req.user); }
@@ -289,10 +291,29 @@ exports.CatalogoProdutosController = CatalogoProdutosController;
 __decorate([
     (0, common_1.Get)(),
     (0, roles_decorator_1.Roles)('ADMIN', 'EXTENSIONISTA', 'REPRESENTANTE', 'PRODUTOR', 'DRE', 'ESCOLA'),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [produtor_painel_dto_1.CatalogoQueryDto]),
     __metadata("design:returntype", void 0)
 ], CatalogoProdutosController.prototype, "listar", null);
+__decorate([
+    (0, common_1.Get)('solicitacoes'),
+    (0, roles_decorator_1.Roles)('ADMIN'),
+    __param(0, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], CatalogoProdutosController.prototype, "solicitacoes", null);
+__decorate([
+    (0, common_1.Patch)('solicitacoes/:id'),
+    (0, roles_decorator_1.Roles)('ADMIN'),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, produtor_painel_dto_1.CatalogoRevisaoDto, Object]),
+    __metadata("design:returntype", void 0)
+], CatalogoProdutosController.prototype, "revisarSolicitacao", null);
 __decorate([
     (0, common_1.Get)(':id/nutricao'),
     (0, roles_decorator_1.Roles)('ADMIN', 'EXTENSIONISTA', 'REPRESENTANTE', 'PRODUTOR', 'DRE', 'ESCOLA'),
