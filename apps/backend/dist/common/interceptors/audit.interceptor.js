@@ -11,12 +11,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuditInterceptor = void 0;
 const common_1 = require("@nestjs/common");
+const logger_service_1 = require("../logging/logger.service");
 const operators_1 = require("rxjs/operators");
 const audit_service_1 = require("../../modules/audit/application/services/audit.service");
 let AuditInterceptor = class AuditInterceptor {
     auditService;
-    constructor(auditService) {
+    logger;
+    constructor(auditService, logger) {
         this.auditService = auditService;
+        this.logger = logger;
     }
     intercept(context, next) {
         const request = context.switchToHttp().getRequest();
@@ -29,6 +32,7 @@ let AuditInterceptor = class AuditInterceptor {
                 const entity = this.extractEntity(url);
                 const action = this.extractAction(method, url);
                 if (entity && this.shouldLog(method, url)) {
+                    this.logger.info(`Audit: ${action} ${entity}`, { entityId: this.extractEntityId(url), userId: user?.id });
                     this.auditService.log({
                         userId: user?.id,
                         userName: user?.name,
@@ -133,6 +137,7 @@ let AuditInterceptor = class AuditInterceptor {
 exports.AuditInterceptor = AuditInterceptor;
 exports.AuditInterceptor = AuditInterceptor = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [audit_service_1.AuditService])
+    __metadata("design:paramtypes", [audit_service_1.AuditService,
+        logger_service_1.AppLogger])
 ], AuditInterceptor);
 //# sourceMappingURL=audit.interceptor.js.map

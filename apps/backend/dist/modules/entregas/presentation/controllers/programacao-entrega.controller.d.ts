@@ -4,17 +4,6 @@ export declare class ProgramacaoEntregaController {
     private readonly service;
     constructor(service: ProgramacaoEntregaService);
     create(dto: CreateProgramacaoEntregaDto, req: any): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        entregas: {
-            numero: string;
-            id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
-            dataEntrega: Date;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -22,26 +11,43 @@ export declare class ProgramacaoEntregaController {
         } | null;
         itens: ({
             contratoItem: {
-                produto: string;
                 unidade: string | null;
+                produto: string;
                 valorUnitario: import("@prisma/client/runtime/library").Decimal;
             };
         } & {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             produto: string;
-            programacaoId: string;
-            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
-            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
-            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
             quantidadeReservada: import("@prisma/client/runtime/library").Decimal;
+            programacaoId: string;
             contratoItemId: string;
             unidadeMedida: string | null;
+            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
+            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
+            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        entregas: {
+            id: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            numero: string;
+            dataEntrega: Date;
+        }[];
+        contrato: {
+            status: import(".prisma/client").$Enums.StatusContrato;
+            objeto: string | null;
+            numero: string;
+            exercicio: number;
+        };
         fornecedor: {
             id: string;
             nome: string;
@@ -52,26 +58,20 @@ export declare class ProgramacaoEntregaController {
             nome: string;
             codigo: string | null;
         };
-        contrato: {
-            numero: string;
-            exercicio: number;
-            status: import(".prisma/client").$Enums.StatusContrato;
-            objeto: string | null;
-        };
     } & {
-        contratoId: string;
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-        versao: number;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
+        observacoes: string | null;
+        dreId: string;
+        versao: number;
+        contratoId: string;
         fornecedorId: string;
         unidadeEscolarId: string;
         dataPrevista: Date;
@@ -84,38 +84,38 @@ export declare class ProgramacaoEntregaController {
     }>;
     findAll(contratoId?: string, fornecedorId?: string, unidadeEscolarId?: string, dreId?: string, municipioId?: string, status?: string, dataInicio?: string, dataFim?: string, produto?: string, page?: string, limit?: string, req?: any): Promise<{
         items: ({
-            dre: {
-                nome: string;
-            };
             itens: {
                 produto: string;
-                quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
                 unidadeMedida: string | null;
+                quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
             }[];
-            fornecedor: {
-                nome: string;
-            };
-            unidadeEscolar: {
+            dre: {
                 nome: string;
             };
             contrato: {
                 numero: string;
                 exercicio: number;
             };
+            fornecedor: {
+                nome: string;
+            };
+            unidadeEscolar: {
+                nome: string;
+            };
         } & {
-            contratoId: string;
-            numero: string;
             id: string;
-            dreId: string;
-            observacoes: string | null;
             status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-            versao: number;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
+            numero: string;
             municipioId: string | null;
+            observacoes: string | null;
+            dreId: string;
+            versao: number;
+            contratoId: string;
             fornecedorId: string;
             unidadeEscolarId: string;
             dataPrevista: Date;
@@ -132,17 +132,6 @@ export declare class ProgramacaoEntregaController {
         totalPages: number;
     }>;
     findById(id: string, req: any): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        entregas: {
-            numero: string;
-            id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
-            dataEntrega: Date;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -150,26 +139,43 @@ export declare class ProgramacaoEntregaController {
         } | null;
         itens: ({
             contratoItem: {
-                produto: string;
                 unidade: string | null;
+                produto: string;
                 valorUnitario: import("@prisma/client/runtime/library").Decimal;
             };
         } & {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             produto: string;
-            programacaoId: string;
-            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
-            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
-            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
             quantidadeReservada: import("@prisma/client/runtime/library").Decimal;
+            programacaoId: string;
             contratoItemId: string;
             unidadeMedida: string | null;
+            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
+            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
+            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        entregas: {
+            id: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            numero: string;
+            dataEntrega: Date;
+        }[];
+        contrato: {
+            status: import(".prisma/client").$Enums.StatusContrato;
+            objeto: string | null;
+            numero: string;
+            exercicio: number;
+        };
         fornecedor: {
             id: string;
             nome: string;
@@ -180,26 +186,20 @@ export declare class ProgramacaoEntregaController {
             nome: string;
             codigo: string | null;
         };
-        contrato: {
-            numero: string;
-            exercicio: number;
-            status: import(".prisma/client").$Enums.StatusContrato;
-            objeto: string | null;
-        };
     } & {
-        contratoId: string;
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-        versao: number;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
+        observacoes: string | null;
+        dreId: string;
+        versao: number;
+        contratoId: string;
         fornecedorId: string;
         unidadeEscolarId: string;
         dataPrevista: Date;
@@ -212,9 +212,9 @@ export declare class ProgramacaoEntregaController {
     }>;
     calendario(mes: string, req: any): Promise<{
         items: {
-            numero: string;
             id: string;
             status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
+            numero: string;
             fornecedor: {
                 nome: string;
             };
@@ -235,17 +235,6 @@ export declare class ProgramacaoEntregaController {
         newValues: string | null;
     }[]>;
     update(id: string, dto: UpdateProgramacaoEntregaDto, req: any): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        entregas: {
-            numero: string;
-            id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
-            dataEntrega: Date;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -253,26 +242,43 @@ export declare class ProgramacaoEntregaController {
         } | null;
         itens: ({
             contratoItem: {
-                produto: string;
                 unidade: string | null;
+                produto: string;
                 valorUnitario: import("@prisma/client/runtime/library").Decimal;
             };
         } & {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             produto: string;
-            programacaoId: string;
-            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
-            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
-            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
             quantidadeReservada: import("@prisma/client/runtime/library").Decimal;
+            programacaoId: string;
             contratoItemId: string;
             unidadeMedida: string | null;
+            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
+            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
+            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        entregas: {
+            id: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            numero: string;
+            dataEntrega: Date;
+        }[];
+        contrato: {
+            status: import(".prisma/client").$Enums.StatusContrato;
+            objeto: string | null;
+            numero: string;
+            exercicio: number;
+        };
         fornecedor: {
             id: string;
             nome: string;
@@ -283,26 +289,20 @@ export declare class ProgramacaoEntregaController {
             nome: string;
             codigo: string | null;
         };
-        contrato: {
-            numero: string;
-            exercicio: number;
-            status: import(".prisma/client").$Enums.StatusContrato;
-            objeto: string | null;
-        };
     } & {
-        contratoId: string;
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-        versao: number;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
+        observacoes: string | null;
+        dreId: string;
+        versao: number;
+        contratoId: string;
         fornecedorId: string;
         unidadeEscolarId: string;
         dataPrevista: Date;
@@ -315,17 +315,6 @@ export declare class ProgramacaoEntregaController {
     }>;
     confirmar(id: string, dto: ConfirmarProgramacaoDto, req: any): Promise<any>;
     cancelar(id: string, dto: CancelarProgramacaoDto, req: any): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        entregas: {
-            numero: string;
-            id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
-            dataEntrega: Date;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -333,26 +322,43 @@ export declare class ProgramacaoEntregaController {
         } | null;
         itens: ({
             contratoItem: {
-                produto: string;
                 unidade: string | null;
+                produto: string;
                 valorUnitario: import("@prisma/client/runtime/library").Decimal;
             };
         } & {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             produto: string;
-            programacaoId: string;
-            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
-            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
-            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
             quantidadeReservada: import("@prisma/client/runtime/library").Decimal;
+            programacaoId: string;
             contratoItemId: string;
             unidadeMedida: string | null;
+            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
+            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
+            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        entregas: {
+            id: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            numero: string;
+            dataEntrega: Date;
+        }[];
+        contrato: {
+            status: import(".prisma/client").$Enums.StatusContrato;
+            objeto: string | null;
+            numero: string;
+            exercicio: number;
+        };
         fornecedor: {
             id: string;
             nome: string;
@@ -363,26 +369,20 @@ export declare class ProgramacaoEntregaController {
             nome: string;
             codigo: string | null;
         };
-        contrato: {
-            numero: string;
-            exercicio: number;
-            status: import(".prisma/client").$Enums.StatusContrato;
-            objeto: string | null;
-        };
     } & {
-        contratoId: string;
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-        versao: number;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
+        observacoes: string | null;
+        dreId: string;
+        versao: number;
+        contratoId: string;
         fornecedorId: string;
         unidadeEscolarId: string;
         dataPrevista: Date;
@@ -394,17 +394,6 @@ export declare class ProgramacaoEntregaController {
         motivoCancelamento: string | null;
     }>;
     transicionar(id: string, dto: TransicaoProgramacaoDto, req: any): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        entregas: {
-            numero: string;
-            id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
-            dataEntrega: Date;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -412,26 +401,43 @@ export declare class ProgramacaoEntregaController {
         } | null;
         itens: ({
             contratoItem: {
-                produto: string;
                 unidade: string | null;
+                produto: string;
                 valorUnitario: import("@prisma/client/runtime/library").Decimal;
             };
         } & {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
             produto: string;
-            programacaoId: string;
-            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
-            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
-            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
             quantidadeReservada: import("@prisma/client/runtime/library").Decimal;
+            programacaoId: string;
             contratoItemId: string;
             unidadeMedida: string | null;
+            quantidadeProgramada: import("@prisma/client/runtime/library").Decimal;
+            valorUnitarioContratual: import("@prisma/client/runtime/library").Decimal;
+            valorTotalPrevisto: import("@prisma/client/runtime/library").Decimal;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        entregas: {
+            id: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            numero: string;
+            dataEntrega: Date;
+        }[];
+        contrato: {
+            status: import(".prisma/client").$Enums.StatusContrato;
+            objeto: string | null;
+            numero: string;
+            exercicio: number;
+        };
         fornecedor: {
             id: string;
             nome: string;
@@ -442,26 +448,20 @@ export declare class ProgramacaoEntregaController {
             nome: string;
             codigo: string | null;
         };
-        contrato: {
-            numero: string;
-            exercicio: number;
-            status: import(".prisma/client").$Enums.StatusContrato;
-            objeto: string | null;
-        };
     } & {
-        contratoId: string;
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-        versao: number;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
+        observacoes: string | null;
+        dreId: string;
+        versao: number;
+        contratoId: string;
         fornecedorId: string;
         unidadeEscolarId: string;
         dataPrevista: Date;

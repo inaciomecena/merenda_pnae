@@ -35,8 +35,8 @@ import { OportunidadesPnaeModule } from './modules/oportunidades-pnae/oportunida
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 100,
+      ttl: Number(process.env.RATE_LIMIT_TTL_MS) || 60000,
+      limit: Number(process.env.RATE_LIMIT_MAX) || 100,
     }]),
     PrismaModule,
     AuthModule,

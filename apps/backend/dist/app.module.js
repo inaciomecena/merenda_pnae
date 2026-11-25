@@ -47,8 +47,8 @@ exports.AppModule = AppModule = __decorate([
         imports: [
             config_1.ConfigModule.forRoot({ isGlobal: true }),
             throttler_1.ThrottlerModule.forRoot([{
-                    ttl: 60000,
-                    limit: 100,
+                    ttl: Number(process.env.RATE_LIMIT_TTL_MS) || 60000,
+                    limit: Number(process.env.RATE_LIMIT_MAX) || 100,
                 }]),
             prisma_module_1.PrismaModule,
             auth_module_1.AuthModule,

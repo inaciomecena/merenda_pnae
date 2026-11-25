@@ -90,18 +90,17 @@ export declare class NotaFiscalService {
     update(id: string, dto: AtualizarNotaFiscalDto, user: AuthenticatedUser): Promise<import("./fiscal-presenter").NotaFiscalDetail>;
     transicionar(id: string, para: StatusNotaFiscal, motivo: string | undefined, userId: string, userRole: string): Promise<import("./fiscal-presenter").NotaFiscalDetail>;
     conciliar(id: string, user: AuthenticatedUser): Promise<{
-        contratoId: string;
-        numero: string;
         id: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusNotaFiscal;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
-        fornecedorId: string;
+        numero: string;
+        observacoes: string | null;
         valorTotal: Prisma.Decimal;
+        contratoId: string;
         serie: string | null;
         modelo: string | null;
         chaveAcesso: string | null;
@@ -115,6 +114,7 @@ export declare class NotaFiscalService {
         valorFrete: Prisma.Decimal;
         valorOutrasDespesas: Prisma.Decimal;
         resultadoConciliacao: import(".prisma/client").$Enums.ResultadoConciliacaoFiscal | null;
+        fornecedorId: string;
         xmlDocumentoId: string | null;
         pdfDocumentoId: string | null;
     }>;

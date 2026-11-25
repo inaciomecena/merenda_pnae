@@ -1,0 +1,165 @@
+{
+  "results": [
+    {
+      "tela": "Login (tela exibida)",
+      "status": "OK",
+      "detalhe": "inputs=2"
+    },
+    {
+      "tela": "Login (autenticação)",
+      "status": "OK",
+      "detalhe": "http://localhost:5175/dashboard"
+    },
+    {
+      "tela": "Tela dashboard",
+      "status": "OK",
+      "detalhe": "heading=\"Painel administrativo\""
+    },
+    {
+      "tela": "Tela editais",
+      "status": "OK",
+      "detalhe": "heading=\"Editais\""
+    },
+    {
+      "tela": "Tela importacoes",
+      "status": "OK",
+      "detalhe": "heading=\"Lista de Importações\""
+    },
+    {
+      "tela": "Tela importacoes/importar",
+      "status": "OK",
+      "detalhe": "heading=\"Importar Edital\""
+    },
+    {
+      "tela": "Tela escolas",
+      "status": "OK",
+      "detalhe": "heading=\"Escolas\""
+    },
+    {
+      "tela": "Tela municipios",
+      "status": "OK",
+      "detalhe": "heading=\"Municípios\""
+    },
+    {
+      "tela": "Tela produtores",
+      "status": "OK",
+      "detalhe": "heading=\"Produtores\""
+    },
+    {
+      "tela": "Tela produtos-referencia",
+      "status": "OK",
+      "detalhe": "heading=\"Produtos dos editais de referência\""
+    },
+    {
+      "tela": "Tela balizamento",
+      "status": "OK",
+      "detalhe": "heading=\"Balizamento\""
+    },
+    {
+      "tela": "Tela propostas",
+      "status": "OK",
+      "detalhe": "heading=\"Propostas\""
+    },
+    {
+      "tela": "Tela contratos",
+      "status": "OK",
+      "detalhe": "heading=\"Contratos\""
+    },
+    {
+      "tela": "Tela entregas",
+      "status": "OK",
+      "detalhe": "heading=\"Entregas e recebimentos\""
+    },
+    {
+      "tela": "Tela notas-fiscais",
+      "status": "OK",
+      "detalhe": "heading=\"Notas Fiscais\""
+    },
+    {
+      "tela": "Tela conferencia-fiscal",
+      "status": "OK",
+      "detalhe": "heading=\"Conferência Documental\""
+    },
+    {
+      "tela": "Tela atestos",
+      "status": "OK",
+      "detalhe": "heading=\"Atestos\""
+    },
+    {
+      "tela": "Tela liquidacoes",
+      "status": "OK",
+      "detalhe": "heading=\"Registro de Liquidação\""
+    },
+    {
+      "tela": "Tela pagamentos",
+      "status": "OK",
+      "detalhe": "heading=\"Acompanhamento de Pagamentos\""
+    },
+    {
+      "tela": "Tela financeiro",
+      "status": "OK",
+      "detalhe": "heading=\"Dashboard Financeiro\""
+    },
+    {
+      "tela": "Tela prestacao-contas",
+      "status": "OK",
+      "detalhe": "heading=\"Prestacao de contas\""
+    },
+    {
+      "tela": "Tela chamadas-publicas",
+      "status": "OK",
+      "detalhe": "heading=\"Chamadas publicas\""
+    },
+    {
+      "tela": "Tela gestao-operacional",
+      "status": "OK",
+      "detalhe": "heading=\"Gestão operacional\""
+    },
+    {
+      "tela": "Tela organizacao",
+      "status": "OK",
+      "detalhe": "heading=\"Organização educacional\""
+    },
+    {
+      "tela": "Tela usuarios",
+      "status": "OK",
+      "detalhe": "heading=\"Usuários\""
+    },
+    {
+      "tela": "Tela vinculos",
+      "status": "OK",
+      "detalhe": "heading=\"Funções e representações\""
+    },
+    {
+      "tela": "Tela auditoria",
+      "status": "OK",
+      "detalhe": "heading=\"Auditoria\""
+    },
+    {
+      "tela": "Tela configuracoes",
+      "status": "OK",
+      "detalhe": "heading=\"Configurações\""
+    },
+    {
+      "tela": "Tela homologacao",
+      "status": "OK",
+      "detalhe": "heading=\"Homologação técnica\""
+    },
+    {
+      "tela": "Tela templates-anexos",
+      "status": "OK",
+      "detalhe": "heading=\"Templates de Anexos\""
+    },
+    {
+      "tela": "Tela mapa",
+      "status": "OK",
+      "detalhe": "heading=\"Mapa do Mato Grosso\""
+    },
+    {
+      "tela": "Tela relatorios",
+      "status": "OK",
+      "detalhe": "heading=\"Relatórios gerenciais\""
+    }
+  ],
+  "consoleErrors": []
+}

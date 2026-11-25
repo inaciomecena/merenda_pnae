@@ -1,11 +1,15 @@
 import { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';
+import { AppLogger } from '../logging/logger.service';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AuditService } from '../../modules/audit/application/services/audit.service';
 
 @Injectable()
 export class AuditInterceptor implements NestInterceptor {
-  constructor(private readonly auditService: AuditService) {}
+ constructor(
+    private readonly auditService: AuditService,
+    private readonly logger: AppLogger,
+  ) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const request = context.switchToHttp().getRequest();
@@ -21,6 +25,7 @@ export class AuditInterceptor implements NestInterceptor {
           const action = this.extractAction(method, url);
 
           if (entity && this.shouldLog(method, url)) {
+ this.logger.info(`Audit: ${action} ${entity}`, { entityId: this.extractEntityId(url), userId: user?.id });
             this.auditService.log({
               userId: user?.id,
               userName: user?.name,

@@ -25,7 +25,7 @@ export declare class VinculosService {
     private readonly auditService;
     constructor(prisma: PrismaService, auditService: AuditService);
     createVinculo(data: CreateVinculoDto, actor: AuthenticatedUser): Promise<{
-        dre: {
+        municipio: {
             id: string;
             nome: string;
         } | null;
@@ -33,7 +33,7 @@ export declare class VinculosService {
             id: string;
             nome: string;
         } | null;
-        municipio: {
+        dre: {
             id: string;
             nome: string;
         } | null;
@@ -44,48 +44,48 @@ export declare class VinculosService {
         };
     } & {
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        ativo: boolean;
         municipioId: string | null;
+        escolaId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
+        dreId: string | null;
+        ativo: boolean;
         userId: string;
         funcao: import(".prisma/client").$Enums.Role;
     }>;
     getVinculosUsuario(userId: string): Promise<({
-        dre: {
+        municipio: {
             id: string;
             nome: string;
-            codigo: string | null;
         } | null;
         escola: {
             id: string;
             nome: string;
             codigo: string | null;
         } | null;
-        municipio: {
+        dre: {
             id: string;
             nome: string;
+            codigo: string | null;
         } | null;
     } & {
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        ativo: boolean;
         municipioId: string | null;
+        escolaId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
+        dreId: string | null;
+        ativo: boolean;
         userId: string;
         funcao: import(".prisma/client").$Enums.Role;
     })[]>;
@@ -109,13 +109,13 @@ export declare class VinculosService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        ativo: boolean;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
+        ativo: boolean;
         userId: string;
-        tipoRepresentacao: string;
         permissoes: string;
+        tipoRepresentacao: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;
@@ -133,13 +133,13 @@ export declare class VinculosService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        ativo: boolean;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
+        ativo: boolean;
         userId: string;
-        tipoRepresentacao: string;
         permissoes: string;
+        tipoRepresentacao: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;
@@ -159,13 +159,13 @@ export declare class VinculosService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        ativo: boolean;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
+        ativo: boolean;
         userId: string;
-        tipoRepresentacao: string;
         permissoes: string;
+        tipoRepresentacao: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;

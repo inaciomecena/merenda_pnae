@@ -38,10 +38,13 @@
 -- esta definição — ver docs/importacao-pnae-2025/DECISAO_ARQUITETURAL_UNICIDADE.md
 -- §"Compatibilidade com Prisma".
 
--- AlterTable: coluna gerada STORED (MariaDB >= 10.2 / MySQL >= 5.7)
+-- AlterTable: coluna gerada VIRTUAL (MariaDB >= 10.2 / MySQL >= 5.7).
+-- VIRTUAL em vez de STORED: MariaDB 13 recusa coluna STORED gerada por
+-- ALTER TABLE nesta tabela (erro 1901); VIRTUAL tem o mesmo efeito de
+-- unicidade para o índice abaixo e mantem os mesmos valores derivados.
 ALTER TABLE `pnae_chamadas_publicas`
   ADD COLUMN `dreEscopo` VARCHAR(191)
-  GENERATED ALWAYS AS (IFNULL(`dreId`, 'ESTADUAL')) STORED;
+  GENERATED ALWAYS AS (IFNULL(`dreId`, 'ESTADUAL')) VIRTUAL;
 
 -- CreateIndex: unicidade efetiva por escopo (DRE ou ESTADUAL) + numero + exercicio
 CREATE UNIQUE INDEX `pnae_chamadas_publicas_dreEscopo_numero_exercicio_key`

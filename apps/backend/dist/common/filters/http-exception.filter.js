@@ -8,8 +8,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AllExceptionsFilter = void 0;
 const common_1 = require("@nestjs/common");
+const logger_service_1 = require("../logging/logger.service");
 let AllExceptionsFilter = class AllExceptionsFilter {
     catch(exception, host) {
+        const logger = new logger_service_1.AppLogger();
         const ctx = host.switchToHttp();
         const response = ctx.getResponse();
         const request = ctx.getRequest();
@@ -25,6 +27,7 @@ let AllExceptionsFilter = class AllExceptionsFilter {
             path: request.url,
             timestamp: new Date().toISOString(),
         });
+        logger.error(`HTTP Error ${status}: ${message}`, exception instanceof Error ? exception.stack : undefined, { path: request.url, method: request.method });
     }
 };
 exports.AllExceptionsFilter = AllExceptionsFilter;

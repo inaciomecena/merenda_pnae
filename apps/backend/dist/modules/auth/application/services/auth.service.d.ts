@@ -18,6 +18,7 @@ export declare class AuthService {
     }>;
     refresh(token: string): Promise<{
         accessToken: string;
+        refreshToken: string;
     }>;
     getProfile(userId: string): Promise<{
         id: string;

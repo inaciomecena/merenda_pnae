@@ -83,6 +83,7 @@ function AppRoutes() {
           <Route path="/escolas" element={<ProtectedRoute allowedRoles={['ADMIN', 'DRE', 'ESCOLA']}><EscolasPage /></ProtectedRoute>} />
           <Route path="/escolas/:id" element={<ProtectedRoute allowedRoles={['ADMIN', 'DRE', 'ESCOLA']}><EscolaDetalhesPage /></ProtectedRoute>} />
           <Route path="/editais" element={<ProtectedRoute allowedRoles={['ADMIN', 'DRE', 'ESCOLA']}><EditaisPage /></ProtectedRoute>} />
+          <Route path="/editais/novo" element={<ProtectedRoute allowedRoles={['ADMIN']}><EditalComposicaoPage /></ProtectedRoute>} />
           <Route path="/editais/:id" element={<ProtectedRoute allowedRoles={['ADMIN']}><EditalComposicaoPage /></ProtectedRoute>} />
           <Route path="/editais/:id/consulta" element={<ProtectedRoute allowedRoles={['ADMIN', 'DRE', 'ESCOLA']}><EditalConsultaPage /></ProtectedRoute>} />
           <Route path="/templates-anexos" element={<ProtectedRoute allowedRoles={['ADMIN']}><TemplatesAnexosPage /></ProtectedRoute>} />

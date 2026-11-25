@@ -20,6 +20,7 @@ export declare class AuthController {
     }>;
     refresh(dto: RefreshDto): Promise<{
         accessToken: string;
+        refreshToken: string;
     }>;
     getProfile(req: Request): Promise<{
         id: string;
@@ -33,7 +34,7 @@ export declare class AuthController {
         user: {
             id: string;
             email: string | undefined;
-            role: "DRE" | "ADMIN" | "ESCOLA" | "EXTENSIONISTA" | "PRODUTOR" | "REPRESENTANTE";
+            role: "ADMIN" | "ESCOLA" | "EXTENSIONISTA" | "DRE" | "PRODUTOR" | "REPRESENTANTE";
         };
         pendencias: string[];
         vinculos: {

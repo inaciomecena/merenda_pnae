@@ -10,18 +10,17 @@ export declare class ConciliacaoFiscalService {
     private readonly TOLERANCIA_VALOR_PERCENTUAL;
     constructor(prisma: PrismaService, audit: AuditService, acesso: FiscalAcessoService);
     conciliar(notaFiscalId: string, user: AuthenticatedUser): Promise<{
-        contratoId: string;
-        numero: string;
         id: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusNotaFiscal;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
-        fornecedorId: string;
+        numero: string;
+        observacoes: string | null;
         valorTotal: Prisma.Decimal;
+        contratoId: string;
         serie: string | null;
         modelo: string | null;
         chaveAcesso: string | null;
@@ -35,6 +34,7 @@ export declare class ConciliacaoFiscalService {
         valorFrete: Prisma.Decimal;
         valorOutrasDespesas: Prisma.Decimal;
         resultadoConciliacao: import(".prisma/client").$Enums.ResultadoConciliacaoFiscal | null;
+        fornecedorId: string;
         xmlDocumentoId: string | null;
         pdfDocumentoId: string | null;
     }>;

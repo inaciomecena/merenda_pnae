@@ -18,6 +18,10 @@ apps/backend/storage/propostas/
 merenda.sql
 *.sql.gz
 backups/*.sql
+
+# Logs estruturados (Winston)
+logs/
+*.log
 apps/backend/storage/*
 !apps/backend/storage/.gitkeep
 

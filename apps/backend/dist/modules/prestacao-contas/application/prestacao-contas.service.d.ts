@@ -56,37 +56,37 @@ export declare class PrestacaoContasService {
     }>;
     private prestacaoScope;
     listarPrestacoes(user: AuthenticatedUser): Promise<({
-        dre: {
+        escola: {
             nome: string;
         } | null;
-        escola: {
+        dre: {
             nome: string;
         } | null;
         documentos: {
             id: string;
             createdAt: Date;
-            tipo: string;
             titulo: string;
+            tipo: string;
         }[];
     } & {
         id: string;
-        exercicio: number;
-        periodoInicio: Date;
-        periodoFim: Date;
-        dreId: string | null;
-        escolaId: string | null;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusPrestacaoContas;
-        versao: number;
-        enviadoEm: Date | null;
-        analisadoEm: Date | null;
-        aprovadoEm: Date | null;
-        devolvidoEm: Date | null;
-        justificativa: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string;
         updatedBy: string | null;
+        escolaId: string | null;
+        observacoes: string | null;
+        exercicio: number;
+        dreId: string | null;
+        versao: number;
+        periodoInicio: Date;
+        periodoFim: Date;
+        justificativa: string | null;
+        analisadoEm: Date | null;
+        enviadoEm: Date | null;
+        aprovadoEm: Date | null;
+        devolvidoEm: Date | null;
     })[]>;
     criarPrestacao(input: {
         exercicio: number;
@@ -97,23 +97,23 @@ export declare class PrestacaoContasService {
         observacoes?: string;
     }, user: AuthenticatedUser): Promise<{
         id: string;
-        exercicio: number;
-        periodoInicio: Date;
-        periodoFim: Date;
-        dreId: string | null;
-        escolaId: string | null;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusPrestacaoContas;
-        versao: number;
-        enviadoEm: Date | null;
-        analisadoEm: Date | null;
-        aprovadoEm: Date | null;
-        devolvidoEm: Date | null;
-        justificativa: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string;
         updatedBy: string | null;
+        escolaId: string | null;
+        observacoes: string | null;
+        exercicio: number;
+        dreId: string | null;
+        versao: number;
+        periodoInicio: Date;
+        periodoFim: Date;
+        justificativa: string | null;
+        analisadoEm: Date | null;
+        enviadoEm: Date | null;
+        aprovadoEm: Date | null;
+        devolvidoEm: Date | null;
     }>;
     atualizarPrestacao(id: string, input: {
         exercicio?: number;
@@ -125,43 +125,43 @@ export declare class PrestacaoContasService {
         versao: number;
     }, user: AuthenticatedUser): Promise<{
         id: string;
-        exercicio: number;
-        periodoInicio: Date;
-        periodoFim: Date;
-        dreId: string | null;
-        escolaId: string | null;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusPrestacaoContas;
-        versao: number;
-        enviadoEm: Date | null;
-        analisadoEm: Date | null;
-        aprovadoEm: Date | null;
-        devolvidoEm: Date | null;
-        justificativa: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string;
         updatedBy: string | null;
+        escolaId: string | null;
+        observacoes: string | null;
+        exercicio: number;
+        dreId: string | null;
+        versao: number;
+        periodoInicio: Date;
+        periodoFim: Date;
+        justificativa: string | null;
+        analisadoEm: Date | null;
+        enviadoEm: Date | null;
+        aprovadoEm: Date | null;
+        devolvidoEm: Date | null;
     } | null>;
     transicionar(id: string, status: StatusPrestacaoContas, justificativa: string | undefined, user: AuthenticatedUser): Promise<{
         id: string;
-        exercicio: number;
-        periodoInicio: Date;
-        periodoFim: Date;
-        dreId: string | null;
-        escolaId: string | null;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusPrestacaoContas;
-        versao: number;
-        enviadoEm: Date | null;
-        analisadoEm: Date | null;
-        aprovadoEm: Date | null;
-        devolvidoEm: Date | null;
-        justificativa: string | null;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string;
         updatedBy: string | null;
+        escolaId: string | null;
+        observacoes: string | null;
+        exercicio: number;
+        dreId: string | null;
+        versao: number;
+        periodoInicio: Date;
+        periodoFim: Date;
+        justificativa: string | null;
+        analisadoEm: Date | null;
+        enviadoEm: Date | null;
+        aprovadoEm: Date | null;
+        devolvidoEm: Date | null;
     }>;
     exportar(filters: PrestacaoFiltros, formato: 'csv' | 'xlsx' | 'pdf', user: AuthenticatedUser): Promise<{
         contentType: string;

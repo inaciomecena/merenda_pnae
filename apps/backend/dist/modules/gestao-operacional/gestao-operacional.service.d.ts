@@ -12,18 +12,18 @@ export declare class GestaoOperacionalService {
     listConfiguracoes(user: AuthenticatedUser): Promise<{
         valor: any;
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
-        versao: number;
+        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
         createdAt: Date;
         updatedAt: Date;
-        ativo: boolean;
         municipioId: string | null;
-        tipo: string;
-        responsavelId: string | null;
-        chave: string;
+        escolaId: string | null;
         escopo: import(".prisma/client").$Enums.EscopoInstitucional;
-        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
+        dreId: string | null;
+        responsavelId: string | null;
+        ativo: boolean;
+        versao: number;
+        chave: string;
+        tipo: string;
         permiteSobrescrita: boolean;
         vigenteDesde: Date;
         vigenteAte: Date | null;
@@ -42,19 +42,19 @@ export declare class GestaoOperacionalService {
     } | null>;
     upsertConfiguracao(dto: ConfiguracaoInstitucionalDto, user: AuthenticatedUser): Promise<{
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
-        versao: number;
+        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
         createdAt: Date;
         updatedAt: Date;
-        ativo: boolean;
         municipioId: string | null;
-        tipo: string;
-        responsavelId: string | null;
-        chave: string;
+        escolaId: string | null;
         escopo: import(".prisma/client").$Enums.EscopoInstitucional;
-        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
+        dreId: string | null;
+        responsavelId: string | null;
+        ativo: boolean;
+        versao: number;
+        chave: string;
         valor: string;
+        tipo: string;
         permiteSobrescrita: boolean;
         vigenteDesde: Date;
         vigenteAte: Date | null;
@@ -62,15 +62,15 @@ export declare class GestaoOperacionalService {
     listParametros(user: AuthenticatedUser): Promise<({
         versoes: {
             id: string;
-            dreId: string | null;
-            escolaId: string | null;
             status: import(".prisma/client").$Enums.StatusParametroOperacional;
-            versao: number;
-            justificativa: string | null;
             createdAt: Date;
             municipioId: string | null;
-            responsavelId: string | null;
+            escolaId: string | null;
             escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+            dreId: string | null;
+            responsavelId: string | null;
+            versao: number;
+            justificativa: string | null;
             valor: string;
             vigenteDesde: Date;
             vigenteAte: Date | null;
@@ -79,18 +79,18 @@ export declare class GestaoOperacionalService {
         }[];
     } & {
         id: string;
+        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
         status: import(".prisma/client").$Enums.StatusParametroOperacional;
         createdAt: Date;
         updatedAt: Date;
-        codigo: string;
-        tipo: string;
         descricao: string;
+        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
         responsavelId: string | null;
         unidade: string | null;
-        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
-        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
+        tipo: string;
         vigenteDesde: Date | null;
         vigenteAte: Date | null;
+        codigo: string;
         fonteNormativa: string | null;
         permiteAlteracao: boolean;
         versaoAtual: number;
@@ -98,15 +98,15 @@ export declare class GestaoOperacionalService {
     createParametro(dto: ParametroOperacionalDto, user: AuthenticatedUser): Promise<{
         versoes: {
             id: string;
-            dreId: string | null;
-            escolaId: string | null;
             status: import(".prisma/client").$Enums.StatusParametroOperacional;
-            versao: number;
-            justificativa: string | null;
             createdAt: Date;
             municipioId: string | null;
-            responsavelId: string | null;
+            escolaId: string | null;
             escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+            dreId: string | null;
+            responsavelId: string | null;
+            versao: number;
+            justificativa: string | null;
             valor: string;
             vigenteDesde: Date;
             vigenteAte: Date | null;
@@ -115,33 +115,33 @@ export declare class GestaoOperacionalService {
         }[];
     } & {
         id: string;
+        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
         status: import(".prisma/client").$Enums.StatusParametroOperacional;
         createdAt: Date;
         updatedAt: Date;
-        codigo: string;
-        tipo: string;
         descricao: string;
+        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
         responsavelId: string | null;
         unidade: string | null;
-        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
-        origem: import(".prisma/client").$Enums.OrigemConfiguracao;
+        tipo: string;
         vigenteDesde: Date | null;
         vigenteAte: Date | null;
+        codigo: string;
         fonteNormativa: string | null;
         permiteAlteracao: boolean;
         versaoAtual: number;
     }>;
     addParametroVersao(id: string, dto: ParametroOperacionalDto, user: AuthenticatedUser): Promise<{
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
         status: import(".prisma/client").$Enums.StatusParametroOperacional;
-        versao: number;
-        justificativa: string | null;
         createdAt: Date;
         municipioId: string | null;
-        responsavelId: string | null;
+        escolaId: string | null;
         escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+        dreId: string | null;
+        responsavelId: string | null;
+        versao: number;
+        justificativa: string | null;
         valor: string;
         vigenteDesde: Date;
         vigenteAte: Date | null;
@@ -151,19 +151,19 @@ export declare class GestaoOperacionalService {
     listNotificacoes(user: AuthenticatedUser, page?: number, limit?: number): Promise<{
         items: {
             id: string;
-            dreId: string | null;
-            escolaId: string | null;
-            status: import(".prisma/client").$Enums.StatusNotificacaoInterna;
-            municipioId: string | null;
-            tipo: string;
-            titulo: string;
-            link: string | null;
-            userId: string;
-            escopo: import(".prisma/client").$Enums.EscopoInstitucional;
             origem: string | null;
+            status: import(".prisma/client").$Enums.StatusNotificacaoInterna;
+            titulo: string;
+            municipioId: string | null;
+            escolaId: string | null;
+            escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+            dreId: string | null;
+            tipo: string;
+            userId: string;
             mensagem: string;
             referenciaTipo: string | null;
             referenciaId: string | null;
+            link: string | null;
             dedupeKey: string;
             criadoEm: Date;
             lidaEm: Date | null;
@@ -176,38 +176,38 @@ export declare class GestaoOperacionalService {
     }>;
     createNotificacao(dto: NotificacaoDto, user: AuthenticatedUser): Promise<{
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
-        status: import(".prisma/client").$Enums.StatusNotificacaoInterna;
-        municipioId: string | null;
-        tipo: string;
-        titulo: string;
-        link: string | null;
-        userId: string;
-        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
         origem: string | null;
+        status: import(".prisma/client").$Enums.StatusNotificacaoInterna;
+        titulo: string;
+        municipioId: string | null;
+        escolaId: string | null;
+        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+        dreId: string | null;
+        tipo: string;
+        userId: string;
         mensagem: string;
         referenciaTipo: string | null;
         referenciaId: string | null;
+        link: string | null;
         dedupeKey: string;
         criadoEm: Date;
         lidaEm: Date | null;
     }>;
     marcarNotificacao(id: string, user: AuthenticatedUser): Promise<{
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
-        status: import(".prisma/client").$Enums.StatusNotificacaoInterna;
-        municipioId: string | null;
-        tipo: string;
-        titulo: string;
-        link: string | null;
-        userId: string;
-        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
         origem: string | null;
+        status: import(".prisma/client").$Enums.StatusNotificacaoInterna;
+        titulo: string;
+        municipioId: string | null;
+        escolaId: string | null;
+        escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+        dreId: string | null;
+        tipo: string;
+        userId: string;
         mensagem: string;
         referenciaTipo: string | null;
         referenciaId: string | null;
+        link: string | null;
         dedupeKey: string;
         criadoEm: Date;
         lidaEm: Date | null;
@@ -222,7 +222,7 @@ export declare class GestaoOperacionalService {
             entregasPendentes: any;
             prestacoesContasPendentes: any;
         };
-        escopo: "DRE" | "ADMIN" | "ESCOLA" | "EXTENSIONISTA" | "PRODUTOR" | "REPRESENTANTE";
+        escopo: "ADMIN" | "ESCOLA" | "EXTENSIONISTA" | "DRE" | "PRODUTOR" | "REPRESENTANTE";
         atualizadoEm: string;
     }>;
     pendencias(user: AuthenticatedUser): Promise<{
@@ -252,9 +252,9 @@ export declare class GestaoOperacionalService {
         itens: {
             id: string;
             status: import(".prisma/client").$Enums.StatusItemChecklistImplantacao;
-            codigo: string;
             titulo: string;
             responsavelId: string | null;
+            codigo: string;
             observacao: string | null;
             atualizadoEm: Date;
             checklistId: string;
@@ -264,24 +264,24 @@ export declare class GestaoOperacionalService {
         }[];
     } & {
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
         status: import(".prisma/client").$Enums.StatusChecklistImplantacao;
-        nome: string;
         municipioId: string | null;
-        responsavelId: string | null;
-        observacao: string | null;
+        escolaId: string | null;
         escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+        dreId: string | null;
+        responsavelId: string | null;
+        nome: string;
         criadoEm: Date;
+        observacao: string | null;
         atualizadoEm: Date;
     })[]>;
     createChecklist(dto: ChecklistDto, user: AuthenticatedUser): Promise<{
         itens: {
             id: string;
             status: import(".prisma/client").$Enums.StatusItemChecklistImplantacao;
-            codigo: string;
             titulo: string;
             responsavelId: string | null;
+            codigo: string;
             observacao: string | null;
             atualizadoEm: Date;
             checklistId: string;
@@ -291,24 +291,24 @@ export declare class GestaoOperacionalService {
         }[];
     } & {
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
         status: import(".prisma/client").$Enums.StatusChecklistImplantacao;
-        nome: string;
         municipioId: string | null;
-        responsavelId: string | null;
-        observacao: string | null;
+        escolaId: string | null;
         escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+        dreId: string | null;
+        responsavelId: string | null;
+        nome: string;
         criadoEm: Date;
+        observacao: string | null;
         atualizadoEm: Date;
     }>;
     updateChecklist(id: string, dto: ChecklistStatusDto, user: AuthenticatedUser): Promise<{
         itens: {
             id: string;
             status: import(".prisma/client").$Enums.StatusItemChecklistImplantacao;
-            codigo: string;
             titulo: string;
             responsavelId: string | null;
+            codigo: string;
             observacao: string | null;
             atualizadoEm: Date;
             checklistId: string;
@@ -318,23 +318,23 @@ export declare class GestaoOperacionalService {
         }[];
     } & {
         id: string;
-        dreId: string | null;
-        escolaId: string | null;
         status: import(".prisma/client").$Enums.StatusChecklistImplantacao;
-        nome: string;
         municipioId: string | null;
-        responsavelId: string | null;
-        observacao: string | null;
+        escolaId: string | null;
         escopo: import(".prisma/client").$Enums.EscopoInstitucional;
+        dreId: string | null;
+        responsavelId: string | null;
+        nome: string;
         criadoEm: Date;
+        observacao: string | null;
         atualizadoEm: Date;
     }>;
     addChecklistItem(checklistId: string, dto: ChecklistItemDto, user: AuthenticatedUser): Promise<{
         id: string;
         status: import(".prisma/client").$Enums.StatusItemChecklistImplantacao;
-        codigo: string;
         titulo: string;
         responsavelId: string | null;
+        codigo: string;
         observacao: string | null;
         atualizadoEm: Date;
         checklistId: string;
@@ -352,9 +352,9 @@ export declare class GestaoOperacionalService {
         pendentes: {
             id: string;
             status: import(".prisma/client").$Enums.StatusItemChecklistImplantacao;
-            codigo: string;
             titulo: string;
             responsavelId: string | null;
+            codigo: string;
             observacao: string | null;
             atualizadoEm: Date;
             checklistId: string;
@@ -365,9 +365,9 @@ export declare class GestaoOperacionalService {
         bloqueios: {
             id: string;
             status: import(".prisma/client").$Enums.StatusItemChecklistImplantacao;
-            codigo: string;
             titulo: string;
             responsavelId: string | null;
+            codigo: string;
             observacao: string | null;
             atualizadoEm: Date;
             checklistId: string;

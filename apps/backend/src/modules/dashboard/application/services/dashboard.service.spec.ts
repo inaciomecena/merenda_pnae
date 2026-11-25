@@ -9,6 +9,8 @@ describe('SDD-002 dashboard e exportação', () => {
       proposta: { count: jest.fn().mockResolvedValue(0), aggregate: jest.fn().mockResolvedValue({ _sum: { valorTotal: null } }) },
       editalItem: { count: jest.fn().mockResolvedValue(0), groupBy: jest.fn().mockResolvedValue([]) },
       match: { count: jest.fn().mockResolvedValue(0) },
+      municipio: { count: jest.fn().mockResolvedValue(0), findMany: jest.fn().mockResolvedValue([]) },
+      produtoReferencia: { count: jest.fn().mockResolvedValue(0), groupBy: jest.fn().mockResolvedValue([]) },
     };
     const policy: any = {
       getAuthorizedEscolaIds: jest.fn().mockResolvedValue(['escola-a']),

@@ -24,11 +24,11 @@ export declare class FiscalDocumentoService {
     }>;
     listar(notaFiscalId: string, user: AuthenticatedUser): Promise<{
         id: string;
-        versao: number;
-        createdAt: Date;
-        tipo: string;
-        titulo: string;
         arquivoNome: string;
+        createdAt: Date;
+        titulo: string;
+        versao: number;
+        tipo: string;
         mimeType: string | null;
         tamanhoBytes: number;
         hashSha256: string;

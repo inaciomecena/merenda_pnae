@@ -45,22 +45,38 @@ export declare class DashboardService {
             nome: string;
             quantidade: number;
         }[];
-        municipiosDemanda: never[];
-        municipiosOferta: never[];
-        distribuicaoProdutos: never[];
-        evolucaoMensal: never[];
+        municipiosDemanda: {
+            nome: string;
+            quantidade: number;
+        }[];
+        municipiosOferta: {
+            nome: string;
+            quantidade: number;
+        }[];
+        distribuicaoProdutos: {
+            nome: string;
+            quantidade: number;
+        }[];
+        evolucaoMensal: {
+            mes: number;
+            importacoes: number;
+            balizamentos: number;
+            propostas: number;
+        }[];
     }>;
     getRanking(tipo: string, filters: Filters): Promise<{
         nome: string;
         quantidade: number;
     }[] | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[]>;
     getMapaDados(user: AuthenticatedUser): Promise<{
         id: string;
@@ -107,18 +123,34 @@ export declare class DashboardService {
             nome: string;
             quantidade: number;
         }[];
-        municipiosDemanda: never[];
-        municipiosOferta: never[];
-        distribuicaoProdutos: never[];
-        evolucaoMensal: never[];
+        municipiosDemanda: {
+            nome: string;
+            quantidade: number;
+        }[];
+        municipiosOferta: {
+            nome: string;
+            quantidade: number;
+        }[];
+        distribuicaoProdutos: {
+            nome: string;
+            quantidade: number;
+        }[];
+        evolucaoMensal: {
+            mes: number;
+            importacoes: number;
+            balizamentos: number;
+            propostas: number;
+        }[];
     } | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[] | {
         erro: string;
     }>;

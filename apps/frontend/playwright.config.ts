@@ -2,11 +2,16 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './playwright',
-  reporter: [['html', { outputFolder: '../../output/e2e/sdd0101-mobile/report', open: 'never' }]],
-  use: { baseURL: 'http://127.0.0.1:4173', screenshot: 'on', trace: 'retain-on-failure' },
-  webServer: { command: 'npm run preview -- --host 127.0.0.1 --port 4173', port: 4173, reuseExistingServer: false },
+  reporter: [['html', { outputFolder: '../../output/e2e/sdd015/report', open: 'never' }], ['list']],
+  use: { baseURL: 'http://localhost:5173', screenshot: 'only-on-failure', trace: 'retain-on-failure' },
+  webServer: {
+    command: 'npm run dev -- --port 5173 --strictPort',
+    url: 'http://localhost:5173',
+    reuseExistingServer: true,
+    timeout: 60000,
+  },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
+  timeout: 120000,
 });

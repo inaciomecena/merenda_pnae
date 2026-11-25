@@ -81,7 +81,11 @@ let AuthService = class AuthService {
         const user = await this.prisma.user.findFirst({ where: { id: payload.sub, deletedAt: null, active: true } });
         if (!user)
             throw new common_1.UnauthorizedException('Usuário não encontrado ou inativo');
-        return { accessToken: this.jwtService.sign({ sub: user.id, email: user.email, role: user.role, escolaId: user.escolaId, municipioId: user.municipioId }) };
+        const payloadNovo = { sub: user.id, email: user.email, role: user.role, escolaId: user.escolaId, municipioId: user.municipioId };
+        return {
+            accessToken: this.jwtService.sign(payloadNovo),
+            refreshToken: this.jwtService.sign(payloadNovo, { secret: process.env.JWT_REFRESH_SECRET || 'refresh-secret', expiresIn: '7d' }),
+        };
     }
     async getProfile(userId) {
         const user = await this.prisma.user.findFirst({ where: { id: userId, deletedAt: null } });

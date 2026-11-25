@@ -11,31 +11,6 @@ export declare class EntregaService {
     private readonly acesso;
     constructor(prisma: PrismaService, audit: AuditService, acesso: EntregaAcessoService);
     create(dto: CreateEntregaDto, userId: string, userRole: string): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        documentos: {
-            id: string;
-            versao: number;
-            createdAt: Date;
-            createdBy: string | null;
-            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
-            titulo: string;
-            arquivoPath: string | null;
-            arquivoNome: string | null;
-            mimeType: string | null;
-            tamanhoBytes: number | null;
-            hashSha256: string | null;
-            entregaId: string;
-            formalizado: boolean;
-            assinaturaDigital: boolean;
-            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
-            geradoEm: Date | null;
-            geradoPor: string | null;
-            observacao: string | null;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -44,41 +19,66 @@ export declare class EntregaService {
         itens: ({
             programacaoItem: {
                 contratoItem: {
-                    produto: string;
                     unidade: string | null;
+                    produto: string;
                     valorUnitario: Prisma.Decimal;
                 };
             } & {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
+                deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                deletedAt: Date | null;
                 produto: string;
-                programacaoId: string;
-                valorTotalPrevisto: Prisma.Decimal;
-                quantidadeProgramada: Prisma.Decimal;
-                valorUnitarioContratual: Prisma.Decimal;
                 quantidadeReservada: Prisma.Decimal;
+                programacaoId: string;
                 contratoItemId: string;
                 unidadeMedida: string | null;
+                quantidadeProgramada: Prisma.Decimal;
+                valorUnitarioContratual: Prisma.Decimal;
+                valorTotalPrevisto: Prisma.Decimal;
             };
         } & {
             id: string;
-            observacoes: string | null;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            quantidadeAceita: Prisma.Decimal;
-            quantidadeInformada: Prisma.Decimal;
-            quantidadeRejeitada: Prisma.Decimal;
+            observacoes: string | null;
             entregaId: string;
             programacaoItemId: string;
+            quantidadeInformada: Prisma.Decimal;
+            quantidadeAceita: Prisma.Decimal;
+            quantidadeRejeitada: Prisma.Decimal;
             motivoRejeicao: string | null;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        documentos: {
+            id: string;
+            arquivoNome: string | null;
+            createdAt: Date;
+            createdBy: string | null;
+            titulo: string;
+            versao: number;
+            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
+            observacao: string | null;
+            geradoEm: Date | null;
+            geradoPor: string | null;
+            arquivoPath: string | null;
+            mimeType: string | null;
+            tamanhoBytes: number | null;
+            hashSha256: string | null;
+            entregaId: string;
+            formalizado: boolean;
+            assinaturaDigital: boolean;
+            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
+        }[];
         fornecedor: {
             id: string;
             nome: string;
@@ -90,19 +90,19 @@ export declare class EntregaService {
                 exercicio: number;
             };
         } & {
-            contratoId: string;
-            numero: string;
             id: string;
-            dreId: string;
-            observacoes: string | null;
             status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-            versao: number;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
+            numero: string;
             municipioId: string | null;
+            observacoes: string | null;
+            dreId: string;
+            versao: number;
+            contratoId: string;
             fornecedorId: string;
             unidadeEscolarId: string;
             dataPrevista: Date;
@@ -123,34 +123,34 @@ export declare class EntregaService {
             status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
             descricao: string;
             responsavelId: string | null;
+            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
+            dataResolucao: Date | null;
+            entregaId: string;
             dataOcorrencia: Date;
             evidencias: string | null;
             tratativa: string | null;
-            dataResolucao: Date | null;
             resolvidaPor: string | null;
-            entregaId: string;
             entregaItemId: string | null;
         }[];
     } & {
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusEntrega;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
-        programacaoId: string;
+        observacoes: string | null;
+        dreId: string;
         fornecedorId: string;
+        programacaoId: string;
         unidadeEscolarId: string;
         dataEntrega: Date;
         numeroDocumento: string | null;
@@ -160,31 +160,6 @@ export declare class EntregaService {
         aceitaPor: string | null;
     }>;
     findById(id: string, user?: AuthenticatedUser): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        documentos: {
-            id: string;
-            versao: number;
-            createdAt: Date;
-            createdBy: string | null;
-            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
-            titulo: string;
-            arquivoPath: string | null;
-            arquivoNome: string | null;
-            mimeType: string | null;
-            tamanhoBytes: number | null;
-            hashSha256: string | null;
-            entregaId: string;
-            formalizado: boolean;
-            assinaturaDigital: boolean;
-            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
-            geradoEm: Date | null;
-            geradoPor: string | null;
-            observacao: string | null;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -193,41 +168,66 @@ export declare class EntregaService {
         itens: ({
             programacaoItem: {
                 contratoItem: {
-                    produto: string;
                     unidade: string | null;
+                    produto: string;
                     valorUnitario: Prisma.Decimal;
                 };
             } & {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
+                deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                deletedAt: Date | null;
                 produto: string;
-                programacaoId: string;
-                valorTotalPrevisto: Prisma.Decimal;
-                quantidadeProgramada: Prisma.Decimal;
-                valorUnitarioContratual: Prisma.Decimal;
                 quantidadeReservada: Prisma.Decimal;
+                programacaoId: string;
                 contratoItemId: string;
                 unidadeMedida: string | null;
+                quantidadeProgramada: Prisma.Decimal;
+                valorUnitarioContratual: Prisma.Decimal;
+                valorTotalPrevisto: Prisma.Decimal;
             };
         } & {
             id: string;
-            observacoes: string | null;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            quantidadeAceita: Prisma.Decimal;
-            quantidadeInformada: Prisma.Decimal;
-            quantidadeRejeitada: Prisma.Decimal;
+            observacoes: string | null;
             entregaId: string;
             programacaoItemId: string;
+            quantidadeInformada: Prisma.Decimal;
+            quantidadeAceita: Prisma.Decimal;
+            quantidadeRejeitada: Prisma.Decimal;
             motivoRejeicao: string | null;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        documentos: {
+            id: string;
+            arquivoNome: string | null;
+            createdAt: Date;
+            createdBy: string | null;
+            titulo: string;
+            versao: number;
+            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
+            observacao: string | null;
+            geradoEm: Date | null;
+            geradoPor: string | null;
+            arquivoPath: string | null;
+            mimeType: string | null;
+            tamanhoBytes: number | null;
+            hashSha256: string | null;
+            entregaId: string;
+            formalizado: boolean;
+            assinaturaDigital: boolean;
+            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
+        }[];
         fornecedor: {
             id: string;
             nome: string;
@@ -239,19 +239,19 @@ export declare class EntregaService {
                 exercicio: number;
             };
         } & {
-            contratoId: string;
-            numero: string;
             id: string;
-            dreId: string;
-            observacoes: string | null;
             status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-            versao: number;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
+            numero: string;
             municipioId: string | null;
+            observacoes: string | null;
+            dreId: string;
+            versao: number;
+            contratoId: string;
             fornecedorId: string;
             unidadeEscolarId: string;
             dataPrevista: Date;
@@ -272,34 +272,34 @@ export declare class EntregaService {
             status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
             descricao: string;
             responsavelId: string | null;
+            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
+            dataResolucao: Date | null;
+            entregaId: string;
             dataOcorrencia: Date;
             evidencias: string | null;
             tratativa: string | null;
-            dataResolucao: Date | null;
             resolvidaPor: string | null;
-            entregaId: string;
             entregaItemId: string | null;
         }[];
     } & {
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusEntrega;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
-        programacaoId: string;
+        observacoes: string | null;
+        dreId: string;
         fornecedorId: string;
+        programacaoId: string;
         unidadeEscolarId: string;
         dataEntrega: Date;
         numeroDocumento: string | null;
@@ -321,24 +321,24 @@ export declare class EntregaService {
         limit?: string;
     }, user?: AuthenticatedUser): Promise<{
         items: ({
+            itens: {
+                id: string;
+                quantidadeInformada: Prisma.Decimal;
+                quantidadeAceita: Prisma.Decimal;
+                quantidadeRejeitada: Prisma.Decimal;
+                programacaoItem: {
+                    produto: string;
+                };
+            }[];
             dre: {
                 nome: string;
             };
             documentos: {
                 id: string;
+                titulo: string;
                 versao: number;
                 tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
-                titulo: string;
                 assinaturaDigital: boolean;
-            }[];
-            itens: {
-                id: string;
-                quantidadeAceita: Prisma.Decimal;
-                quantidadeInformada: Prisma.Decimal;
-                quantidadeRejeitada: Prisma.Decimal;
-                programacaoItem: {
-                    produto: string;
-                };
             }[];
             fornecedor: {
                 nome: string;
@@ -356,23 +356,23 @@ export declare class EntregaService {
             ocorrencias: {
                 id: string;
                 status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
-                tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
                 descricao: string;
+                tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
             }[];
         } & {
-            numero: string;
             id: string;
-            dreId: string;
-            observacoes: string | null;
             status: import(".prisma/client").$Enums.StatusEntrega;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
+            numero: string;
             municipioId: string | null;
-            programacaoId: string;
+            observacoes: string | null;
+            dreId: string;
             fornecedorId: string;
+            programacaoId: string;
             unidadeEscolarId: string;
             dataEntrega: Date;
             numeroDocumento: string | null;
@@ -387,31 +387,6 @@ export declare class EntregaService {
         totalPages: number;
     }>;
     transicionar(id: string, para: StatusEntrega, motivo: string | undefined, userId: string, userRole: string): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        documentos: {
-            id: string;
-            versao: number;
-            createdAt: Date;
-            createdBy: string | null;
-            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
-            titulo: string;
-            arquivoPath: string | null;
-            arquivoNome: string | null;
-            mimeType: string | null;
-            tamanhoBytes: number | null;
-            hashSha256: string | null;
-            entregaId: string;
-            formalizado: boolean;
-            assinaturaDigital: boolean;
-            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
-            geradoEm: Date | null;
-            geradoPor: string | null;
-            observacao: string | null;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -420,41 +395,66 @@ export declare class EntregaService {
         itens: ({
             programacaoItem: {
                 contratoItem: {
-                    produto: string;
                     unidade: string | null;
+                    produto: string;
                     valorUnitario: Prisma.Decimal;
                 };
             } & {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
+                deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                deletedAt: Date | null;
                 produto: string;
-                programacaoId: string;
-                valorTotalPrevisto: Prisma.Decimal;
-                quantidadeProgramada: Prisma.Decimal;
-                valorUnitarioContratual: Prisma.Decimal;
                 quantidadeReservada: Prisma.Decimal;
+                programacaoId: string;
                 contratoItemId: string;
                 unidadeMedida: string | null;
+                quantidadeProgramada: Prisma.Decimal;
+                valorUnitarioContratual: Prisma.Decimal;
+                valorTotalPrevisto: Prisma.Decimal;
             };
         } & {
             id: string;
-            observacoes: string | null;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            quantidadeAceita: Prisma.Decimal;
-            quantidadeInformada: Prisma.Decimal;
-            quantidadeRejeitada: Prisma.Decimal;
+            observacoes: string | null;
             entregaId: string;
             programacaoItemId: string;
+            quantidadeInformada: Prisma.Decimal;
+            quantidadeAceita: Prisma.Decimal;
+            quantidadeRejeitada: Prisma.Decimal;
             motivoRejeicao: string | null;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        documentos: {
+            id: string;
+            arquivoNome: string | null;
+            createdAt: Date;
+            createdBy: string | null;
+            titulo: string;
+            versao: number;
+            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
+            observacao: string | null;
+            geradoEm: Date | null;
+            geradoPor: string | null;
+            arquivoPath: string | null;
+            mimeType: string | null;
+            tamanhoBytes: number | null;
+            hashSha256: string | null;
+            entregaId: string;
+            formalizado: boolean;
+            assinaturaDigital: boolean;
+            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
+        }[];
         fornecedor: {
             id: string;
             nome: string;
@@ -466,19 +466,19 @@ export declare class EntregaService {
                 exercicio: number;
             };
         } & {
-            contratoId: string;
-            numero: string;
             id: string;
-            dreId: string;
-            observacoes: string | null;
             status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-            versao: number;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
+            numero: string;
             municipioId: string | null;
+            observacoes: string | null;
+            dreId: string;
+            versao: number;
+            contratoId: string;
             fornecedorId: string;
             unidadeEscolarId: string;
             dataPrevista: Date;
@@ -499,34 +499,34 @@ export declare class EntregaService {
             status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
             descricao: string;
             responsavelId: string | null;
+            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
+            dataResolucao: Date | null;
+            entregaId: string;
             dataOcorrencia: Date;
             evidencias: string | null;
             tratativa: string | null;
-            dataResolucao: Date | null;
             resolvidaPor: string | null;
-            entregaId: string;
             entregaItemId: string | null;
         }[];
     } & {
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusEntrega;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
-        programacaoId: string;
+        observacoes: string | null;
+        dreId: string;
         fornecedorId: string;
+        programacaoId: string;
         unidadeEscolarId: string;
         dataEntrega: Date;
         numeroDocumento: string | null;
@@ -538,31 +538,6 @@ export declare class EntregaService {
     conferir(id: string, idempotencyKey: string | undefined, userId: string, userRole: string): Promise<any>;
     aceitar(id: string, idempotencyKey: string | undefined, userId: string, userRole: string): Promise<any>;
     estornar(id: string, motivo: string, user: AuthenticatedUser): Promise<{
-        dre: {
-            id: string;
-            nome: string;
-            codigo: string | null;
-        };
-        documentos: {
-            id: string;
-            versao: number;
-            createdAt: Date;
-            createdBy: string | null;
-            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
-            titulo: string;
-            arquivoPath: string | null;
-            arquivoNome: string | null;
-            mimeType: string | null;
-            tamanhoBytes: number | null;
-            hashSha256: string | null;
-            entregaId: string;
-            formalizado: boolean;
-            assinaturaDigital: boolean;
-            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
-            geradoEm: Date | null;
-            geradoPor: string | null;
-            observacao: string | null;
-        }[];
         municipio: {
             id: string;
             nome: string;
@@ -571,41 +546,66 @@ export declare class EntregaService {
         itens: ({
             programacaoItem: {
                 contratoItem: {
-                    produto: string;
                     unidade: string | null;
+                    produto: string;
                     valorUnitario: Prisma.Decimal;
                 };
             } & {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
+                deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                deletedAt: Date | null;
                 produto: string;
-                programacaoId: string;
-                valorTotalPrevisto: Prisma.Decimal;
-                quantidadeProgramada: Prisma.Decimal;
-                valorUnitarioContratual: Prisma.Decimal;
                 quantidadeReservada: Prisma.Decimal;
+                programacaoId: string;
                 contratoItemId: string;
                 unidadeMedida: string | null;
+                quantidadeProgramada: Prisma.Decimal;
+                valorUnitarioContratual: Prisma.Decimal;
+                valorTotalPrevisto: Prisma.Decimal;
             };
         } & {
             id: string;
-            observacoes: string | null;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            quantidadeAceita: Prisma.Decimal;
-            quantidadeInformada: Prisma.Decimal;
-            quantidadeRejeitada: Prisma.Decimal;
+            observacoes: string | null;
             entregaId: string;
             programacaoItemId: string;
+            quantidadeInformada: Prisma.Decimal;
+            quantidadeAceita: Prisma.Decimal;
+            quantidadeRejeitada: Prisma.Decimal;
             motivoRejeicao: string | null;
         })[];
+        dre: {
+            id: string;
+            nome: string;
+            codigo: string | null;
+        };
+        documentos: {
+            id: string;
+            arquivoNome: string | null;
+            createdAt: Date;
+            createdBy: string | null;
+            titulo: string;
+            versao: number;
+            tipo: import(".prisma/client").$Enums.TipoDocumentoEntrega;
+            observacao: string | null;
+            geradoEm: Date | null;
+            geradoPor: string | null;
+            arquivoPath: string | null;
+            mimeType: string | null;
+            tamanhoBytes: number | null;
+            hashSha256: string | null;
+            entregaId: string;
+            formalizado: boolean;
+            assinaturaDigital: boolean;
+            origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaEntrega | null;
+        }[];
         fornecedor: {
             id: string;
             nome: string;
@@ -617,19 +617,19 @@ export declare class EntregaService {
                 exercicio: number;
             };
         } & {
-            contratoId: string;
-            numero: string;
             id: string;
-            dreId: string;
-            observacoes: string | null;
             status: import(".prisma/client").$Enums.StatusProgramacaoEntrega;
-            versao: number;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
+            numero: string;
             municipioId: string | null;
+            observacoes: string | null;
+            dreId: string;
+            versao: number;
+            contratoId: string;
             fornecedorId: string;
             unidadeEscolarId: string;
             dataPrevista: Date;
@@ -650,34 +650,34 @@ export declare class EntregaService {
             status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
             createdAt: Date;
             updatedAt: Date;
+            deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            deletedAt: Date | null;
-            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
             descricao: string;
             responsavelId: string | null;
+            tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
+            dataResolucao: Date | null;
+            entregaId: string;
             dataOcorrencia: Date;
             evidencias: string | null;
             tratativa: string | null;
-            dataResolucao: Date | null;
             resolvidaPor: string | null;
-            entregaId: string;
             entregaItemId: string | null;
         }[];
     } & {
-        numero: string;
         id: string;
-        dreId: string;
-        observacoes: string | null;
         status: import(".prisma/client").$Enums.StatusEntrega;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        deletedAt: Date | null;
+        numero: string;
         municipioId: string | null;
-        programacaoId: string;
+        observacoes: string | null;
+        dreId: string;
         fornecedorId: string;
+        programacaoId: string;
         unidadeEscolarId: string;
         dataEntrega: Date;
         numeroDocumento: string | null;

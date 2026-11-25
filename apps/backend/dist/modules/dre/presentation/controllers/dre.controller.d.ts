@@ -5,46 +5,46 @@ export declare class DREController {
     private readonly dreService;
     constructor(dreService: DREService);
     create(dto: CreateDREDto, req: Request): Promise<{
-        _count: {
-            vinculosEscolas: number;
-        };
         entidadeExecutora: {
             id: string;
             nome: string;
+        };
+        _count: {
+            vinculosEscolas: number;
         };
     } & {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
-        codigo: string | null;
         entidadeExecutoraId: string;
-        municipioSede: string | null;
+        nome: string;
         ativo: boolean;
-        deletedAt: Date | null;
+        codigo: string | null;
+        municipioSede: string | null;
     }>;
     findAll(req: Request): Promise<({
-        _count: {
-            vinculosEscolas: number;
-        };
         entidadeExecutora: {
             id: string;
             nome: string;
+        };
+        _count: {
+            vinculosEscolas: number;
         };
     } & {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
-        codigo: string | null;
         entidadeExecutoraId: string;
-        municipioSede: string | null;
+        nome: string;
         ativo: boolean;
-        deletedAt: Date | null;
+        codigo: string | null;
+        municipioSede: string | null;
     })[]>;
     findOne(id: string, req: Request): Promise<{
         entidadeExecutora: {
@@ -55,36 +55,36 @@ export declare class DREController {
         vinculosEscolas: ({
             escola: {
                 id: string;
-                nome: string;
-                codigo: string | null;
                 municipio: {
                     nome: string;
                 };
+                nome: string;
+                codigo: string | null;
             };
         } & {
             id: string;
-            dreId: string;
-            escolaId: string;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            ativo: boolean;
+            escolaId: string;
             vigenciaInicio: Date;
             vigenciaFim: Date | null;
+            dreId: string;
+            ativo: boolean;
         })[];
     } & {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
-        codigo: string | null;
         entidadeExecutoraId: string;
-        municipioSede: string | null;
+        nome: string;
         ativo: boolean;
-        deletedAt: Date | null;
+        codigo: string | null;
+        municipioSede: string | null;
     }>;
     update(id: string, dto: UpdateDREDto, req: Request): Promise<{
         entidadeExecutora: {
@@ -95,14 +95,14 @@ export declare class DREController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
-        codigo: string | null;
         entidadeExecutoraId: string;
-        municipioSede: string | null;
+        nome: string;
         ativo: boolean;
-        deletedAt: Date | null;
+        codigo: string | null;
+        municipioSede: string | null;
     }>;
     delete(id: string, req: Request): Promise<{
         message: string;
@@ -112,25 +112,25 @@ export declare class EscolaVinculoDREController {
     private readonly dreService;
     constructor(dreService: DREService);
     vincularDRE(escolaId: string, dto: VincularEscolaDto, req: Request): Promise<{
-        dre: {
+        escola: {
             id: string;
             nome: string;
         };
-        escola: {
+        dre: {
             id: string;
             nome: string;
         };
     } & {
         id: string;
-        dreId: string;
-        escolaId: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        ativo: boolean;
+        escolaId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
+        dreId: string;
+        ativo: boolean;
     }>;
     desvincularDRE(vinculoId: string, req: Request): Promise<{
         message: string;
@@ -143,42 +143,42 @@ export declare class EntidadesExecutorasController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
+        municipioId: string | null;
         nome: string;
         ativo: boolean;
-        deletedAt: Date | null;
-        municipioId: string | null;
-        tipo: string;
         uf: string;
+        tipo: string;
         cnpj: string | null;
     }[]>;
     criar(dto: CreateEntidadeDto, req: Request): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
+        municipioId: string | null;
         nome: string;
         ativo: boolean;
-        deletedAt: Date | null;
-        municipioId: string | null;
-        tipo: string;
         uf: string;
+        tipo: string;
         cnpj: string | null;
     }>;
     atualizar(id: string, dto: UpdateEntidadeDto, req: Request): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
+        municipioId: string | null;
         nome: string;
         ativo: boolean;
-        deletedAt: Date | null;
-        municipioId: string | null;
-        tipo: string;
         uf: string;
+        tipo: string;
         cnpj: string | null;
     }>;
 }

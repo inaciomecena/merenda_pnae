@@ -37,10 +37,24 @@ export declare class DashboardController {
                 nome: string;
                 quantidade: number;
             }[];
-            municipiosDemanda: never[];
-            municipiosOferta: never[];
-            distribuicaoProdutos: never[];
-            evolucaoMensal: never[];
+            municipiosDemanda: {
+                nome: string;
+                quantidade: number;
+            }[];
+            municipiosOferta: {
+                nome: string;
+                quantidade: number;
+            }[];
+            distribuicaoProdutos: {
+                nome: string;
+                quantidade: number;
+            }[];
+            evolucaoMensal: {
+                mes: number;
+                importacoes: number;
+                balizamentos: number;
+                propostas: number;
+            }[];
         };
     }>;
     getKPIs(ano?: number, municipioId?: string, req?: Request): Promise<{
@@ -76,22 +90,38 @@ export declare class DashboardController {
             nome: string;
             quantidade: number;
         }[];
-        municipiosDemanda: never[];
-        municipiosOferta: never[];
-        distribuicaoProdutos: never[];
-        evolucaoMensal: never[];
+        municipiosDemanda: {
+            nome: string;
+            quantidade: number;
+        }[];
+        municipiosOferta: {
+            nome: string;
+            quantidade: number;
+        }[];
+        distribuicaoProdutos: {
+            nome: string;
+            quantidade: number;
+        }[];
+        evolucaoMensal: {
+            mes: number;
+            importacoes: number;
+            balizamentos: number;
+            propostas: number;
+        }[];
     }>;
     getRanking(tipo: string, limit?: number, municipioId?: string, req?: Request): Promise<{
         nome: string;
         quantidade: number;
     }[] | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[]>;
     getMapaDados(req?: Request): Promise<{
         id: string;
@@ -107,49 +137,57 @@ export declare class DashboardController {
         nome: string;
         quantidade: number;
     }[] | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[]>;
     getMunicipios(limit?: number, req?: Request): Promise<{
         nome: string;
         quantidade: number;
     }[] | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[]>;
     getEscolas(limit?: number, req?: Request): Promise<{
         nome: string;
         quantidade: number;
     }[] | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[]>;
     getProdutores(limit?: number, req?: Request): Promise<{
         nome: string;
         quantidade: number;
     }[] | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[]>;
     exportar(tipo: string, ano?: number, municipioId?: string, res?: Response, req?: Request): Promise<{
         editais: {
@@ -183,21 +221,37 @@ export declare class DashboardController {
             nome: string;
             quantidade: number;
         }[];
-        municipiosDemanda: never[];
-        municipiosOferta: never[];
-        distribuicaoProdutos: never[];
-        evolucaoMensal: never[];
+        municipiosDemanda: {
+            nome: string;
+            quantidade: number;
+        }[];
+        municipiosOferta: {
+            nome: string;
+            quantidade: number;
+        }[];
+        distribuicaoProdutos: {
+            nome: string;
+            quantidade: number;
+        }[];
+        evolucaoMensal: {
+            mes: number;
+            importacoes: number;
+            balizamentos: number;
+            propostas: number;
+        }[];
     } | {
         nome: string;
         quantidade: number;
     }[] | {
-        editais: number;
         nome: string;
         codigo: string | null;
+        municipio: string | null;
+        editais: number;
     }[] | {
+        nome: string;
+        municipio: string | null;
         matches: number;
         produtos: number;
-        nome: string;
     }[] | {
         erro: string;
     }>;
