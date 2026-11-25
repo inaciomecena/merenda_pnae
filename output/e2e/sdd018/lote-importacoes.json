@@ -1,0 +1,112 @@
+[
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 002 2026 - ALTO PARAGUAI - RURAL.docx.pdf",
+    "ok": true,
+    "id": "8b60f17a-68f4-4331-9b6b-429c5675941b",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 53,
+    "completos": 42,
+    "municipio": "Alto",
+    "numero": "002/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 004 2026 - ARENÁPOLIS.docx.pdf",
+    "ok": true,
+    "id": "76f8ff49-9a97-40c2-90c3-1831274b84db",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 5,
+    "completos": 3,
+    "municipio": "Arenápolis",
+    "numero": "004/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 005 2026 - NORTELÂNDIA.docx.pdf",
+    "ok": true,
+    "id": "f05adf20-fd76-4eda-8e8f-f0c0d4d118bd",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 53,
+    "completos": 42,
+    "municipio": "Nortelândia",
+    "numero": "005/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 006 2026 - NOVA MARILÂNDIA.docx.pdf",
+    "ok": true,
+    "id": "c2c84d1b-36f0-4ec4-a3ad-a68093651fce",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 46,
+    "completos": 32,
+    "municipio": "Nova Marilândia",
+    "numero": "006/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 007 2026 - SANTO AFONSO.docx.pdf",
+    "ok": true,
+    "id": "3dfd8bd2-8e0f-4a4a-acbe-9da099d68d3f",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 52,
+    "completos": 40,
+    "municipio": "Santo Afonso",
+    "numero": "007/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 008 2026 - NOBRES.docx.pdf",
+    "ok": true,
+    "id": "0c2b4d67-9763-4777-8d68-be917c4a1c35",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 53,
+    "completos": 42,
+    "municipio": "Nobres",
+    "numero": "008/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 009 2026 - ROSÁRIO OESTE.docx.pdf",
+    "ok": true,
+    "id": "668be7ce-cf37-4125-aa7b-35154043262d",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 53,
+    "completos": 42,
+    "municipio": "Rosário Oeste",
+    "numero": "009/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 010 2026 - SÃO JOSÉ DO RIO CLARO.docx.pdf",
+    "ok": true,
+    "id": "19b40a8a-c981-4eb3-9fe9-76b4d315ac4f",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 53,
+    "completos": 40,
+    "municipio": "São José do Rio Claro",
+    "numero": "010/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 011 2026 - NOVA MARINGÁ.docx (1).pdf",
+    "ok": true,
+    "id": "14998439-02c0-4872-8227-c648322e22fb",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 46,
+    "completos": 32,
+    "municipio": "Nova Maringá",
+    "numero": "011/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 012 2026 - NOVA MUTUM - RURAL.docx.pdf",
+    "ok": true,
+    "id": "28e58970-2412-4e97-8406-74c0726daa07",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 52,
+    "completos": 39,
+    "municipio": "Nova Mutum",
+    "numero": "012/2026"
+  },
+  {
+    "file": "EDITAL - CHAMADA PÚBLICA 014 2026 - SANTA RITA DO TRIVELATO.docx.pdf",
+    "ok": true,
+    "id": "bb62515d-eeb5-4204-a34b-8f1c8a7dfd70",
+    "status": "PENDENTE_CONFERENCIA",
+    "itens": 46,
+    "completos": 32,
+    "municipio": "Santa Rita do Trivelato",
+    "numero": "014/2026"
+  }
+]

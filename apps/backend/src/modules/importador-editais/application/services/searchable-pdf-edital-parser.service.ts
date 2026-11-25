@@ -424,9 +424,18 @@ export class SearchablePdfEditalParserService extends ParserService {
   }
 
   private extractMunicipio(lines: string[], fileName: string): string | undefined {
-    const fromFileName = fileName.match(/-\s*([A-ZÁÀÃÂÉÊÍÓÔÕÚÇa-záàãâéêíóôõúç\s]+)\.pdf$/i);
-    if (fromFileName?.[1]) {
-      return fromFileName[1].replace(/\s+/g, ' ').trim();
+    // Os nomes reais vêm como "... - MUNICÍPIO.docx.pdf" e alguns
+    // possuem o sufixo " - RURAL". Remover as extensões primeiro evita
+    // que o parser capture apenas a última palavra do município.
+    const nomeSemExtensao = fileName
+      .replace(/\.pdf$/i, '')
+      .replace(/\.docx(?: \(\d+\))?$/i, '');
+    const marcador = nomeSemExtensao.lastIndexOf(' - ');
+    if (marcador >= 0) {
+      const candidato = nomeSemExtensao.slice(marcador + 3).replace(/\s*-\s*RURAL$/i, '').trim();
+      if (candidato && !/^(?:RURAL|DOCX)$/i.test(candidato)) {
+        return candidato.replace(/\s+/g, ' ').trim();
+      }
     }
 
     const joined = `${lines.join(' ')} ${fileName}`;

@@ -346,9 +346,15 @@ let SearchablePdfEditalParserService = class SearchablePdfEditalParserService ex
         return yearMatch ? Number(yearMatch[1]) : undefined;
     }
     extractMunicipio(lines, fileName) {
-        const fromFileName = fileName.match(/-\s*([A-ZÁÀÃÂÉÊÍÓÔÕÚÇa-záàãâéêíóôõúç\s]+)\.pdf$/i);
-        if (fromFileName?.[1]) {
-            return fromFileName[1].replace(/\s+/g, ' ').trim();
+        const nomeSemExtensao = fileName
+            .replace(/\.pdf$/i, '')
+            .replace(/\.docx(?: \(\d+\))?$/i, '');
+        const marcador = nomeSemExtensao.lastIndexOf(' - ');
+        if (marcador >= 0) {
+            const candidato = nomeSemExtensao.slice(marcador + 3).replace(/\s*-\s*RURAL$/i, '').trim();
+            if (candidato && !/^(?:RURAL|DOCX)$/i.test(candidato)) {
+                return candidato.replace(/\s+/g, ' ').trim();
+            }
         }
         const joined = `${lines.join(' ')} ${fileName}`;
         const matches = [...joined.matchAll(/munic[ií]pio de\s+([A-ZÁÀÃÂÉÊÍÓÔÕÚÇa-záàãâéêíóôõúç\s]+?)(?:\/MT|-MT|, MT| no ano|, para| para)/gi)];
