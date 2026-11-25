@@ -1,0 +1,40 @@
+{
+  "importacaoId": "e503a878-dda6-43d0-8ddc-b6e8176c5048",
+  "results": [
+    {
+      "tela": "Login",
+      "status": "OK",
+      "detalhe": "http://localhost:5175/dashboard"
+    },
+    {
+      "tela": "Importação PDF Diamantino",
+      "status": "OK",
+      "detalhe": "importacaoId=e503a878-dda6-43d0-8ddc-b6e8176c5048"
+    },
+    {
+      "tela": "Conferência: total de itens",
+      "status": "OK",
+      "detalhe": "itens=53 (esperado 53)"
+    },
+    {
+      "tela": "Conferência: pendentes",
+      "status": "OK",
+      "detalhe": "pendentes=11 (esperado 11)"
+    },
+    {
+      "tela": "Conferência: badges OK",
+      "status": "OK",
+      "detalhe": "badges=42"
+    },
+    {
+      "tela": "Botão confirmar importação",
+      "status": "OK",
+      "detalhe": ""
+    },
+    {
+      "tela": "Lista de editais: edital 003/2026 Diamantino",
+      "status": "OK",
+      "detalhe": ""
+    }
+  ]
+}

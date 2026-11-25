@@ -149,17 +149,30 @@ export class SearchablePdfEditalParserService extends ParserService {
   private extractItemsSection(lines: string[], startIndex: number): string[] {
     const section = lines.slice(startIndex);
     const itemsSection: string[] = [];
-    let foundItem = false;
+    const HEADER_LINES = [
+      /^PRODUTO COM/i,
+      /^ESPECIFICAÇÃO TÉCNICA/i,
+      /^UNIDAD/i,
+      /^E DE$/i,
+      /^MEDIDA$/i,
+      /^QUANTIDADE$/i,
+      /^ESTIMADA$/i,
+      /^PREÇO$/i,
+      /^DE$/i,
+      /^AQUISIÇÃ/i,
+      /^O$/i,
+      /^UNITÁRIO$/i,
+      /^R\$$/i,
+      /^VALOR$/i,
+      /^TOTAL R\$$/i,
+      /^PERÍODO DE$/i,
+      /^FORNECIMENTO$/i,
+    ];
 
     for (const line of section) {
-      if (/^\d+[.)]?\s*$/.test(line)) {
-        foundItem = true;
+      if (HEADER_LINES.some((pattern) => pattern.test(line))) {
+        continue;
       }
-
-      if (foundItem && /^\d+[.)]\s+[A-ZÁÀÃÂÉÊÍÓÔÕÚÇ]/.test(line)) {
-        break;
-      }
-
       itemsSection.push(line);
     }
 
@@ -169,31 +182,66 @@ export class SearchablePdfEditalParserService extends ParserService {
   private parseItems(lines: string[]): ParsedImportItem[] {
     const blocks: string[][] = [];
     let current: string[] = [];
+    let expectedNumber = 1;
 
     for (const line of lines) {
+      const standaloneMatch = line.match(/^(\d+)$/);
+      const dottedStandaloneMatch = line.match(/^(\d+)\.\s*$/);
       const inlineItemMatch = line.match(/^(\d+)\s+(.+)$/);
-      const dottedItemMatch = line.match(/^(\d+)\.\s*$/);
+      const numberedTextMatch = line.match(/^(\d+)\s*\.\s*([A-Za-zÁÀÃÂÉÊÍÓÔÕÚÇ(].+)$/);
+      const mergedInlineMatch = inlineItemMatch?.[2]?.match(/^(\d+)\.\s*(.+)$/);
 
-      if (/^\d+$/.test(line) || dottedItemMatch) {
-        if (current.length > 0) {
-          blocks.push(current);
-        }
-
-        const num = dottedItemMatch ? dottedItemMatch[1] : line;
-        current = [num];
+      // Numero quebrado entre linhas: "1" (bloco aberto) + "0. PRODUTO".
+      if (
+        current.length === 1 &&
+        /^\d+$/.test(current[0]) &&
+        inlineItemMatch &&
+        mergedInlineMatch &&
+        Number(inlineItemMatch[1] + mergedInlineMatch[1]) === expectedNumber
+      ) {
+        current = [String(expectedNumber), mergedInlineMatch[2]];
+        expectedNumber += 1;
         continue;
       }
 
+      // Numero quebrado inline: "1 0. PRODUTO" corresponde ao item 10.
       if (
         inlineItemMatch &&
-        /[A-Za-zÁÀÃÂÉÊÍÓÔÕÚÇáàãâéêíóôõúç]/.test(inlineItemMatch[2]) &&
-        !/^R\$/i.test(inlineItemMatch[2])
+        mergedInlineMatch &&
+        Number(inlineItemMatch[1] + mergedInlineMatch[1]) === expectedNumber
       ) {
         if (current.length > 0) {
           blocks.push(current);
         }
+        current = [String(expectedNumber), mergedInlineMatch[2]];
+        expectedNumber += 1;
+        continue;
+      }
 
-        current = [inlineItemMatch[1], inlineItemMatch[2]];
+      const numeroCandidato =
+        standaloneMatch?.[1] ?? dottedStandaloneMatch?.[1] ?? numberedTextMatch?.[1];
+
+      // Fim da tabela: numeracao menor que a esperada indica que o PDF voltou
+      // a numerar secoes/clausulas do edital (ex.: "2. Da metodologia de preco").
+      if (numeroCandidato && Number(numeroCandidato) < expectedNumber && current.length > 0) {
+        blocks.push(current);
+        current = [];
+        break;
+      }
+
+      const textoNovoItem =
+        numberedTextMatch?.[2] ??
+        (inlineItemMatch && Number(inlineItemMatch[1]) === expectedNumber ? inlineItemMatch[2] : undefined);
+      const iniciaNovoItem =
+        (numeroCandidato !== undefined && Number(numeroCandidato) === expectedNumber) ||
+        Boolean(textoNovoItem);
+
+      if (iniciaNovoItem) {
+        if (current.length > 0) {
+          blocks.push(current);
+        }
+        current = textoNovoItem ? [String(expectedNumber), textoNovoItem] : [String(expectedNumber)];
+        expectedNumber += 1;
         continue;
       }
 
@@ -209,117 +257,114 @@ export class SearchablePdfEditalParserService extends ParserService {
     }
 
     return blocks
-      .map((block) => this.parseItemBlock(block))
+      .map((block, index, all) => this.parseItemBlock(block, all[index + 1]))
       .filter((item): item is ParsedImportItem => item !== null);
   }
 
-  private parseItemBlock(block: string[]): ParsedImportItem | null {
-    const numberLine = block[0];
-    const numeroItem = Number(numberLine);
+  private joinSummaryFragment(nextBlock: string[] | undefined): string | undefined {
+    if (!nextBlock) {
+      return undefined;
+    }
+    for (const candidate of nextBlock.slice(0, 4)) {
+      if (/^\d{1,3}(?:\.\d{3})*,\d{2}$/.test(candidate)) {
+        return candidate;
+      }
+    }
+    return undefined;
+  }
+
+  private parseItemBlock(block: string[], nextBlock?: string[]): ParsedImportItem | null {
+    const numeroItem = Number(block[0]);
 
     if (!Number.isInteger(numeroItem)) {
       return null;
     }
 
-    const summaryIndex = block.findIndex((line) => /R\$\s*\d{1,3}(?:\.\d{3})*,\d{2}\s+R\$\s*\d{1,3}(?:\.\d{3})*,\d{2}$/.test(line));
-    const summaryLine = summaryIndex >= 0 ? block[summaryIndex] : undefined;
+    const summary = this.extractSummary(block, nextBlock);
 
-    const unitQtyIndex = block.findIndex((line) => this.isUnitQuantityLine(line) && !/R\$/.test(line));
-    const unitQtyLine = unitQtyIndex >= 0 ? block[unitQtyIndex] : undefined;
-
-    const skipIndices = new Set<number>();
-    if (summaryIndex >= 0) skipIndices.add(summaryIndex);
-    if (unitQtyIndex >= 0 && unitQtyIndex !== summaryIndex) skipIndices.add(unitQtyIndex);
-
-    const detailLines = block.slice(1).filter((_, i) => !skipIndices.has(i + 1));
+    const detailLines = block
+      .slice(1)
+      .filter((line) => !this.isSummaryLine(line) && !this.isUnitOnlyLine(line) && !this.isIsolatedTotalLine(line));
     const detailText = detailLines.join(' ').replace(/\s+/g, ' ').trim();
-    // O nome sempre começa nas primeiras linhas do bloco. Usar esse recorte
-    // evita que uma linha de especificação (ex.: "sujidades") vire o produto
-    // quando o PDF quebra a descrição entre páginas.
     const headerText = block.slice(1, 6).join(' ').replace(/\s+/g, ' ').trim();
     const extracted = this.extractProductName(headerText || detailText);
-    const produtoOriginal = extracted.produtoOriginal;
-    const especificacao = detailText || extracted.especificacao;
-    const observacoes = extracted.observacoes;
+    const produtoOriginal = extracted.produtoOriginal.replace(/^[.\s]+/, '').trim();
 
-    let summary = summaryLine ? this.parseSummaryLine(summaryLine) : undefined;
-
-    if (!summary?.quantidade && unitQtyLine) {
-      summary = this.parseUnitQuantityLine(unitQtyLine, summary);
-    }
-
-    const quantidade = summary?.quantidade;
-    const unidade = summary?.unidade;
-    const precoUnitario = summary?.precoUnitario;
-    const valorTotal = summary?.valorTotal;
-    const pendenteConferencia = !produtoOriginal || !quantidade || !unidade;
+    const pendenteConferencia = !produtoOriginal || !summary.quantidade || !summary.unidade;
 
     return {
       numeroItem,
       produtoOriginal: produtoOriginal || `ITEM ${numeroItem}`,
-      especificacao,
-      quantidade,
-      unidade,
-      precoUnitario,
-      valorTotal,
-      observacoes,
+      especificacao: detailText || extracted.especificacao,
+      quantidade: summary.quantidade,
+      unidade: summary.unidade,
+      precoUnitario: summary.precoUnitario,
+      valorTotal: summary.valorTotal,
+      observacoes: extracted.observacoes,
       pendenteConferencia,
     };
   }
 
-  private parseSummaryLine(line: string): { unidade?: string; quantidade?: number; precoUnitario?: number; valorTotal?: number } {
-    const regex = new RegExp(
-      `^(?<prefix>.*?)(?:(?<unit>${UNIT_PATTERN})\\s+)?(?<quantity>\\d+(?:\\.\\d{3})*(?:,\\d+)?)\\s+R\\$\\s*(?<unitPrice>\\d{1,3}(?:\\.\\d{3})*,\\d{2})\\s+R\\$\\s*(?<total>\\d{1,3}(?:\\.\\d{3})*,\\d{2})$`,
+  private extractSummary(
+    block: string[],
+    nextBlock?: string[],
+  ): { unidade?: string; quantidade?: number; precoUnitario?: number; valorTotal?: number } {
+    const unitRegex = new RegExp(`^(${UNIT_PATTERN})$`, 'i');
+    const summaryRegex = new RegExp(
+      String.raw`^(?:(?<unit>${UNIT_PATTERN})\s+)?(?<qty>\d{1,3}(?:\.\d{3})*,\d{2}|\d[\d.]*)\s+R\$\s*(?<price>\d{1,3}(?:\.\d{3})*,\d{2})(?:\s+R\$\s*(?<total>\d{1,3}(?:\.\d{3})*,\d{2}))?`,
       'i',
     );
 
-    const match = line.match(regex);
-    if (!match?.groups) {
-      return {};
+    let unidade: string | undefined;
+    let quantidade: number | undefined;
+    let precoUnitario: number | undefined;
+    let valorTotal: number | undefined;
+
+    for (let index = 1; index < block.length; index += 1) {
+      const line = block[index];
+      const unitOnlyMatch = line.match(unitRegex);
+      if (unitOnlyMatch) {
+        unidade = unitOnlyMatch[1];
+        continue;
+      }
+
+      const match = line.match(summaryRegex);
+      if (!match?.groups) {
+        continue;
+      }
+
+      quantidade = this.parseDecimal(match.groups.qty);
+      precoUnitario = this.parseDecimal(match.groups.price);
+      if (match.groups.total) {
+        valorTotal = this.parseDecimal(match.groups.total);
+      } else {
+        const isolated = block[index + 1]?.match(/^(\d{1,3}(?:\.\d{3})*,\d{2})$/);
+        const fragment = isolated?.[1] ?? this.joinSummaryFragment(nextBlock);
+        if (fragment) {
+          valorTotal = this.parseDecimal(fragment);
+        }
+      }
+      break;
     }
 
-    const rawUnit = match.groups.unit || this.findTrailingUnit(match.groups.prefix || '');
-
     return {
-      unidade: rawUnit ? this.normalizeUnit(rawUnit) : undefined,
-      quantidade: this.parseDecimal(match.groups.quantity),
-      precoUnitario: this.parseDecimal(match.groups.unitPrice),
-      valorTotal: this.parseDecimal(match.groups.total),
+      unidade: unidade ? this.normalizeUnit(unidade) : undefined,
+      quantidade,
+      precoUnitario,
+      valorTotal,
     };
   }
 
-  private findTrailingUnit(value: string): string | undefined {
-    const normalized = value.trim().split(/\s+/).at(-1);
-    return normalized || undefined;
+  private isSummaryLine(line: string): boolean {
+    return /\d[\d.]*\s+R\$\s*\d{1,3}(?:\.\d{3})*,\d{2}/.test(line);
   }
 
-  private isUnitQuantityLine(line: string): boolean {
-    return /^(?:Quilograma|Quilogramas|Kg|kg|Kilo|Quilo|Litro|Litros|L|l|Mililitro|Mililitros|ML|ml|Unidade|Unidades|Un|un|Pacote|Pacotes|Caixa|Caixas|Maço|Maços|Maco|Macos|Bandeja|Bandejas|Duzia|Dúzia|Duzias|Dúzias|Unidade de \d+\s*(?:Kg|kg|g|ml|l|L|un|unidades)?)/i.test(line);
+  private isUnitOnlyLine(line: string): boolean {
+    return new RegExp(`^${UNIT_PATTERN}$`, 'i').test(line);
   }
 
-  private parseUnitQuantityLine(line: string, existing?: { unidade?: string; quantidade?: number; precoUnitario?: number; valorTotal?: number }): { unidade?: string; quantidade?: number; precoUnitario?: number; valorTotal?: number } {
-    const unitMatch = line.match(/^(Quilograma|Quilogramas|Kg|kg|Kilo|Quilo|Litro|Litros|L|l|Mililitro|Mililitros|ML|ml|Unidade de \d+\s*(?:Kg|kg|g|ml|l|L|un|unidades)?|Unidade|Unidades|Un|un|Pacote|Pacotes|Caixa|Caixas|Maço|Maços|Maco|Macos|Bandeja|Bandejas|Duzia|Dúzia|Duzias|Dúzias)\s+(\d[\d.]*)$/i);
-
-    if (unitMatch) {
-      return {
-        unidade: this.normalizeUnit(unitMatch[1]),
-        quantidade: this.parseDecimal(unitMatch[2]),
-        precoUnitario: existing?.precoUnitario,
-        valorTotal: existing?.valorTotal,
-      };
-    }
-
-    const qtyMatch = line.match(/^(\d[\d.]*)$/);
-    if (qtyMatch) {
-      return {
-        unidade: existing?.unidade,
-        quantidade: this.parseDecimal(qtyMatch[1]),
-        precoUnitario: existing?.precoUnitario,
-        valorTotal: existing?.valorTotal,
-      };
-    }
-
-    return existing || {};
+  private isIsolatedTotalLine(line: string): boolean {
+    return /^\d{1,3}(?:\.\d{3})*,\d{2}$/.test(line);
   }
 
   private extractProductName(detailText: string): { produtoOriginal: string; especificacao?: string; observacoes?: string } {
@@ -374,7 +419,7 @@ export class SearchablePdfEditalParserService extends ParserService {
     }
 
     const joined = `${lines.join(' ')} ${fileName}`;
-    const yearMatch = joined.match(/ano letivo de (\d{4})/i) || joined.match(/\b(20\d{2})\b/);
+    const yearMatch = joined.match(/ano letivo de (\d{4})/i) || joined.match(/\\b(20\d{2})\\b/);
     return yearMatch ? Number(yearMatch[1]) : undefined;
   }
 
@@ -411,13 +456,13 @@ export class SearchablePdfEditalParserService extends ParserService {
 
   private extractData(lines: string[]): string | undefined {
     const joined = lines.slice(0, 80).join(' ');
-    const numericMatch = joined.match(/\b(\d{2}\/\d{2}\/\d{4})\b/);
+    const numericMatch = joined.match(/\\b(\d{2}\/\d{2}\/\d{4})\\b/);
     if (numericMatch) {
       return this.normalizeDate(numericMatch[1]);
     }
 
     const extensoMatch = joined.match(
-      /\b(\d{1,2}\s+de\s+(janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+\d{4})\b/i,
+      /\\b(\d{1,2}\s+de\s+(janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+\d{4})\\b/i,
     );
 
     return extensoMatch ? this.normalizeDate(extensoMatch[1]) : undefined;

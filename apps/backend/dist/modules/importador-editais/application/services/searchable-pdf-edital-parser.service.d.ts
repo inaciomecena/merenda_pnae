@@ -6,11 +6,12 @@ export declare class SearchablePdfEditalParserService extends ParserService {
     private findTableStart;
     private extractItemsSection;
     private parseItems;
+    private joinSummaryFragment;
     private parseItemBlock;
-    private parseSummaryLine;
-    private findTrailingUnit;
-    private isUnitQuantityLine;
-    private parseUnitQuantityLine;
+    private extractSummary;
+    private isSummaryLine;
+    private isUnitOnlyLine;
+    private isIsolatedTotalLine;
     private extractProductName;
     private extractTitle;
     private extractNumero;

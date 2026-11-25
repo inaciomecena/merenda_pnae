@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const page = await b.newPage();
+  await page.goto('http://localhost:5175/login', { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2000);
+  await page.locator('input').first().fill('admin@seaf.gov.br');
+  await page.locator('input[type=password]').fill('Admin@123');
+  await page.getByRole('button', { name: /entrar/i }).click();
+  await page.waitForURL(/dashboard/, { timeout: 20000 });
+  await page.goto('http://localhost:5175/importacoes/cf939576-4f35-4542-b788-c3eeb486bc59/conferencia', { waitUntil: 'domcontentloaded' });
+  await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
+  await page.waitForTimeout(4000);
+  console.log('URL:', page.url());
+  console.log('tbody count:', await page.locator('table tbody').count());
+  console.log('tr count:', await page.locator('table tbody tr').count());
+  const txt = await page.locator('main, #root, body').first().innerText().catch(() => '');
+  console.log('=== TEXTO (2000) ===');
+  console.log(txt.slice(0, 2000));
+  await page.screenshot({ path: '../../output/e2e/sdd018/conferencia-probe.png', fullPage: true });
+  await b.close();
+})().catch(e => { console.error('ERR', e.message); process.exit(1); });
