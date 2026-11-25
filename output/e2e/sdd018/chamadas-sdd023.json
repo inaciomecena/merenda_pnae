@@ -1,0 +1,100 @@
+[
+  {
+    "numero": "001/2026",
+    "editalId": "a964d22f-973b-44df-a772-8d50fbf843e6",
+    "chamadaId": "ca45c0c4-45ab-4eed-9af5-bc6c51742aa3",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Alto Paraguai"
+  },
+  {
+    "numero": "002/2026",
+    "editalId": "82f9e25e-af6e-4b17-a71b-63457a316fc4",
+    "chamadaId": "686c1296-bb3a-4478-8e70-8d412b1e87da",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Alto Paraguai"
+  },
+  {
+    "numero": "003/2026",
+    "editalId": "fee4fdab-352c-4650-a549-7a5b9c3899c2",
+    "chamadaId": "69bd32b6-2700-43b0-8168-0781e7002227",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Diamantino"
+  },
+  {
+    "numero": "004/2026",
+    "editalId": "633e26e7-f723-4082-9327-367f4292a4ef",
+    "chamadaId": "4bad9b3d-d59e-48c5-a867-5f2d5e233161",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Arenápolis"
+  },
+  {
+    "numero": "005/2026",
+    "editalId": "e5507033-ac76-448e-8b82-12c5f670f6db",
+    "chamadaId": "67b3df5c-0e55-4c64-8688-77a0be720694",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Nortelândia"
+  },
+  {
+    "numero": "006/2026",
+    "editalId": "3a89f9e8-6ae0-47a2-a57a-7d2c1aaf1ef9",
+    "chamadaId": "c43536ea-2c8c-4e67-897b-791010fa2457",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Nova Marilândia"
+  },
+  {
+    "numero": "007/2026",
+    "editalId": "72344c8f-6bf0-4c78-a185-344b758c8df3",
+    "chamadaId": "c9525d06-10fb-4bb7-adf5-404f8cffbe9b",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Santo Afonso"
+  },
+  {
+    "numero": "008/2026",
+    "editalId": "3581352e-2a25-4c74-8242-03eea85f6a01",
+    "chamadaId": "4eb213c4-73a1-4a2e-b8c9-53413bdbd875",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Nobres"
+  },
+  {
+    "numero": "009/2026",
+    "editalId": "887bc27f-5775-4df4-a8b1-fb0006a70bd2",
+    "chamadaId": "56463909-fa92-4d75-943b-bc6dcf3c5a78",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Rosário Oeste"
+  },
+  {
+    "numero": "010/2026",
+    "editalId": "01dfac26-e2f9-4f8f-b1a0-fc38d96797e2",
+    "chamadaId": "6a05c3b2-2dca-4f1d-9f30-8aff9ef0086d",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "São José do Rio Claro"
+  },
+  {
+    "numero": "011/2026",
+    "editalId": "7a542ccf-7b2b-4c2f-9f5d-5c28e72db745",
+    "chamadaId": "73a402ba-54ff-45f7-9b36-4b6f46d25b62",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Nova Maringá"
+  },
+  {
+    "numero": "012/2026",
+    "editalId": "0fa029aa-95ee-4b1c-a370-b24e1e53f499",
+    "chamadaId": "f6c8ff22-93c3-40f5-8a25-e0745058e9a8",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Nova Mutum"
+  },
+  {
+    "numero": "013/2026",
+    "editalId": "7e15d743-fb89-4de4-af16-5cd259a27834",
+    "chamadaId": "84c5557e-9689-4636-bbec-15588de4a5e2",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Nova Mutum"
+  },
+  {
+    "numero": "014/2026",
+    "editalId": "2105539d-480d-4c6c-ac4d-cf5a65a3181d",
+    "chamadaId": "55cf63fd-f42c-4b4d-ab0d-b17ac045839b",
+    "status": "INSCRICOES_ABERTAS",
+    "municipio": "Santa Rita do Trivelato"
+  }
+]

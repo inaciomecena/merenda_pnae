@@ -1,0 +1,114 @@
+[
+  {
+    "chamada": "001/2026",
+    "chamadaId": "ca45c0c4-45ab-4eed-9af5-bc6c51742aa3",
+    "projetoId": "83d784b3-e14a-4ec3-9a5f-ea8baed6f0fd",
+    "classificacaoId": "67837b86-5138-4f76-8093-3726e1b56192",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "002/2026",
+    "chamadaId": "686c1296-bb3a-4478-8e70-8d412b1e87da",
+    "projetoId": "20fde87f-f79f-4e95-8330-a4eeeeaf0095",
+    "classificacaoId": "7e8f10f1-0f65-4485-b79a-50e10f27d3f2",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "003/2026",
+    "chamadaId": "69bd32b6-2700-43b0-8168-0781e7002227",
+    "projetoId": "1239aad7-6e7f-4ac2-8fe4-5264d849cb02",
+    "classificacaoId": "42b3d5a2-5e09-4fdd-a38f-1ac763caae94",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "004/2026",
+    "chamadaId": "4bad9b3d-d59e-48c5-a867-5f2d5e233161",
+    "projetoId": "971bed8d-c8bb-431c-93bb-3ed31bdbee4e",
+    "classificacaoId": "52fdc04a-4290-40ce-9adb-f85e67380ab9",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "005/2026",
+    "chamadaId": "67b3df5c-0e55-4c64-8688-77a0be720694",
+    "projetoId": "ba669f2b-6332-45bf-8884-56f23c41071c",
+    "classificacaoId": "ea903279-46ab-41be-a19b-03a512f991a9",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "006/2026",
+    "chamadaId": "c43536ea-2c8c-4e67-897b-791010fa2457",
+    "projetoId": "51e88b16-f3b9-4680-b0bf-6b4711acded8",
+    "classificacaoId": "4c309f5b-16a7-4f25-8bc2-caf1aa0d1d1e",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "007/2026",
+    "chamadaId": "c9525d06-10fb-4bb7-adf5-404f8cffbe9b",
+    "projetoId": "47592932-1656-432d-a7b5-ef7065c8f1d7",
+    "classificacaoId": "47b1457f-adec-453a-8160-4fca27e80c6c",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "008/2026",
+    "chamadaId": "4eb213c4-73a1-4a2e-b8c9-53413bdbd875",
+    "projetoId": "9cb22d4a-6449-4eb4-af2d-b0ed9175fcaa",
+    "classificacaoId": "a7403eb0-66eb-4aeb-aafb-934430e805ea",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "009/2026",
+    "chamadaId": "56463909-fa92-4d75-943b-bc6dcf3c5a78",
+    "projetoId": "125f1ef2-8dc4-4478-be4c-839767041b2a",
+    "classificacaoId": "d13a0cea-a859-4506-8f6d-286f7193ec4b",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "010/2026",
+    "chamadaId": "6a05c3b2-2dca-4f1d-9f30-8aff9ef0086d",
+    "projetoId": "57855040-1da7-46ef-8bf1-d25aee370dce",
+    "classificacaoId": "c5214f3e-c9e8-405a-b3ad-d0e68ed08a9a",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "011/2026",
+    "chamadaId": "73a402ba-54ff-45f7-9b36-4b6f46d25b62",
+    "projetoId": "a332a4fd-ff78-46d2-b1f5-cf6a23d582e5",
+    "classificacaoId": "c3c86641-f7ca-46a0-83f7-e76e47ad3025",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "012/2026",
+    "chamadaId": "f6c8ff22-93c3-40f5-8a25-e0745058e9a8",
+    "projetoId": "46a3741f-2fc1-4b9d-b5bf-1e9c1be158ac",
+    "classificacaoId": "816e377f-6a70-4b7c-a21d-a7fcd836ef7a",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "013/2026",
+    "chamadaId": "84c5557e-9689-4636-bbec-15588de4a5e2",
+    "projetoId": "21621ba0-5fd9-4b3f-b711-7af747035c75",
+    "classificacaoId": "3c3ecfed-322e-4e4f-a940-799ca2059cd1",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  },
+  {
+    "chamada": "014/2026",
+    "chamadaId": "55cf63fd-f42c-4b4d-ab0d-b17ac045839b",
+    "projetoId": "04ee8eeb-4ef4-4167-8661-8fb8aff571f3",
+    "classificacaoId": "559845fd-978e-4e83-8d23-b24877f67fa9",
+    "ok": true,
+    "statusChamada": "RESULTADO_PRELIMINAR"
+  }
+]

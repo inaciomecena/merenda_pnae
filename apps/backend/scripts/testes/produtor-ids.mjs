@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync } from 'fs';
+const API = 'http://localhost:3000/api/v1';
+const token = readFileSync('/tmp/pnae_token', 'utf8').trim();
+const H = { Authorization: 'Bearer ' + token };
+const resp = await fetch(API + '/produtores?limit=100', { headers: H }).then(r => r.json());
+const rows = resp.data.items || resp.data.data || resp.data;
+const mapa = {};
+for (const r of rows) mapa[r.nome] = r.id;
+writeFileSync('/tmp/produtores-map.json', JSON.stringify(mapa, null, 2));
+console.log('mapeados:', Object.keys(mapa).length);
+console.log('exemplo:', JSON.stringify(Object.fromEntries(Object.entries(mapa).slice(0, 4)), null, 1));
