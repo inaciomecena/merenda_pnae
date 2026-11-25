@@ -18,6 +18,7 @@ class CreateEditalDto {
     descricao;
     status;
     escolaId;
+    municipioId;
     dataPublicacao;
 }
 exports.CreateEditalDto = CreateEditalDto;
@@ -52,6 +53,11 @@ __decorate([
 ], CreateEditalDto.prototype, "escolaId", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateEditalDto.prototype, "municipioId", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsDateString)(),
     __metadata("design:type", String)
 ], CreateEditalDto.prototype, "dataPublicacao", void 0);
@@ -62,6 +68,7 @@ class UpdateEditalDto {
     descricao;
     status;
     escolaId;
+    municipioId;
     dataPublicacao;
 }
 exports.UpdateEditalDto = UpdateEditalDto;
@@ -97,6 +104,11 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], UpdateEditalDto.prototype, "escolaId", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateEditalDto.prototype, "municipioId", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsDateString)(),

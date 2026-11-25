@@ -5,6 +5,7 @@ export declare class CreateEditalDto {
     descricao?: string;
     status?: string;
     escolaId?: string;
+    municipioId?: string;
     dataPublicacao?: string;
 }
 export declare class UpdateEditalDto {
@@ -14,5 +15,6 @@ export declare class UpdateEditalDto {
     descricao?: string;
     status?: string;
     escolaId?: string;
+    municipioId?: string;
     dataPublicacao?: string;
 }

@@ -82,6 +82,7 @@ let EditaisService = class EditaisService {
         if (user?.role !== 'ADMIN')
             throw new common_2.ForbiddenException('Alteração de edital requer autorização administrativa');
         const escolaId = dto.escolaId;
+        const municipioId = dto.municipioId;
         const data = {
             ...(dto.numero !== undefined ? { numero: dto.numero } : {}),
             ...(dto.ano !== undefined ? { ano: dto.ano } : {}),
@@ -89,6 +90,9 @@ let EditaisService = class EditaisService {
             ...(dto.descricao !== undefined ? { descricao: dto.descricao } : {}),
             ...(dto.status !== undefined ? { status: dto.status } : {}),
             ...(escolaId !== undefined ? { escolaId } : {}),
+            ...(municipioId !== undefined
+                ? { municipio: municipioId ? { connect: { id: municipioId } } : { disconnect: true } }
+                : {}),
             ...(dto.dataPublicacao !== undefined ? { dataPublicacao: new Date(dto.dataPublicacao) } : {}),
             updatedBy: 'system',
         };

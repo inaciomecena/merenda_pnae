@@ -3,181 +3,167 @@
     "numero": "001/2026",
     "mun": "Alto Paraguai",
     "editalId": "a964d22f-973b-44df-a772-8d50fbf843e6",
-    "criados": 3738,
-    "atualizados": 238512,
-    "total": 53550,
+    "criados": 168,
+    "atualizados": 42,
+    "total": 168,
     "porStatus": {
-      "MATCH_AUTOMATICO": 410,
-      "SUGESTAO": 9226,
-      "PENDENTE": 43914
+      "MATCH_AUTOMATICO": 156,
+      "SUGESTAO": 12
     }
   },
   {
     "numero": "002/2026",
     "mun": "Alto Paraguai (município a corrigir)",
     "editalId": "82f9e25e-af6e-4b17-a71b-63457a316fc4",
-    "criados": 3738,
-    "atualizados": 238512,
-    "total": 53550,
+    "criados": 168,
+    "atualizados": 42,
+    "total": 168,
     "porStatus": {
-      "SUGESTAO": 3630,
-      "PENDENTE": 49920
+      "MATCH_AUTOMATICO": 156,
+      "SUGESTAO": 12
     }
   },
   {
     "numero": "003/2026",
     "mun": "Diamantino",
     "editalId": "fee4fdab-352c-4650-a549-7a5b9c3899c2",
-    "criados": 3649,
-    "atualizados": 232226,
-    "total": 52275,
+    "criados": 134,
+    "atualizados": 71,
+    "total": 134,
     "porStatus": {
-      "MATCH_AUTOMATICO": 135,
-      "SUGESTAO": 5422,
-      "PENDENTE": 46718
+      "MATCH_AUTOMATICO": 98,
+      "SUGESTAO": 36
     }
   },
   {
     "numero": "004/2026",
     "mun": "Arenápolis",
     "editalId": "633e26e7-f723-4082-9327-367f4292a4ef",
-    "criados": 267,
-    "atualizados": 11208,
-    "total": 3825,
+    "criados": 13,
+    "atualizados": 2,
+    "total": 13,
     "porStatus": {
-      "MATCH_AUTOMATICO": 14,
-      "SUGESTAO": 507,
-      "PENDENTE": 3304
+      "MATCH_AUTOMATICO": 13
     }
   },
   {
     "numero": "005/2026",
     "mun": "Nortelândia",
     "editalId": "e5507033-ac76-448e-8b82-12c5f670f6db",
-    "criados": 3738,
-    "atualizados": 238512,
-    "total": 53550,
+    "criados": 156,
+    "atualizados": 54,
+    "total": 156,
     "porStatus": {
-      "MATCH_AUTOMATICO": 283,
-      "SUGESTAO": 7101,
-      "PENDENTE": 46166
+      "MATCH_AUTOMATICO": 121,
+      "SUGESTAO": 35
     }
   },
   {
     "numero": "006/2026",
     "mun": "Nova Marilândia",
     "editalId": "3a89f9e8-6ae0-47a2-a57a-7d2c1aaf1ef9",
-    "criados": 2848,
-    "atualizados": 148877,
-    "total": 40800,
+    "criados": 114,
+    "atualizados": 46,
+    "total": 114,
     "porStatus": {
-      "MATCH_AUTOMATICO": 150,
-      "SUGESTAO": 4743,
-      "PENDENTE": 35907
+      "MATCH_AUTOMATICO": 81,
+      "SUGESTAO": 33
     }
   },
   {
     "numero": "007/2026",
     "mun": "Santo Afonso",
     "editalId": "72344c8f-6bf0-4c78-a185-344b758c8df3",
-    "criados": 39861,
-    "atualizados": 194739,
-    "total": 51000,
+    "criados": 150,
+    "atualizados": 50,
+    "total": 150,
     "porStatus": {
-      "MATCH_AUTOMATICO": 278,
-      "SUGESTAO": 6897,
-      "PENDENTE": 43825
+      "MATCH_AUTOMATICO": 116,
+      "SUGESTAO": 34
     }
   },
   {
     "numero": "008/2026",
     "mun": "Nobres",
     "editalId": "3581352e-2a25-4c74-8242-03eea85f6a01",
-    "criados": 51660,
-    "atualizados": 186765,
-    "total": 52275,
+    "criados": 147,
+    "atualizados": 58,
+    "total": 147,
     "porStatus": {
-      "MATCH_AUTOMATICO": 215,
-      "SUGESTAO": 6257,
-      "PENDENTE": 45803
+      "MATCH_AUTOMATICO": 111,
+      "SUGESTAO": 36
     }
   },
   {
     "numero": "009/2026",
     "mun": "Rosário Oeste",
     "editalId": "887bc27f-5775-4df4-a8b1-fb0006a70bd2",
-    "criados": 50400,
-    "atualizados": 182925,
-    "total": 51000,
+    "criados": 146,
+    "atualizados": 54,
+    "total": 146,
     "porStatus": {
-      "MATCH_AUTOMATICO": 267,
-      "SUGESTAO": 6679,
-      "PENDENTE": 44054
+      "MATCH_AUTOMATICO": 110,
+      "SUGESTAO": 36
     }
   },
   {
     "numero": "010/2026",
     "mun": "São José do Rio Claro",
     "editalId": "01dfac26-e2f9-4f8f-b1a0-fc38d96797e2",
-    "criados": 49140,
-    "atualizados": 181635,
-    "total": 49725,
+    "criados": 139,
+    "atualizados": 56,
+    "total": 139,
     "porStatus": {
-      "MATCH_AUTOMATICO": 207,
-      "SUGESTAO": 6032,
-      "PENDENTE": 43486
+      "MATCH_AUTOMATICO": 103,
+      "SUGESTAO": 36
     }
   },
   {
     "numero": "011/2026",
     "mun": "Nova Maringá",
     "editalId": "7a542ccf-7b2b-4c2f-9f5d-5c28e72db745",
-    "criados": 40320,
-    "atualizados": 111405,
-    "total": 40800,
+    "criados": 116,
+    "atualizados": 44,
+    "total": 116,
     "porStatus": {
-      "MATCH_AUTOMATICO": 153,
-      "SUGESTAO": 4767,
-      "PENDENTE": 35880
+      "MATCH_AUTOMATICO": 83,
+      "SUGESTAO": 33
     }
   },
   {
     "numero": "012/2026",
     "mun": "Nova Mutum Rural",
     "editalId": "0fa029aa-95ee-4b1c-a370-b24e1e53f499",
-    "criados": 47880,
-    "atualizados": 157395,
-    "total": 48450,
+    "criados": 136,
+    "atualizados": 54,
+    "total": 136,
     "porStatus": {
-      "MATCH_AUTOMATICO": 239,
-      "SUGESTAO": 6260,
-      "PENDENTE": 41951
+      "MATCH_AUTOMATICO": 109,
+      "SUGESTAO": 27
     }
   },
   {
     "numero": "013/2026",
     "mun": "Nova Mutum",
     "editalId": "7e15d743-fb89-4de4-af16-5cd259a27834",
-    "criados": 45360,
-    "atualizados": 153540,
-    "total": 45900,
+    "criados": 115,
+    "atualizados": 65,
+    "total": 115,
     "porStatus": {
-      "MATCH_AUTOMATICO": 104,
-      "SUGESTAO": 4608,
-      "PENDENTE": 41188
+      "MATCH_AUTOMATICO": 87,
+      "SUGESTAO": 28
     }
   },
   {
     "numero": "014/2026",
     "mun": "Santa Rita do Trivelato",
     "editalId": "2105539d-480d-4c6c-ac4d-cf5a65a3181d",
-    "criados": 40320,
-    "atualizados": 111405,
-    "total": 40800,
+    "criados": 115,
+    "atualizados": 45,
+    "total": 115,
     "porStatus": {
-      "MATCH_AUTOMATICO": 153,
-      "SUGESTAO": 4773,
-      "PENDENTE": 35874
+      "MATCH_AUTOMATICO": 83,
+      "SUGESTAO": 32
     }
   }
 ]

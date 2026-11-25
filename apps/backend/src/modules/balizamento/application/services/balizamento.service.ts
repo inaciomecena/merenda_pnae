@@ -40,6 +40,7 @@ export class BalizamentoService {
 
     let criados = 0;
     let atualizados = 0;
+    const melhoresPorItem = new Map<string, { scoreMatch: number; payload: any }[]>();
 
     for (const item of edital.itens) {
       let itemGerouMatch = false;
@@ -69,7 +70,7 @@ export class BalizamentoService {
 
             if (score.score === 0) continue;
 
-            const result = await this.upsertMatch({
+            const payload = {
               editalId: edital.id,
               editalItemId: item.id,
               produtoReferenciaId: produtoReferencia.id,
@@ -81,10 +82,10 @@ export class BalizamentoService {
               origemMatch: OrigemMatch.AUTOMATICO,
               motivoScore: score.motivoScore,
               observacoes: score.capacidadeSuficiente === false ? 'Capacidade menor que a quantidade solicitada.' : null,
-            });
-
-            criados += result.created ? 1 : 0;
-            atualizados += result.created ? 0 : 1;
+            };
+            const lista = melhoresPorItem.get(item.id) ?? [];
+            lista.push({ scoreMatch: score.score, payload });
+            melhoresPorItem.set(item.id, lista);
             itemGerouMatch = true;
           }
         }
@@ -105,6 +106,18 @@ export class BalizamentoService {
           observacoes: null,
         });
 
+        criados += result.created ? 1 : 0;
+        atualizados += result.created ? 0 : 1;
+      }
+    }
+
+    // Persistir apenas os melhores matches por item (top-N) para manter a
+    // base de matches enxuta e útil para a revisão humana.
+    const TOP_POR_ITEM = 5;
+    for (const [itemId, lista] of melhoresPorItem) {
+      const top = lista.sort((a, b) => b.scoreMatch - a.scoreMatch).slice(0, TOP_POR_ITEM);
+      for (const candidato of top) {
+        const result = await this.upsertMatch(candidato.payload);
         criados += result.created ? 1 : 0;
         atualizados += result.created ? 0 : 1;
       }

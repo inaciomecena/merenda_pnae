@@ -25,6 +25,10 @@ export class CreateEditalDto {
   escolaId?: string;
 
   @IsOptional()
+  @IsString()
+  municipioId?: string;
+
+  @IsOptional()
   @IsDateString()
   dataPublicacao?: string;
 }
@@ -55,6 +59,10 @@ export class UpdateEditalDto {
   @IsOptional()
   @IsString()
   escolaId?: string;
+
+  @IsOptional()
+  @IsString()
+  municipioId?: string;
 
   @IsOptional()
   @IsDateString()

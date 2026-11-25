@@ -48,6 +48,7 @@ let BalizamentoService = class BalizamentoService {
         ]);
         let criados = 0;
         let atualizados = 0;
+        const melhoresPorItem = new Map();
         for (const item of edital.itens) {
             let itemGerouMatch = false;
             for (const produtoReferencia of produtosReferencia) {
@@ -73,7 +74,7 @@ let BalizamentoService = class BalizamentoService {
                         });
                         if (score.score === 0)
                             continue;
-                        const result = await this.upsertMatch({
+                        const payload = {
                             editalId: edital.id,
                             editalItemId: item.id,
                             produtoReferenciaId: produtoReferencia.id,
@@ -85,9 +86,10 @@ let BalizamentoService = class BalizamentoService {
                             origemMatch: client_1.OrigemMatch.AUTOMATICO,
                             motivoScore: score.motivoScore,
                             observacoes: score.capacidadeSuficiente === false ? 'Capacidade menor que a quantidade solicitada.' : null,
-                        });
-                        criados += result.created ? 1 : 0;
-                        atualizados += result.created ? 0 : 1;
+                        };
+                        const lista = melhoresPorItem.get(item.id) ?? [];
+                        lista.push({ scoreMatch: score.score, payload });
+                        melhoresPorItem.set(item.id, lista);
                         itemGerouMatch = true;
                     }
                 }
@@ -106,6 +108,15 @@ let BalizamentoService = class BalizamentoService {
                     motivoScore: 'Sem produtor ou produto de referência compatível identificado.',
                     observacoes: null,
                 });
+                criados += result.created ? 1 : 0;
+                atualizados += result.created ? 0 : 1;
+            }
+        }
+        const TOP_POR_ITEM = 5;
+        for (const [itemId, lista] of melhoresPorItem) {
+            const top = lista.sort((a, b) => b.scoreMatch - a.scoreMatch).slice(0, TOP_POR_ITEM);
+            for (const candidato of top) {
+                const result = await this.upsertMatch(candidato.payload);
                 criados += result.created ? 1 : 0;
                 atualizados += result.created ? 0 : 1;
             }

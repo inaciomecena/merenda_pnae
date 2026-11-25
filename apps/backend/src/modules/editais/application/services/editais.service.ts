@@ -74,6 +74,7 @@ export class EditaisService {
     await this.findOne(id, user);
     if (user?.role !== 'ADMIN') throw new ForbiddenException('Alteração de edital requer autorização administrativa');
     const escolaId = dto.escolaId;
+    const municipioId = (dto as any).municipioId;
 
     const data: Prisma.EditalUpdateInput = {
       ...(dto.numero !== undefined ? { numero: dto.numero } : {}),
@@ -82,6 +83,9 @@ export class EditaisService {
       ...(dto.descricao !== undefined ? { descricao: dto.descricao } : {}),
       ...(dto.status !== undefined ? { status: dto.status as StatusEdital } : {}),
       ...(escolaId !== undefined ? { escolaId } : {}),
+      ...(municipioId !== undefined
+        ? { municipio: municipioId ? { connect: { id: municipioId } } : { disconnect: true } }
+        : {}),
       ...(dto.dataPublicacao !== undefined ? { dataPublicacao: new Date(dto.dataPublicacao) } : {}),
       updatedBy: 'system',
     };
