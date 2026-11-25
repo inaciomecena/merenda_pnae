@@ -1,0 +1,171 @@
+[
+  {
+    "numero": "001/2026",
+    "mun": "Alto Paraguai",
+    "editalId": "a964d22f-973b-44df-a772-8d50fbf843e6",
+    "criados": 630,
+    "atualizados": 2220,
+    "total": 630,
+    "porStatus": {
+      "MATCH_AUTOMATICO": 9,
+      "SUGESTAO": 238,
+      "PENDENTE": 383
+    }
+  },
+  {
+    "numero": "002/2026",
+    "mun": "Alto Paraguai (município a corrigir)",
+    "editalId": "82f9e25e-af6e-4b17-a71b-63457a316fc4",
+    "criados": 630,
+    "atualizados": 2220,
+    "total": 630,
+    "porStatus": {
+      "SUGESTAO": 17,
+      "PENDENTE": 613
+    }
+  },
+  {
+    "numero": "003/2026",
+    "mun": "Diamantino",
+    "editalId": "fee4fdab-352c-4650-a549-7a5b9c3899c2",
+    "criados": 615,
+    "atualizados": 2160,
+    "total": 615,
+    "porStatus": {
+      "SUGESTAO": 19,
+      "PENDENTE": 596
+    }
+  },
+  {
+    "numero": "004/2026",
+    "mun": "Arenápolis",
+    "editalId": "633e26e7-f723-4082-9327-367f4292a4ef",
+    "criados": 45,
+    "atualizados": 90,
+    "total": 45,
+    "porStatus": {
+      "SUGESTAO": 6,
+      "PENDENTE": 39
+    }
+  },
+  {
+    "numero": "005/2026",
+    "mun": "Nortelândia",
+    "editalId": "e5507033-ac76-448e-8b82-12c5f670f6db",
+    "criados": 630,
+    "atualizados": 2220,
+    "total": 630,
+    "porStatus": {
+      "SUGESTAO": 17,
+      "PENDENTE": 613
+    }
+  },
+  {
+    "numero": "006/2026",
+    "mun": "Nova Marilândia",
+    "editalId": "3a89f9e8-6ae0-47a2-a57a-7d2c1aaf1ef9",
+    "criados": 480,
+    "atualizados": 1305,
+    "total": 480,
+    "porStatus": {
+      "SUGESTAO": 14,
+      "PENDENTE": 466
+    }
+  },
+  {
+    "numero": "007/2026",
+    "mun": "Santo Afonso",
+    "editalId": "72344c8f-6bf0-4c78-a185-344b758c8df3",
+    "criados": 600,
+    "atualizados": 2160,
+    "total": 600,
+    "porStatus": {
+      "SUGESTAO": 17,
+      "PENDENTE": 583
+    }
+  },
+  {
+    "numero": "008/2026",
+    "mun": "Nobres",
+    "editalId": "3581352e-2a25-4c74-8242-03eea85f6a01",
+    "criados": 615,
+    "atualizados": 2190,
+    "total": 615,
+    "porStatus": {
+      "SUGESTAO": 17,
+      "PENDENTE": 598
+    }
+  },
+  {
+    "numero": "009/2026",
+    "mun": "Rosário Oeste",
+    "editalId": "887bc27f-5775-4df4-a8b1-fb0006a70bd2",
+    "criados": 600,
+    "atualizados": 2145,
+    "total": 600,
+    "porStatus": {
+      "SUGESTAO": 17,
+      "PENDENTE": 583
+    }
+  },
+  {
+    "numero": "010/2026",
+    "mun": "São José do Rio Claro",
+    "editalId": "01dfac26-e2f9-4f8f-b1a0-fc38d96797e2",
+    "criados": 585,
+    "atualizados": 2130,
+    "total": 585,
+    "porStatus": {
+      "SUGESTAO": 15,
+      "PENDENTE": 570
+    }
+  },
+  {
+    "numero": "011/2026",
+    "mun": "Nova Maringá",
+    "editalId": "7a542ccf-7b2b-4c2f-9f5d-5c28e72db745",
+    "criados": 480,
+    "atualizados": 1305,
+    "total": 480,
+    "porStatus": {
+      "SUGESTAO": 14,
+      "PENDENTE": 466
+    }
+  },
+  {
+    "numero": "012/2026",
+    "mun": "Nova Mutum Rural",
+    "editalId": "0fa029aa-95ee-4b1c-a370-b24e1e53f499",
+    "criados": 570,
+    "atualizados": 1845,
+    "total": 570,
+    "porStatus": {
+      "SUGESTAO": 17,
+      "PENDENTE": 553
+    }
+  },
+  {
+    "numero": "013/2026",
+    "mun": "Nova Mutum",
+    "editalId": "7e15d743-fb89-4de4-af16-5cd259a27834",
+    "criados": 540,
+    "atualizados": 1800,
+    "total": 540,
+    "porStatus": {
+      "SUGESTAO": 17,
+      "PENDENTE": 523
+    }
+  },
+  {
+    "numero": "014/2026",
+    "mun": "Santa Rita do Trivelato",
+    "editalId": "2105539d-480d-4c6c-ac4d-cf5a65a3181d",
+    "criados": 480,
+    "atualizados": 1305,
+    "total": 480,
+    "porStatus": {
+      "SUGESTAO": 14,
+      "PENDENTE": 466
+    }
+  }
+]
