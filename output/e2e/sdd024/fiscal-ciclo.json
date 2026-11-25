@@ -1,0 +1,138 @@
+[
+  {
+    "contrato": "100463a0-ee66-4bcb-8e4e-cd4676502629",
+    "numero": "CH-CP-014/2026-5b8ba027",
+    "notaFiscalId": "a99d2d5f-bbcc-4746-b828-af514d2b831f",
+    "liquidacaoId": "58fbacb7-b9c5-4750-bb9f-44f6da79267e",
+    "pagamentoId": "6dba9e9a-bbc0-485a-a9c2-512a549ac5f8",
+    "valor": "645.00"
+  },
+  {
+    "contrato": "ce95c9d1-f344-4526-9206-8ffc0209b5ed",
+    "numero": "CH-CP-013/2026-c02eba37",
+    "notaFiscalId": "1c97b0d4-7312-4e7b-b8c3-5ce18058a66a",
+    "liquidacaoId": "2b68d672-02e8-4e01-a764-08ef03722541",
+    "pagamentoId": "7fcd0c93-7d03-4603-90fd-fce11805bb79",
+    "valor": "12970.00"
+  },
+  {
+    "contrato": "c0268842-d8ef-460b-9e13-a60e0293acdf",
+    "numero": "CH-CP-012/2026-c02eba37",
+    "notaFiscalId": "e79ffee3-90bf-46da-a3de-c524bd0d6081",
+    "liquidacaoId": "1f05b924-229f-41e6-8309-2170fa7154e4",
+    "pagamentoId": "d434c67d-3066-4774-8510-307fdcb068e1",
+    "valor": "1920.00"
+  },
+  {
+    "contrato": "7e3cc16c-7f08-4f6a-91e0-bad570298c40",
+    "numero": "CH-CP-011/2026-af354036",
+    "notaFiscalId": "45aeb6e0-0d7c-4ace-aea7-b26c1eeb0d5b",
+    "liquidacaoId": "0dc00d12-afb9-4b11-bfd8-07f6c9597a4a",
+    "pagamentoId": "a182766b-56d8-454a-938c-3ccf4dbe2458",
+    "valor": "5030.00"
+  },
+  {
+    "contrato": "4b962839-ada5-40c4-b7dd-ff0fef5010a6",
+    "numero": "CH-CP-010/2026-7e494153",
+    "notaFiscalId": "b062abf7-ff26-4c3d-b402-29fd5b425b47",
+    "liquidacaoId": "5a7e6177-c648-44b6-9c7f-390de2b41f40",
+    "pagamentoId": "d7cf6383-d11a-4db5-be17-89f35237fbce",
+    "valor": "10395.00"
+  },
+  {
+    "contrato": "c58a95b1-771f-4383-8de5-4f4a8b7aaf4c",
+    "numero": "CH-CP-009/2026-2f43caa3",
+    "notaFiscalId": "beb4a839-6669-4a04-8427-c697bb7a5886",
+    "liquidacaoId": "f6bb0260-2585-4fdf-a938-db76f4c132e0",
+    "pagamentoId": "6a0bcae4-4c6e-43ba-aeb8-7651f42aefc4",
+    "valor": "3990.00"
+  },
+  {
+    "contrato": "56cecb98-886f-48dc-88d4-c52b00d939f2",
+    "numero": "CH-CP-008/2026-bc1c6b6a",
+    "notaFiscalId": "3a4216d0-02af-4071-97ec-9b16550a52cc",
+    "liquidacaoId": "3bd3ad4b-74b7-4147-a8f2-e98df237237b",
+    "pagamentoId": "d0a3f644-51b6-47e5-b548-c64eda4a84c8",
+    "valor": "6780.00"
+  },
+  {
+    "contrato": "c1116ca2-a951-451b-9837-faf9f868a24b",
+    "numero": "CH-CP-007/2026-635f7f7a",
+    "notaFiscalId": "b0cb43fa-89a0-46cf-9a12-97229ba59a57",
+    "liquidacaoId": "3eb0c334-eb7f-4417-bf21-09573955faa6",
+    "pagamentoId": "0189388e-850b-44f3-abcd-9e6fd1329a6a",
+    "valor": "785.00"
+  },
+  {
+    "contrato": "38726109-0fbb-4e0a-ac42-0da7097f3b2c",
+    "numero": "CH-CP-006/2026-50678a15",
+    "notaFiscalId": "1cab398a-d82d-471d-98d5-81cae287e2e8",
+    "liquidacaoId": "35cc4576-b1a2-4dac-a496-c00b7939c000",
+    "pagamentoId": "c0bc88e6-be4a-4b99-ba6a-887c1c79a29c",
+    "valor": "950.00"
+  },
+  {
+    "contrato": "5ca081e8-1d43-439a-928d-1dee0d0f22e9",
+    "numero": "CH-CP-005/2026-e3114f86",
+    "notaFiscalId": "a15ff051-2f8e-4c91-961c-96cb93ed3e6b",
+    "liquidacaoId": "9e2ebc28-e1cf-4ab2-a40d-c6a86f54227b",
+    "pagamentoId": "a011f67f-94ef-43e6-a99e-4959bc08ff38",
+    "valor": "1425.00"
+  },
+  {
+    "contrato": "6333ec97-a1ad-45fd-bb69-7d62f872384b",
+    "numero": "CH-CP-004/2026-850110c8",
+    "notaFiscalId": "7672dbfe-94ac-4fea-9a88-7e057d5334f7",
+    "liquidacaoId": "ad1c6a59-517f-4a1b-9d6a-01dd02a407ee",
+    "pagamentoId": "72e62145-eeae-4a2e-a429-45e0b6eb747b",
+    "valor": "2440.00"
+  },
+  {
+    "contrato": "30a7d3da-c519-480c-bbf0-7727f7e7edc4",
+    "numero": "CH-CP-003/2026-f29c0b6b",
+    "notaFiscalId": "9f972e6e-6362-4124-98c3-654013b15e50",
+    "liquidacaoId": "b3cfdf16-372e-4607-a2c7-1fd8b0a9db72",
+    "pagamentoId": "6007203d-94da-4793-b276-31cd79e42daa",
+    "valor": "6490.00"
+  },
+  {
+    "contrato": "3ece39a8-0acf-41aa-b8a2-5786c7548105",
+    "numero": "CH-CP-002/2026-f1e85294",
+    "notaFiscalId": "d9abe763-43e3-4e62-80bc-dffa14359348",
+    "liquidacaoId": "449cdca1-1397-4a38-a4b5-81dcc42c83e9",
+    "pagamentoId": "920ded15-74a7-498c-8868-c26e72074c89",
+    "valor": "540.00"
+  },
+  {
+    "contrato": "9583b1cc-3de9-440a-aca7-a80eeb70b303",
+    "numero": "CH-CP-001/2026-f1e85294",
+    "notaFiscalId": "5a452a14-c734-411f-a83c-75fc920de17e",
+    "liquidacaoId": "0d7e49fe-e638-457f-b81a-ee8fb11d67d3",
+    "pagamentoId": "305c7a6c-57bd-4d5b-b3d6-e0bb87c92df8",
+    "valor": "4935.00"
+  },
+  {
+    "contrato": "cc82f90e-db56-46ea-825d-80c6d8339d18",
+    "numero": "CH-E2E-1791828254497-b3968c0e",
+    "notaFiscalId": "9ccb6ec5-5072-4389-89d3-44b710c49545",
+    "liquidacaoId": "ac19ef39-1cfc-4e74-acdb-852def0b5c49",
+    "pagamentoId": "ce641000-38fe-4832-8db4-882b47eb3e83",
+    "valor": "12.50"
+  },
+  {
+    "contrato": "697f612e-f8cd-4190-916d-7c37ac166bdf",
+    "numero": "CH-E2E-1791828234243-b3968c0e",
+    "notaFiscalId": "66248f00-6131-4b41-9729-0ed542bb943f",
+    "liquidacaoId": "463feef5-eabc-487a-b323-837e64531c47",
+    "pagamentoId": "7f538bba-9be7-4825-b124-7c4fe5ecaf7b",
+    "valor": "12.50"
+  },
+  {
+    "contrato": "e493732e-03f4-4b38-9c6d-50dc5c287c58",
+    "numero": "CH-E2E-1791822084491-b3968c0e",
+    "notaFiscalId": "2924c395-facc-4138-92c0-6b0ac704209f",
+    "liquidacaoId": "9201de7a-3474-4fd3-9b99-d8a2f89360ab",
+    "pagamentoId": "a7ecd6a2-6b04-4bf3-af87-e1947507e9cd",
+    "valor": "12.50"
+  }
+]

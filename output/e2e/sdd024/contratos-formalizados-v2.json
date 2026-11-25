@@ -1,0 +1,82 @@
+[
+  {
+    "id": "100463a0-ee66-4bcb-8e4e-cd4676502629",
+    "numero": "CH-CP-014/2026-5b8ba027",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "ce95c9d1-f344-4526-9206-8ffc0209b5ed",
+    "numero": "CH-CP-013/2026-c02eba37",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "c0268842-d8ef-460b-9e13-a60e0293acdf",
+    "numero": "CH-CP-012/2026-c02eba37",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "4b962839-ada5-40c4-b7dd-ff0fef5010a6",
+    "numero": "CH-CP-010/2026-7e494153",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "c58a95b1-771f-4383-8de5-4f4a8b7aaf4c",
+    "numero": "CH-CP-009/2026-2f43caa3",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "56cecb98-886f-48dc-88d4-c52b00d939f2",
+    "numero": "CH-CP-008/2026-bc1c6b6a",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "c1116ca2-a951-451b-9837-faf9f868a24b",
+    "numero": "CH-CP-007/2026-635f7f7a",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "38726109-0fbb-4e0a-ac42-0da7097f3b2c",
+    "numero": "CH-CP-006/2026-50678a15",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "5ca081e8-1d43-439a-928d-1dee0d0f22e9",
+    "numero": "CH-CP-005/2026-e3114f86",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "6333ec97-a1ad-45fd-bb69-7d62f872384b",
+    "numero": "CH-CP-004/2026-850110c8",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "30a7d3da-c519-480c-bbf0-7727f7e7edc4",
+    "numero": "CH-CP-003/2026-f29c0b6b",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "3ece39a8-0acf-41aa-b8a2-5786c7548105",
+    "numero": "CH-CP-002/2026-f1e85294",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "9583b1cc-3de9-440a-aca7-a80eeb70b303",
+    "numero": "CH-CP-001/2026-f1e85294",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "cc82f90e-db56-46ea-825d-80c6d8339d18",
+    "numero": "CH-E2E-1791828254497-b3968c0e",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "697f612e-f8cd-4190-916d-7c37ac166bdf",
+    "numero": "CH-E2E-1791828234243-b3968c0e",
+    "status": "VIGENTE"
+  },
+  {
+    "id": "e493732e-03f4-4b38-9c6d-50dc5c287c58",
+    "numero": "CH-E2E-1791822084491-b3968c0e",
+    "status": "VIGENTE"
+  }
+]
