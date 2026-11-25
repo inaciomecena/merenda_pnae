@@ -1,0 +1,124 @@
+[
+  {
+    "id": "f1e85294-2aee-445c-bdc6-8c0d9dd49594",
+    "nome": "Produtor Teste Alto Paraguai",
+    "municipio": "Alto Paraguai",
+    "jaExistia": true
+  },
+  {
+    "id": "c615a87e-09e6-4424-8b7a-e1ffe3dcf4a3",
+    "nome": "Cooperativa Teste Alto Paraguai",
+    "municipio": "Alto Paraguai",
+    "jaExistia": true
+  },
+  {
+    "id": "850110c8-8275-4362-98c6-f28f5892ce56",
+    "nome": "Produtor Teste Arenápolis",
+    "municipio": "Arenápolis"
+  },
+  {
+    "id": "c482f5be-f08a-47c6-8d7f-71bcdab2ec98",
+    "nome": "Cooperativa Teste Arenápolis",
+    "municipio": "Arenápolis"
+  },
+  {
+    "id": "f29c0b6b-90ea-4ac6-8553-fe5b71d6ce91",
+    "nome": "Produtor Teste Diamantino",
+    "municipio": "Diamantino"
+  },
+  {
+    "id": "f927d6ff-6422-49b9-a346-f0efb1b85dc9",
+    "nome": "Cooperativa Teste Diamantino",
+    "municipio": "Diamantino"
+  },
+  {
+    "id": "bc1c6b6a-d6a2-4d1e-86f0-e8e864379758",
+    "nome": "Produtor Teste Nobres",
+    "municipio": "Nobres"
+  },
+  {
+    "id": "1d3894e6-9297-477d-8f12-ea426ed38b05",
+    "nome": "Cooperativa Teste Nobres",
+    "municipio": "Nobres"
+  },
+  {
+    "id": "e3114f86-c478-421f-9157-7e537ccf78e1",
+    "nome": "Produtor Teste Nortelândia",
+    "municipio": "Nortelândia"
+  },
+  {
+    "id": "3a399787-466e-4c81-82a2-5673811cae30",
+    "nome": "Cooperativa Teste Nortelândia",
+    "municipio": "Nortelândia"
+  },
+  {
+    "id": "50678a15-d83c-43fd-8ad5-ff4b1f161a82",
+    "nome": "Produtor Teste Nova Marilândia",
+    "municipio": "Nova Marilândia"
+  },
+  {
+    "id": "a8b54acb-1360-48e5-9e4c-2a6a79673f7f",
+    "nome": "Cooperativa Teste Nova Marilândia",
+    "municipio": "Nova Marilândia"
+  },
+  {
+    "id": "af354036-9784-49f2-a9be-5bdadb412785",
+    "nome": "Produtor Teste Nova Maringá",
+    "municipio": "Nova Maringá"
+  },
+  {
+    "id": "18efbe06-6c2c-467a-b596-cadbef88e06f",
+    "nome": "Cooperativa Teste Nova Maringá",
+    "municipio": "Nova Maringá"
+  },
+  {
+    "id": "c02eba37-4b10-4085-a107-e73de61aac96",
+    "nome": "Produtor Teste Nova Mutum",
+    "municipio": "Nova Mutum"
+  },
+  {
+    "id": "97a826d2-6bf9-4c44-b243-245e9ff592a7",
+    "nome": "Cooperativa Teste Nova Mutum",
+    "municipio": "Nova Mutum"
+  },
+  {
+    "id": "2f43caa3-0623-40d0-bf3c-76933b3f556f",
+    "nome": "Produtor Teste Rosário Oeste",
+    "municipio": "Rosário Oeste"
+  },
+  {
+    "id": "d96c6c02-9902-4e9d-a1cc-4bb692abcf17",
+    "nome": "Cooperativa Teste Rosário Oeste",
+    "municipio": "Rosário Oeste"
+  },
+  {
+    "id": "5b8ba027-59b7-4bba-bc27-4037f37c3f0c",
+    "nome": "Produtor Teste Santa Rita do Trivelato",
+    "municipio": "Santa Rita do Trivelato"
+  },
+  {
+    "id": "292fa6cc-958d-43f4-83e5-314e04190c04",
+    "nome": "Cooperativa Teste Santa Rita do Trivelato",
+    "municipio": "Santa Rita do Trivelato"
+  },
+  {
+    "id": "635f7f7a-9402-466e-9eb5-c96b7573f5e9",
+    "nome": "Produtor Teste Santo Afonso",
+    "municipio": "Santo Afonso"
+  },
+  {
+    "id": "9be5336b-0505-47c0-bc49-1c49b21a0f85",
+    "nome": "Cooperativa Teste Santo Afonso",
+    "municipio": "Santo Afonso"
+  },
+  {
+    "id": "7e494153-422f-4ce7-acaa-aca227dce1fa",
+    "nome": "Produtor Teste São José do Rio Claro",
+    "municipio": "São José do Rio Claro"
+  },
+  {
+    "id": "8c8ab931-061a-4b9a-89e8-061c8b7cdd62",
+    "nome": "Cooperativa Teste São José do Rio Claro",
+    "municipio": "São José do Rio Claro"
+  }
+]
