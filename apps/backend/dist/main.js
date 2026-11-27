@@ -22,7 +22,7 @@ async function bootstrap() {
     app.setGlobalPrefix('api/v1');
     app.use((0, helmet_1.default)());
     app.enableCors({
-        origin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map(o => o.trim()),
+        origin: true,
         methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
         credentials: true,
     });

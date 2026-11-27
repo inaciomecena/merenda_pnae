@@ -291,6 +291,7 @@ __decorate([
     __metadata("design:type", String)
 ], SazonalidadeDto.prototype, "observacoes", void 0);
 class ListagemProdutorQueryDto {
+    produtorId;
     pagina;
     limite;
     busca;
@@ -299,6 +300,11 @@ class ListagemProdutorQueryDto {
     status;
 }
 exports.ListagemProdutorQueryDto = ListagemProdutorQueryDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], ListagemProdutorQueryDto.prototype, "produtorId", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Number),

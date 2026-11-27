@@ -23,12 +23,12 @@ export declare class ProdutorPainelService {
         produtor: {
             municipio: {
                 id: string;
+                nome: string;
                 createdAt: Date;
                 updatedAt: Date;
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                nome: string;
                 ativo: boolean;
                 nomeNormalizado: string | null;
                 uf: string;
@@ -36,18 +36,18 @@ export declare class ProdutorPainelService {
             };
         } & {
             id: string;
+            nome: string;
+            cpfCnpj: string | null;
+            municipioId: string;
+            endereco: string | null;
+            telefone: string | null;
+            dadosDocumentais: Prisma.JsonValue | null;
+            active: boolean;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            municipioId: string;
-            nome: string;
-            cpfCnpj: string | null;
-            endereco: string | null;
-            telefone: string | null;
-            dadosDocumentais: Prisma.JsonValue | null;
-            active: boolean;
         };
         indicadores: {
             unidades: number;
@@ -64,12 +64,12 @@ export declare class ProdutorPainelService {
     unidades(user: AuthenticatedUser, requested?: string): Promise<({
         municipio: {
             id: string;
+            nome: string;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            nome: string;
             ativo: boolean;
             nomeNormalizado: string | null;
             uf: string;
@@ -77,17 +77,17 @@ export declare class ProdutorPainelService {
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+        nome: string;
+        municipioId: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        descricao: string | null;
-        municipioId: string;
         produtorId: string;
-        nome: string;
+        status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
         comunidade: string | null;
+        descricao: string | null;
         areaHectares: Prisma.Decimal | null;
         latitude: Prisma.Decimal | null;
         longitude: Prisma.Decimal | null;
@@ -95,17 +95,17 @@ export declare class ProdutorPainelService {
     })[]>;
     criarUnidade(dto: UnidadeProdutivaDto, user: AuthenticatedUser, requested?: string): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+        nome: string;
+        municipioId: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        descricao: string | null;
-        municipioId: string;
         produtorId: string;
-        nome: string;
+        status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
         comunidade: string | null;
+        descricao: string | null;
         areaHectares: Prisma.Decimal | null;
         latitude: Prisma.Decimal | null;
         longitude: Prisma.Decimal | null;
@@ -113,17 +113,17 @@ export declare class ProdutorPainelService {
     }>;
     atualizarUnidade(id: string, dto: UnidadeProdutivaDto, user: AuthenticatedUser): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+        nome: string;
+        municipioId: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        descricao: string | null;
-        municipioId: string;
         produtorId: string;
-        nome: string;
+        status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
         comunidade: string | null;
+        descricao: string | null;
         areaHectares: Prisma.Decimal | null;
         latitude: Prisma.Decimal | null;
         longitude: Prisma.Decimal | null;
@@ -136,14 +136,32 @@ export declare class ProdutorPainelService {
         unidadeProdutivaId?: string;
         status?: string;
     }): Promise<({
-        produtoReferencia: {
+        unidadeProdutiva: {
             id: string;
+            nome: string;
+            municipioId: string;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
+            produtorId: string;
+            status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+            comunidade: string | null;
+            descricao: string | null;
+            areaHectares: Prisma.Decimal | null;
+            latitude: Prisma.Decimal | null;
+            longitude: Prisma.Decimal | null;
+            versao: number;
+        } | null;
+        produtoReferencia: {
+            id: string;
             nome: string;
+            createdAt: Date;
+            updatedAt: Date;
+            deletedAt: Date | null;
+            createdBy: string | null;
+            updatedBy: string | null;
             ativo: boolean;
             categoria: string | null;
             subcategoria: string | null;
@@ -152,50 +170,50 @@ export declare class ProdutorPainelService {
             sinonimos: string | null;
             agriculturaFamiliar: boolean;
         } | null;
-        unidadeProdutiva: {
-            id: string;
-            status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
-            createdAt: Date;
-            updatedAt: Date;
-            deletedAt: Date | null;
-            createdBy: string | null;
-            updatedBy: string | null;
-            descricao: string | null;
-            municipioId: string;
-            produtorId: string;
-            nome: string;
-            comunidade: string | null;
-            areaHectares: Prisma.Decimal | null;
-            latitude: Prisma.Decimal | null;
-            longitude: Prisma.Decimal | null;
-            versao: number;
-        } | null;
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
-        unidade: string | null;
-        produtoReferenciaId: string | null;
+        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         produto: string;
         capacidade: string | null;
         periodoProducao: string | null;
         precoSugerido: Prisma.Decimal | null;
+        unidade: string | null;
+        produtoReferenciaId: string | null;
         unidadeProdutivaId: string | null;
     })[] | {
         items: ({
-            produtoReferencia: {
+            unidadeProdutiva: {
                 id: string;
+                nome: string;
+                municipioId: string;
                 createdAt: Date;
                 updatedAt: Date;
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
+                produtorId: string;
+                status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+                comunidade: string | null;
+                descricao: string | null;
+                areaHectares: Prisma.Decimal | null;
+                latitude: Prisma.Decimal | null;
+                longitude: Prisma.Decimal | null;
+                versao: number;
+            } | null;
+            produtoReferencia: {
+                id: string;
                 nome: string;
+                createdAt: Date;
+                updatedAt: Date;
+                deletedAt: Date | null;
+                createdBy: string | null;
+                updatedBy: string | null;
                 ativo: boolean;
                 categoria: string | null;
                 subcategoria: string | null;
@@ -204,39 +222,21 @@ export declare class ProdutorPainelService {
                 sinonimos: string | null;
                 agriculturaFamiliar: boolean;
             } | null;
-            unidadeProdutiva: {
-                id: string;
-                status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
-                createdAt: Date;
-                updatedAt: Date;
-                deletedAt: Date | null;
-                createdBy: string | null;
-                updatedBy: string | null;
-                descricao: string | null;
-                municipioId: string;
-                produtorId: string;
-                nome: string;
-                comunidade: string | null;
-                areaHectares: Prisma.Decimal | null;
-                latitude: Prisma.Decimal | null;
-                longitude: Prisma.Decimal | null;
-                versao: number;
-            } | null;
         } & {
             id: string;
-            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
             produtorId: string;
-            unidade: string | null;
-            produtoReferenciaId: string | null;
+            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             produto: string;
             capacidade: string | null;
             periodoProducao: string | null;
             precoSugerido: Prisma.Decimal | null;
+            unidade: string | null;
+            produtoReferenciaId: string | null;
             unidadeProdutivaId: string | null;
         })[];
         pagina: number;
@@ -245,36 +245,36 @@ export declare class ProdutorPainelService {
     }>;
     criarProduto(dto: ProdutoProdutorPainelDto, user: AuthenticatedUser, requested?: string): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
-        unidade: string | null;
-        produtoReferenciaId: string | null;
+        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         produto: string;
         capacidade: string | null;
         periodoProducao: string | null;
         precoSugerido: Prisma.Decimal | null;
+        unidade: string | null;
+        produtoReferenciaId: string | null;
         unidadeProdutivaId: string | null;
     }>;
     atualizarProduto(id: string, dto: ProdutoProdutorPainelDto, user: AuthenticatedUser): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
-        unidade: string | null;
-        produtoReferenciaId: string | null;
+        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         produto: string;
         capacidade: string | null;
         periodoProducao: string | null;
         precoSugerido: Prisma.Decimal | null;
+        unidade: string | null;
+        produtoReferenciaId: string | null;
         unidadeProdutivaId: string | null;
     }>;
     safras(user: AuthenticatedUser, requested?: string, query?: {
@@ -285,17 +285,17 @@ export declare class ProdutorPainelService {
     }): Promise<({
         unidadeProdutiva: {
             id: string;
-            status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+            nome: string;
+            municipioId: string;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            descricao: string | null;
-            municipioId: string;
             produtorId: string;
-            nome: string;
+            status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
             comunidade: string | null;
+            descricao: string | null;
             areaHectares: Prisma.Decimal | null;
             latitude: Prisma.Decimal | null;
             longitude: Prisma.Decimal | null;
@@ -303,34 +303,33 @@ export declare class ProdutorPainelService {
         } | null;
         produtoProdutor: {
             id: string;
-            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
             produtorId: string;
-            unidade: string | null;
-            produtoReferenciaId: string | null;
+            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             produto: string;
             capacidade: string | null;
             periodoProducao: string | null;
             precoSugerido: Prisma.Decimal | null;
+            unidade: string | null;
+            produtoReferenciaId: string | null;
             unidadeProdutivaId: string | null;
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusSafraProducao;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
-        unidade: string;
-        nome: string;
+        status: import(".prisma/client").$Enums.StatusSafraProducao;
         versao: number;
+        unidade: string;
         unidadeProdutivaId: string | null;
         produtoProdutorId: string;
         inicio: Date;
@@ -340,21 +339,22 @@ export declare class ProdutorPainelService {
         perdas: Prisma.Decimal;
         quantidadeReservada: Prisma.Decimal;
         quantidadeComprometida: Prisma.Decimal;
+        observacoes: string | null;
     })[] | {
         items: ({
             unidadeProdutiva: {
                 id: string;
-                status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+                nome: string;
+                municipioId: string;
                 createdAt: Date;
                 updatedAt: Date;
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                descricao: string | null;
-                municipioId: string;
                 produtorId: string;
-                nome: string;
+                status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
                 comunidade: string | null;
+                descricao: string | null;
                 areaHectares: Prisma.Decimal | null;
                 latitude: Prisma.Decimal | null;
                 longitude: Prisma.Decimal | null;
@@ -362,34 +362,33 @@ export declare class ProdutorPainelService {
             } | null;
             produtoProdutor: {
                 id: string;
-                status: import(".prisma/client").$Enums.StatusProdutoProdutor;
                 createdAt: Date;
                 updatedAt: Date;
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
                 produtorId: string;
-                unidade: string | null;
-                produtoReferenciaId: string | null;
+                status: import(".prisma/client").$Enums.StatusProdutoProdutor;
                 produto: string;
                 capacidade: string | null;
                 periodoProducao: string | null;
                 precoSugerido: Prisma.Decimal | null;
+                unidade: string | null;
+                produtoReferenciaId: string | null;
                 unidadeProdutivaId: string | null;
             };
         } & {
             id: string;
-            status: import(".prisma/client").$Enums.StatusSafraProducao;
+            nome: string;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            observacoes: string | null;
             produtorId: string;
-            unidade: string;
-            nome: string;
+            status: import(".prisma/client").$Enums.StatusSafraProducao;
             versao: number;
+            unidade: string;
             unidadeProdutivaId: string | null;
             produtoProdutorId: string;
             inicio: Date;
@@ -399,6 +398,7 @@ export declare class ProdutorPainelService {
             perdas: Prisma.Decimal;
             quantidadeReservada: Prisma.Decimal;
             quantidadeComprometida: Prisma.Decimal;
+            observacoes: string | null;
         })[];
         pagina: number;
         limite: number;
@@ -406,17 +406,16 @@ export declare class ProdutorPainelService {
     }>;
     criarSafra(dto: SafraProducaoDto, user: AuthenticatedUser, requested?: string): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusSafraProducao;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
-        unidade: string;
-        nome: string;
+        status: import(".prisma/client").$Enums.StatusSafraProducao;
         versao: number;
+        unidade: string;
         unidadeProdutivaId: string | null;
         produtoProdutorId: string;
         inicio: Date;
@@ -426,20 +425,20 @@ export declare class ProdutorPainelService {
         perdas: Prisma.Decimal;
         quantidadeReservada: Prisma.Decimal;
         quantidadeComprometida: Prisma.Decimal;
+        observacoes: string | null;
     }>;
     atualizarSafra(id: string, dto: SafraProducaoDto, user: AuthenticatedUser): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusSafraProducao;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
-        unidade: string;
-        nome: string;
+        status: import(".prisma/client").$Enums.StatusSafraProducao;
         versao: number;
+        unidade: string;
         unidadeProdutivaId: string | null;
         produtoProdutorId: string;
         inicio: Date;
@@ -449,6 +448,7 @@ export declare class ProdutorPainelService {
         perdas: Prisma.Decimal;
         quantidadeReservada: Prisma.Decimal;
         quantidadeComprometida: Prisma.Decimal;
+        observacoes: string | null;
     }>;
     sazonalidade(user: AuthenticatedUser, requested?: string, query?: {
         pagina?: number;
@@ -458,17 +458,17 @@ export declare class ProdutorPainelService {
     }): Promise<({
         unidadeProdutiva: {
             id: string;
-            status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+            nome: string;
+            municipioId: string;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            descricao: string | null;
-            municipioId: string;
             produtorId: string;
-            nome: string;
+            status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
             comunidade: string | null;
+            descricao: string | null;
             areaHectares: Prisma.Decimal | null;
             latitude: Prisma.Decimal | null;
             longitude: Prisma.Decimal | null;
@@ -476,19 +476,19 @@ export declare class ProdutorPainelService {
         } | null;
         produtoProdutor: {
             id: string;
-            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
             produtorId: string;
-            unidade: string | null;
-            produtoReferenciaId: string | null;
+            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             produto: string;
             capacidade: string | null;
             periodoProducao: string | null;
             precoSugerido: Prisma.Decimal | null;
+            unidade: string | null;
+            produtoReferenciaId: string | null;
             unidadeProdutivaId: string | null;
         };
     } & {
@@ -497,12 +497,12 @@ export declare class ProdutorPainelService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
         unidade: string;
         unidadeProdutivaId: string | null;
         produtoProdutorId: string;
         quantidadePrevista: Prisma.Decimal;
+        observacoes: string | null;
         safraProducaoId: string | null;
         anoReferencia: number | null;
         tipoPeriodo: string | null;
@@ -511,17 +511,17 @@ export declare class ProdutorPainelService {
         items: ({
             unidadeProdutiva: {
                 id: string;
-                status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
+                nome: string;
+                municipioId: string;
                 createdAt: Date;
                 updatedAt: Date;
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                descricao: string | null;
-                municipioId: string;
                 produtorId: string;
-                nome: string;
+                status: import(".prisma/client").$Enums.StatusUnidadeProdutiva;
                 comunidade: string | null;
+                descricao: string | null;
                 areaHectares: Prisma.Decimal | null;
                 latitude: Prisma.Decimal | null;
                 longitude: Prisma.Decimal | null;
@@ -529,19 +529,19 @@ export declare class ProdutorPainelService {
             } | null;
             produtoProdutor: {
                 id: string;
-                status: import(".prisma/client").$Enums.StatusProdutoProdutor;
                 createdAt: Date;
                 updatedAt: Date;
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
                 produtorId: string;
-                unidade: string | null;
-                produtoReferenciaId: string | null;
+                status: import(".prisma/client").$Enums.StatusProdutoProdutor;
                 produto: string;
                 capacidade: string | null;
                 periodoProducao: string | null;
                 precoSugerido: Prisma.Decimal | null;
+                unidade: string | null;
+                produtoReferenciaId: string | null;
                 unidadeProdutivaId: string | null;
             };
         } & {
@@ -550,12 +550,12 @@ export declare class ProdutorPainelService {
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            observacoes: string | null;
             produtorId: string;
             unidade: string;
             unidadeProdutivaId: string | null;
             produtoProdutorId: string;
             quantidadePrevista: Prisma.Decimal;
+            observacoes: string | null;
             safraProducaoId: string | null;
             anoReferencia: number | null;
             tipoPeriodo: string | null;
@@ -571,12 +571,12 @@ export declare class ProdutorPainelService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
         unidade: string;
         unidadeProdutivaId: string | null;
         produtoProdutorId: string;
         quantidadePrevista: Prisma.Decimal;
+        observacoes: string | null;
         safraProducaoId: string | null;
         anoReferencia: number | null;
         tipoPeriodo: string | null;
@@ -585,18 +585,18 @@ export declare class ProdutorPainelService {
     disponibilidade(user: AuthenticatedUser, requested?: string): Promise<any[]>;
     criarDisponibilidade(dto: DisponibilidadeDto, user: AuthenticatedUser, requested?: string): Promise<{
         id: string;
-        origem: string;
-        status: import(".prisma/client").$Enums.StatusDisponibilidadeProducao;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
-        quantidade: Prisma.Decimal;
+        status: import(".prisma/client").$Enums.StatusDisponibilidadeProducao;
         unidade: string;
         produtoProdutorId: string;
+        observacoes: string | null;
         safraProducaoId: string;
+        quantidade: Prisma.Decimal;
+        origem: string;
         origemId: string | null;
         periodoInicio: Date | null;
         periodoFim: Date | null;
@@ -607,10 +607,10 @@ export declare class ProdutorPainelService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
         ativo: boolean;
         versao: number;
+        observacoes: string | null;
         modalidade: string;
         municipiosAtendidos: string | null;
         capacidadeDiaria: Prisma.Decimal | null;
@@ -623,10 +623,10 @@ export declare class ProdutorPainelService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
         ativo: boolean;
         versao: number;
+        observacoes: string | null;
         modalidade: string;
         municipiosAtendidos: string | null;
         capacidadeDiaria: Prisma.Decimal | null;
@@ -639,10 +639,10 @@ export declare class ProdutorPainelService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
         ativo: boolean;
         versao: number;
+        observacoes: string | null;
         modalidade: string;
         municipiosAtendidos: string | null;
         capacidadeDiaria: Prisma.Decimal | null;
@@ -658,13 +658,13 @@ export declare class ProdutorPainelService {
     }): Promise<({
         informacoesNutricionais: {
             id: string;
-            status: import(".prisma/client").$Enums.StatusNutricional;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            observacoes: string | null;
+            status: import(".prisma/client").$Enums.StatusNutricional;
             produtoReferenciaId: string;
+            observacoes: string | null;
             fonte: string;
             versaoFonte: string | null;
             estadoAlimento: string | null;
@@ -680,12 +680,12 @@ export declare class ProdutorPainelService {
         }[];
     } & {
         id: string;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
         categoria: string | null;
         subcategoria: string | null;
@@ -697,13 +697,13 @@ export declare class ProdutorPainelService {
         items: ({
             informacoesNutricionais: {
                 id: string;
-                status: import(".prisma/client").$Enums.StatusNutricional;
                 createdAt: Date;
                 updatedAt: Date;
                 createdBy: string | null;
                 updatedBy: string | null;
-                observacoes: string | null;
+                status: import(".prisma/client").$Enums.StatusNutricional;
                 produtoReferenciaId: string;
+                observacoes: string | null;
                 fonte: string;
                 versaoFonte: string | null;
                 estadoAlimento: string | null;
@@ -719,12 +719,12 @@ export declare class ProdutorPainelService {
             }[];
         } & {
             id: string;
+            nome: string;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            nome: string;
             ativo: boolean;
             categoria: string | null;
             subcategoria: string | null;
@@ -740,13 +740,13 @@ export declare class ProdutorPainelService {
     catalogoItem(id: string): Promise<{
         informacoesNutricionais: {
             id: string;
-            status: import(".prisma/client").$Enums.StatusNutricional;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            observacoes: string | null;
+            status: import(".prisma/client").$Enums.StatusNutricional;
             produtoReferenciaId: string;
+            observacoes: string | null;
             fonte: string;
             versaoFonte: string | null;
             estadoAlimento: string | null;
@@ -762,12 +762,12 @@ export declare class ProdutorPainelService {
         }[];
     } & {
         id: string;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
         categoria: string | null;
         subcategoria: string | null;
@@ -778,13 +778,13 @@ export declare class ProdutorPainelService {
     }>;
     nutricao(id: string): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusNutricional;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
+        status: import(".prisma/client").$Enums.StatusNutricional;
         produtoReferenciaId: string;
+        observacoes: string | null;
         fonte: string;
         versaoFonte: string | null;
         estadoAlimento: string | null;
@@ -800,17 +800,17 @@ export declare class ProdutorPainelService {
     }[]>;
     solicitarCatalogo(dto: CatalogoSolicitacaoDto, user: AuthenticatedUser): Promise<{
         id: string;
-        status: string;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
-        observacoes: string | null;
-        nome: string;
+        status: string;
         categoria: string | null;
         unidadePadrao: string | null;
+        observacoes: string | null;
         justificativa: string | null;
+        solicitanteId: string;
         analisadoPor: string | null;
         analisadoEm: Date | null;
-        solicitanteId: string;
     }>;
     solicitacoesCatalogo(user: AuthenticatedUser): Promise<({
         solicitante: {
@@ -820,34 +820,34 @@ export declare class ProdutorPainelService {
         };
     } & {
         id: string;
-        status: string;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
-        observacoes: string | null;
-        nome: string;
+        status: string;
         categoria: string | null;
         unidadePadrao: string | null;
+        observacoes: string | null;
         justificativa: string | null;
+        solicitanteId: string;
         analisadoPor: string | null;
         analisadoEm: Date | null;
-        solicitanteId: string;
     })[]>;
     revisarSolicitacaoCatalogo(id: string, dto: {
         status: string;
         observacoes?: string;
     }, user: AuthenticatedUser): Promise<{
         id: string;
-        status: string;
+        nome: string;
         createdAt: Date;
         updatedAt: Date;
-        observacoes: string | null;
-        nome: string;
+        status: string;
         categoria: string | null;
         unidadePadrao: string | null;
+        observacoes: string | null;
         justificativa: string | null;
+        solicitanteId: string;
         analisadoPor: string | null;
         analisadoEm: Date | null;
-        solicitanteId: string;
     }>;
     assistencias(user: AuthenticatedUser, requested?: string): Promise<({
         extensionista: {
@@ -857,13 +857,13 @@ export declare class ProdutorPainelService {
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusAssistenciaTecnica;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
+        status: import(".prisma/client").$Enums.StatusAssistenciaTecnica;
+        observacoes: string | null;
         extensionistaId: string;
         escopo: string | null;
         vigenciaInicio: Date;
@@ -871,13 +871,13 @@ export declare class ProdutorPainelService {
     })[]>;
     criarAssistencia(dto: AssistenciaTecnicaDto, user: AuthenticatedUser): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusAssistenciaTecnica;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
+        status: import(".prisma/client").$Enums.StatusAssistenciaTecnica;
+        observacoes: string | null;
         extensionistaId: string;
         escopo: string | null;
         vigenciaInicio: Date;
@@ -885,13 +885,13 @@ export declare class ProdutorPainelService {
     }>;
     atualizarAssistencia(id: string, dto: Partial<AssistenciaTecnicaDto>, user: AuthenticatedUser): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusAssistenciaTecnica;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        observacoes: string | null;
         produtorId: string;
+        status: import(".prisma/client").$Enums.StatusAssistenciaTecnica;
+        observacoes: string | null;
         extensionistaId: string;
         escopo: string | null;
         vigenciaInicio: Date;
@@ -904,11 +904,11 @@ export declare class ProdutorPainelService {
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
-        editalItemId: string;
         produtoReferenciaId: string | null;
         produtoProdutorId: string;
-        justificativa: string | null;
+        editalItemId: string;
         compatibilidade: Prisma.Decimal | null;
+        justificativa: string | null;
         revisaoStatus: string;
         revisadoPor: string | null;
         revisadoEm: Date | null;
@@ -920,11 +920,11 @@ export declare class ProdutorPainelService {
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
-        editalItemId: string;
         produtoReferenciaId: string | null;
         produtoProdutorId: string;
-        justificativa: string | null;
+        editalItemId: string;
         compatibilidade: Prisma.Decimal | null;
+        justificativa: string | null;
         revisaoStatus: string;
         revisadoPor: string | null;
         revisadoEm: Date | null;

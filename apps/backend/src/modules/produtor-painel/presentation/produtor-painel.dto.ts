@@ -55,6 +55,8 @@ export class SazonalidadeDto {
 }
 
 export class ListagemProdutorQueryDto {
+  // Seleção explícita do produtor no painel quando há mais de um vínculo.
+  @IsOptional() @IsString() produtorId?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) pagina?: number;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limite?: number;
   @IsOptional() @IsString() busca?: string;

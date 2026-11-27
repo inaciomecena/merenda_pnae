@@ -8,12 +8,17 @@ export declare class VinculosController {
     constructor(vinculosService: VinculosService, bootstrapService: BootstrapVinculoService);
     bootstrap(dto: BootstrapVinculoDto, req: Request): Promise<{
         id: string;
-        vigenciaInicio: Date;
-        ativo: boolean;
         userId: string;
         funcao: import(".prisma/client").$Enums.Role;
+        vigenciaInicio: Date;
+        ativo: boolean;
     }>;
     createVinculo(dto: CreateVinculoDto, req: Request): Promise<{
+        user: {
+            id: string;
+            name: string;
+            email: string;
+        };
         municipio: {
             id: string;
             nome: string;
@@ -26,26 +31,21 @@ export declare class VinculosController {
             id: string;
             nome: string;
         } | null;
-        user: {
-            id: string;
-            name: string;
-            email: string;
-        };
     } & {
         id: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        municipioId: string | null;
         escolaId: string | null;
+        municipioId: string | null;
+        userId: string;
+        funcao: import(".prisma/client").$Enums.Role;
+        dreId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        dreId: string | null;
         ativo: boolean;
-        userId: string;
-        funcao: import(".prisma/client").$Enums.Role;
     }>;
     getVinculosUsuario(userId: string): Promise<({
         municipio: {
@@ -68,15 +68,15 @@ export declare class VinculosController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        municipioId: string | null;
         escolaId: string | null;
+        municipioId: string | null;
+        userId: string;
+        funcao: import(".prisma/client").$Enums.Role;
+        dreId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        dreId: string | null;
         ativo: boolean;
-        userId: string;
-        funcao: import(".prisma/client").$Enums.Role;
     })[]>;
     revokeVinculo(vinculoId: string, req: Request): Promise<{
         message: string;
@@ -86,15 +86,15 @@ export declare class RepresentacoesController {
     private readonly vinculosService;
     constructor(vinculosService: VinculosService);
     createRepresentacao(dto: CreateRepresentacaoDto, req: Request): Promise<{
-        produtor: {
-            id: string;
-            nome: string;
-            cpfCnpj: string | null;
-        };
         user: {
             id: string;
             name: string;
             email: string;
+        };
+        produtor: {
+            id: string;
+            nome: string;
+            cpfCnpj: string | null;
         };
     } & {
         id: string;
@@ -102,13 +102,13 @@ export declare class RepresentacoesController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        userId: string;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
         ativo: boolean;
-        userId: string;
-        permissoes: string;
         tipoRepresentacao: string;
+        permissoes: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;
@@ -126,13 +126,13 @@ export declare class RepresentacoesController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        userId: string;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
         ativo: boolean;
-        userId: string;
-        permissoes: string;
         tipoRepresentacao: string;
+        permissoes: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;
@@ -147,13 +147,13 @@ export declare class RepresentacoesController {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        userId: string;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
         ativo: boolean;
-        userId: string;
-        permissoes: string;
         tipoRepresentacao: string;
+        permissoes: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;

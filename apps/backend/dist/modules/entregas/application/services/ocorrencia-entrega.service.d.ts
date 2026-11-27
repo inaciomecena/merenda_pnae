@@ -24,13 +24,13 @@ export declare class OcorrenciaEntregaService {
                 createdBy: string | null;
                 updatedBy: string | null;
                 produto: string;
-                quantidadeReservada: Prisma.Decimal;
-                programacaoId: string;
                 contratoItemId: string;
+                programacaoId: string;
                 unidadeMedida: string | null;
                 quantidadeProgramada: Prisma.Decimal;
                 valorUnitarioContratual: Prisma.Decimal;
                 valorTotalPrevisto: Prisma.Decimal;
+                quantidadeReservada: Prisma.Decimal;
             };
         } & {
             id: string;
@@ -40,12 +40,12 @@ export declare class OcorrenciaEntregaService {
             createdBy: string | null;
             updatedBy: string | null;
             observacoes: string | null;
-            entregaId: string;
-            programacaoItemId: string;
-            quantidadeInformada: Prisma.Decimal;
             quantidadeAceita: Prisma.Decimal;
+            quantidadeInformada: Prisma.Decimal;
             quantidadeRejeitada: Prisma.Decimal;
+            programacaoItemId: string;
             motivoRejeicao: string | null;
+            entregaId: string;
         }) | null;
         entrega: {
             fornecedor: {
@@ -56,18 +56,18 @@ export declare class OcorrenciaEntregaService {
             };
         } & {
             id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            numero: string;
             municipioId: string | null;
-            observacoes: string | null;
             dreId: string;
-            fornecedorId: string;
+            numero: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            observacoes: string | null;
             programacaoId: string;
+            fornecedorId: string;
             unidadeEscolarId: string;
             dataEntrega: Date;
             numeroDocumento: string | null;
@@ -78,22 +78,22 @@ export declare class OcorrenciaEntregaService {
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         descricao: string;
-        responsavelId: string | null;
+        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
-        dataResolucao: Date | null;
-        entregaId: string;
-        dataOcorrencia: Date;
+        responsavelId: string | null;
+        entregaItemId: string | null;
         evidencias: string | null;
         tratativa: string | null;
+        entregaId: string;
+        dataOcorrencia: Date;
+        dataResolucao: Date | null;
         resolvidaPor: string | null;
-        entregaItemId: string | null;
     }>;
     findById(id: string, user?: AuthenticatedUser): Promise<{
         entregaItem: ({
@@ -109,13 +109,13 @@ export declare class OcorrenciaEntregaService {
                 createdBy: string | null;
                 updatedBy: string | null;
                 produto: string;
-                quantidadeReservada: Prisma.Decimal;
-                programacaoId: string;
                 contratoItemId: string;
+                programacaoId: string;
                 unidadeMedida: string | null;
                 quantidadeProgramada: Prisma.Decimal;
                 valorUnitarioContratual: Prisma.Decimal;
                 valorTotalPrevisto: Prisma.Decimal;
+                quantidadeReservada: Prisma.Decimal;
             };
         } & {
             id: string;
@@ -125,12 +125,12 @@ export declare class OcorrenciaEntregaService {
             createdBy: string | null;
             updatedBy: string | null;
             observacoes: string | null;
-            entregaId: string;
-            programacaoItemId: string;
-            quantidadeInformada: Prisma.Decimal;
             quantidadeAceita: Prisma.Decimal;
+            quantidadeInformada: Prisma.Decimal;
             quantidadeRejeitada: Prisma.Decimal;
+            programacaoItemId: string;
             motivoRejeicao: string | null;
+            entregaId: string;
         }) | null;
         entrega: {
             fornecedor: {
@@ -141,18 +141,18 @@ export declare class OcorrenciaEntregaService {
             };
         } & {
             id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            numero: string;
             municipioId: string | null;
-            observacoes: string | null;
             dreId: string;
-            fornecedorId: string;
+            numero: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            observacoes: string | null;
             programacaoId: string;
+            fornecedorId: string;
             unidadeEscolarId: string;
             dataEntrega: Date;
             numeroDocumento: string | null;
@@ -163,22 +163,22 @@ export declare class OcorrenciaEntregaService {
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         descricao: string;
-        responsavelId: string | null;
+        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
-        dataResolucao: Date | null;
-        entregaId: string;
-        dataOcorrencia: Date;
+        responsavelId: string | null;
+        entregaItemId: string | null;
         evidencias: string | null;
         tratativa: string | null;
+        entregaId: string;
+        dataOcorrencia: Date;
+        dataResolucao: Date | null;
         resolvidaPor: string | null;
-        entregaItemId: string | null;
     }>;
     findAll(filters: {
         entregaId?: string;
@@ -198,13 +198,13 @@ export declare class OcorrenciaEntregaService {
                 createdBy: string | null;
                 updatedBy: string | null;
                 produto: string;
-                quantidadeReservada: Prisma.Decimal;
-                programacaoId: string;
                 contratoItemId: string;
+                programacaoId: string;
                 unidadeMedida: string | null;
                 quantidadeProgramada: Prisma.Decimal;
                 valorUnitarioContratual: Prisma.Decimal;
                 valorTotalPrevisto: Prisma.Decimal;
+                quantidadeReservada: Prisma.Decimal;
             };
         } & {
             id: string;
@@ -214,41 +214,41 @@ export declare class OcorrenciaEntregaService {
             createdBy: string | null;
             updatedBy: string | null;
             observacoes: string | null;
-            entregaId: string;
-            programacaoItemId: string;
-            quantidadeInformada: Prisma.Decimal;
             quantidadeAceita: Prisma.Decimal;
+            quantidadeInformada: Prisma.Decimal;
             quantidadeRejeitada: Prisma.Decimal;
+            programacaoItemId: string;
             motivoRejeicao: string | null;
+            entregaId: string;
         }) | null;
         entrega: {
             numero: string;
+            dataEntrega: Date;
             fornecedor: {
                 nome: string;
             };
-            dataEntrega: Date;
             unidadeEscolar: {
                 nome: string;
             };
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         descricao: string;
-        responsavelId: string | null;
+        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
-        dataResolucao: Date | null;
-        entregaId: string;
-        dataOcorrencia: Date;
+        responsavelId: string | null;
+        entregaItemId: string | null;
         evidencias: string | null;
         tratativa: string | null;
+        entregaId: string;
+        dataOcorrencia: Date;
+        dataResolucao: Date | null;
         resolvidaPor: string | null;
-        entregaItemId: string | null;
     })[]>;
     tratar(id: string, dto: TratarOcorrenciaDto, userId: string, userRole: string): Promise<{
         entregaItem: ({
@@ -264,13 +264,13 @@ export declare class OcorrenciaEntregaService {
                 createdBy: string | null;
                 updatedBy: string | null;
                 produto: string;
-                quantidadeReservada: Prisma.Decimal;
-                programacaoId: string;
                 contratoItemId: string;
+                programacaoId: string;
                 unidadeMedida: string | null;
                 quantidadeProgramada: Prisma.Decimal;
                 valorUnitarioContratual: Prisma.Decimal;
                 valorTotalPrevisto: Prisma.Decimal;
+                quantidadeReservada: Prisma.Decimal;
             };
         } & {
             id: string;
@@ -280,12 +280,12 @@ export declare class OcorrenciaEntregaService {
             createdBy: string | null;
             updatedBy: string | null;
             observacoes: string | null;
-            entregaId: string;
-            programacaoItemId: string;
-            quantidadeInformada: Prisma.Decimal;
             quantidadeAceita: Prisma.Decimal;
+            quantidadeInformada: Prisma.Decimal;
             quantidadeRejeitada: Prisma.Decimal;
+            programacaoItemId: string;
             motivoRejeicao: string | null;
+            entregaId: string;
         }) | null;
         entrega: {
             fornecedor: {
@@ -296,18 +296,18 @@ export declare class OcorrenciaEntregaService {
             };
         } & {
             id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            numero: string;
             municipioId: string | null;
-            observacoes: string | null;
             dreId: string;
-            fornecedorId: string;
+            numero: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            observacoes: string | null;
             programacaoId: string;
+            fornecedorId: string;
             unidadeEscolarId: string;
             dataEntrega: Date;
             numeroDocumento: string | null;
@@ -318,22 +318,22 @@ export declare class OcorrenciaEntregaService {
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         descricao: string;
-        responsavelId: string | null;
+        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
-        dataResolucao: Date | null;
-        entregaId: string;
-        dataOcorrencia: Date;
+        responsavelId: string | null;
+        entregaItemId: string | null;
         evidencias: string | null;
         tratativa: string | null;
+        entregaId: string;
+        dataOcorrencia: Date;
+        dataResolucao: Date | null;
         resolvidaPor: string | null;
-        entregaItemId: string | null;
     }>;
     transicionar(id: string, para: StatusOcorrencia, tratativa: string | undefined, userId: string, userRole: string): Promise<{
         entregaItem: ({
@@ -349,13 +349,13 @@ export declare class OcorrenciaEntregaService {
                 createdBy: string | null;
                 updatedBy: string | null;
                 produto: string;
-                quantidadeReservada: Prisma.Decimal;
-                programacaoId: string;
                 contratoItemId: string;
+                programacaoId: string;
                 unidadeMedida: string | null;
                 quantidadeProgramada: Prisma.Decimal;
                 valorUnitarioContratual: Prisma.Decimal;
                 valorTotalPrevisto: Prisma.Decimal;
+                quantidadeReservada: Prisma.Decimal;
             };
         } & {
             id: string;
@@ -365,12 +365,12 @@ export declare class OcorrenciaEntregaService {
             createdBy: string | null;
             updatedBy: string | null;
             observacoes: string | null;
-            entregaId: string;
-            programacaoItemId: string;
-            quantidadeInformada: Prisma.Decimal;
             quantidadeAceita: Prisma.Decimal;
+            quantidadeInformada: Prisma.Decimal;
             quantidadeRejeitada: Prisma.Decimal;
+            programacaoItemId: string;
             motivoRejeicao: string | null;
+            entregaId: string;
         }) | null;
         entrega: {
             fornecedor: {
@@ -381,18 +381,18 @@ export declare class OcorrenciaEntregaService {
             };
         } & {
             id: string;
-            status: import(".prisma/client").$Enums.StatusEntrega;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            numero: string;
             municipioId: string | null;
-            observacoes: string | null;
             dreId: string;
-            fornecedorId: string;
+            numero: string;
+            status: import(".prisma/client").$Enums.StatusEntrega;
+            observacoes: string | null;
             programacaoId: string;
+            fornecedorId: string;
             unidadeEscolarId: string;
             dataEntrega: Date;
             numeroDocumento: string | null;
@@ -403,22 +403,22 @@ export declare class OcorrenciaEntregaService {
         };
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         descricao: string;
-        responsavelId: string | null;
+        status: import(".prisma/client").$Enums.StatusOcorrenciaEntrega;
         tipo: import(".prisma/client").$Enums.TipoOcorrenciaEntrega;
-        dataResolucao: Date | null;
-        entregaId: string;
-        dataOcorrencia: Date;
+        responsavelId: string | null;
+        entregaItemId: string | null;
         evidencias: string | null;
         tratativa: string | null;
+        entregaId: string;
+        dataOcorrencia: Date;
+        dataResolucao: Date | null;
         resolvidaPor: string | null;
-        entregaItemId: string | null;
     }>;
     private validarAcessoInstitucional;
 }

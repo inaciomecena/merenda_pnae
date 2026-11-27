@@ -11,8 +11,8 @@ export declare class MunicipiosController {
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            nome: string;
             ativo: boolean;
+            nome: string;
             nomeNormalizado: string | null;
             uf: string;
             codigoIbge: string | null;
@@ -29,8 +29,8 @@ export declare class MunicipiosController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         nomeNormalizado: string | null;
         uf: string;
         codigoIbge: string | null;
@@ -42,8 +42,8 @@ export declare class MunicipiosController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         nomeNormalizado: string | null;
         uf: string;
         codigoIbge: string | null;
@@ -55,8 +55,8 @@ export declare class MunicipiosController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         nomeNormalizado: string | null;
         uf: string;
         codigoIbge: string | null;
@@ -68,8 +68,8 @@ export declare class MunicipiosController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         nomeNormalizado: string | null;
         uf: string;
         codigoIbge: string | null;

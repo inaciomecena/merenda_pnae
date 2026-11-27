@@ -26,8 +26,8 @@ export declare class EscolasService {
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                nome: string;
                 ativo: boolean;
+                nome: string;
                 nomeNormalizado: string | null;
                 uf: string;
                 codigoIbge: string | null;
@@ -45,13 +45,14 @@ export declare class EscolasService {
                 createdBy: string | null;
                 updatedBy: string | null;
                 escolaId: string;
+                dreId: string;
                 vigenciaInicio: Date;
                 vigenciaFim: Date | null;
-                dreId: string;
                 ativo: boolean;
             })[];
         } & {
             id: string;
+            active: boolean;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
@@ -59,13 +60,10 @@ export declare class EscolasService {
             updatedBy: string | null;
             municipioId: string;
             nome: string;
+            codigo: string | null;
             endereco: string | null;
             telefone: string | null;
-            active: boolean;
-            latitude: import("@prisma/client/runtime/library").Decimal | null;
-            longitude: import("@prisma/client/runtime/library").Decimal | null;
             responsavel: string | null;
-            codigo: string | null;
             restricaoAtendimento: string | null;
             localizacao: string | null;
             localidadeDiferenciada: string | null;
@@ -77,6 +75,8 @@ export declare class EscolasService {
             porteEscola: string | null;
             etapasModalidades: string | null;
             outrasOfertasEducacionais: string | null;
+            latitude: import("@prisma/client/runtime/library").Decimal | null;
+            longitude: import("@prisma/client/runtime/library").Decimal | null;
         })[];
         total: number;
         page: number;
@@ -91,8 +91,8 @@ export declare class EscolasService {
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            nome: string;
             ativo: boolean;
+            nome: string;
             nomeNormalizado: string | null;
             uf: string;
             codigoIbge: string | null;
@@ -110,13 +110,14 @@ export declare class EscolasService {
             createdBy: string | null;
             updatedBy: string | null;
             escolaId: string;
+            dreId: string;
             vigenciaInicio: Date;
             vigenciaFim: Date | null;
-            dreId: string;
             ativo: boolean;
         })[];
     } & {
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -124,13 +125,10 @@ export declare class EscolasService {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
+        codigo: string | null;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        latitude: import("@prisma/client/runtime/library").Decimal | null;
-        longitude: import("@prisma/client/runtime/library").Decimal | null;
         responsavel: string | null;
-        codigo: string | null;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;
@@ -142,9 +140,12 @@ export declare class EscolasService {
         porteEscola: string | null;
         etapasModalidades: string | null;
         outrasOfertasEducacionais: string | null;
+        latitude: import("@prisma/client/runtime/library").Decimal | null;
+        longitude: import("@prisma/client/runtime/library").Decimal | null;
     }>;
     create(dto: CreateEscolaDto): Promise<{
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -152,13 +153,10 @@ export declare class EscolasService {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
+        codigo: string | null;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        latitude: import("@prisma/client/runtime/library").Decimal | null;
-        longitude: import("@prisma/client/runtime/library").Decimal | null;
         responsavel: string | null;
-        codigo: string | null;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;
@@ -170,6 +168,8 @@ export declare class EscolasService {
         porteEscola: string | null;
         etapasModalidades: string | null;
         outrasOfertasEducacionais: string | null;
+        latitude: import("@prisma/client/runtime/library").Decimal | null;
+        longitude: import("@prisma/client/runtime/library").Decimal | null;
     }>;
     importarCsv(file: Express.Multer.File): Promise<{
         created: number;
@@ -183,6 +183,7 @@ export declare class EscolasService {
     private parseCsv;
     update(id: string, dto: UpdateEscolaDto, user?: AuthenticatedUser): Promise<{
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -190,13 +191,10 @@ export declare class EscolasService {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
+        codigo: string | null;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        latitude: import("@prisma/client/runtime/library").Decimal | null;
-        longitude: import("@prisma/client/runtime/library").Decimal | null;
         responsavel: string | null;
-        codigo: string | null;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;
@@ -208,9 +206,12 @@ export declare class EscolasService {
         porteEscola: string | null;
         etapasModalidades: string | null;
         outrasOfertasEducacionais: string | null;
+        latitude: import("@prisma/client/runtime/library").Decimal | null;
+        longitude: import("@prisma/client/runtime/library").Decimal | null;
     }>;
     remove(id: string): Promise<{
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -218,13 +219,10 @@ export declare class EscolasService {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
+        codigo: string | null;
         endereco: string | null;
         telefone: string | null;
-        active: boolean;
-        latitude: import("@prisma/client/runtime/library").Decimal | null;
-        longitude: import("@prisma/client/runtime/library").Decimal | null;
         responsavel: string | null;
-        codigo: string | null;
         restricaoAtendimento: string | null;
         localizacao: string | null;
         localidadeDiferenciada: string | null;
@@ -236,6 +234,8 @@ export declare class EscolasService {
         porteEscola: string | null;
         etapasModalidades: string | null;
         outrasOfertasEducacionais: string | null;
+        latitude: import("@prisma/client/runtime/library").Decimal | null;
+        longitude: import("@prisma/client/runtime/library").Decimal | null;
     }>;
     private normalizePayload;
     private ensureNoDuplicate;

@@ -48,6 +48,7 @@ export declare class SazonalidadeDto {
     observacoes?: string;
 }
 export declare class ListagemProdutorQueryDto {
+    produtorId?: string;
     pagina?: number;
     limite?: number;
     busca?: string;

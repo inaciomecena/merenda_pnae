@@ -25,6 +25,11 @@ export declare class VinculosService {
     private readonly auditService;
     constructor(prisma: PrismaService, auditService: AuditService);
     createVinculo(data: CreateVinculoDto, actor: AuthenticatedUser): Promise<{
+        user: {
+            id: string;
+            name: string;
+            email: string;
+        };
         municipio: {
             id: string;
             nome: string;
@@ -37,26 +42,21 @@ export declare class VinculosService {
             id: string;
             nome: string;
         } | null;
-        user: {
-            id: string;
-            name: string;
-            email: string;
-        };
     } & {
         id: string;
         createdAt: Date;
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        municipioId: string | null;
         escolaId: string | null;
+        municipioId: string | null;
+        userId: string;
+        funcao: import(".prisma/client").$Enums.Role;
+        dreId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        dreId: string | null;
         ativo: boolean;
-        userId: string;
-        funcao: import(".prisma/client").$Enums.Role;
     }>;
     getVinculosUsuario(userId: string): Promise<({
         municipio: {
@@ -79,29 +79,29 @@ export declare class VinculosService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
-        municipioId: string | null;
         escolaId: string | null;
+        municipioId: string | null;
+        userId: string;
+        funcao: import(".prisma/client").$Enums.Role;
+        dreId: string | null;
         produtorId: string | null;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        dreId: string | null;
         ativo: boolean;
-        userId: string;
-        funcao: import(".prisma/client").$Enums.Role;
     })[]>;
     revokeVinculo(vinculoId: string, actor: AuthenticatedUser): Promise<{
         message: string;
     }>;
     createRepresentacao(data: CreateRepresentacaoDto, actor: AuthenticatedUser): Promise<{
-        produtor: {
-            id: string;
-            nome: string;
-            cpfCnpj: string | null;
-        };
         user: {
             id: string;
             name: string;
             email: string;
+        };
+        produtor: {
+            id: string;
+            nome: string;
+            cpfCnpj: string | null;
         };
     } & {
         id: string;
@@ -109,13 +109,13 @@ export declare class VinculosService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        userId: string;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
         ativo: boolean;
-        userId: string;
-        permissoes: string;
         tipoRepresentacao: string;
+        permissoes: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;
@@ -133,13 +133,13 @@ export declare class VinculosService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        userId: string;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
         ativo: boolean;
-        userId: string;
-        permissoes: string;
         tipoRepresentacao: string;
+        permissoes: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;
@@ -159,13 +159,13 @@ export declare class VinculosService {
         updatedAt: Date;
         createdBy: string | null;
         updatedBy: string | null;
+        userId: string;
         produtorId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
         ativo: boolean;
-        userId: string;
-        permissoes: string;
         tipoRepresentacao: string;
+        permissoes: string;
         autorizacaoDocumento: string | null;
         revogadoEm: Date | null;
         revogadoPor: string | null;

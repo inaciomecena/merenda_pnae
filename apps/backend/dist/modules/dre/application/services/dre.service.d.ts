@@ -27,8 +27,8 @@ export declare class DREService {
         createdBy: string | null;
         updatedBy: string | null;
         municipioId: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         uf: string;
         tipo: string;
         cnpj: string | null;
@@ -47,8 +47,8 @@ export declare class DREService {
         createdBy: string | null;
         updatedBy: string | null;
         municipioId: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         uf: string;
         tipo: string;
         cnpj: string | null;
@@ -68,8 +68,8 @@ export declare class DREService {
         createdBy: string | null;
         updatedBy: string | null;
         municipioId: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         uf: string;
         tipo: string;
         cnpj: string | null;
@@ -89,10 +89,10 @@ export declare class DREService {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        entidadeExecutoraId: string;
-        nome: string;
         ativo: boolean;
+        nome: string;
         codigo: string | null;
+        entidadeExecutoraId: string;
         municipioSede: string | null;
     }>;
     findAll(user: AuthenticatedUser): Promise<({
@@ -110,10 +110,10 @@ export declare class DREService {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        entidadeExecutoraId: string;
-        nome: string;
         ativo: boolean;
+        nome: string;
         codigo: string | null;
+        entidadeExecutoraId: string;
         municipioSede: string | null;
     })[]>;
     findOne(id: string, user: AuthenticatedUser): Promise<{
@@ -124,10 +124,10 @@ export declare class DREService {
         };
         vinculosEscolas: ({
             escola: {
-                id: string;
                 municipio: {
                     nome: string;
                 };
+                id: string;
                 nome: string;
                 codigo: string | null;
             };
@@ -138,9 +138,9 @@ export declare class DREService {
             createdBy: string | null;
             updatedBy: string | null;
             escolaId: string;
+            dreId: string;
             vigenciaInicio: Date;
             vigenciaFim: Date | null;
-            dreId: string;
             ativo: boolean;
         })[];
     } & {
@@ -150,10 +150,10 @@ export declare class DREService {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        entidadeExecutoraId: string;
-        nome: string;
         ativo: boolean;
+        nome: string;
         codigo: string | null;
+        entidadeExecutoraId: string;
         municipioSede: string | null;
     }>;
     update(id: string, data: UpdateDREDto, user: AuthenticatedUser): Promise<{
@@ -168,10 +168,10 @@ export declare class DREService {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        entidadeExecutoraId: string;
-        nome: string;
         ativo: boolean;
+        nome: string;
         codigo: string | null;
+        entidadeExecutoraId: string;
         municipioSede: string | null;
     }>;
     delete(id: string, user: AuthenticatedUser): Promise<{
@@ -193,9 +193,9 @@ export declare class DREService {
         createdBy: string | null;
         updatedBy: string | null;
         escolaId: string;
+        dreId: string;
         vigenciaInicio: Date;
         vigenciaFim: Date | null;
-        dreId: string;
         ativo: boolean;
     }>;
     desvincularEscola(vinculoId: string, user: AuthenticatedUser): Promise<{

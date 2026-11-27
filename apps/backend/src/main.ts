@@ -19,7 +19,9 @@ async function bootstrap() {
   app.setGlobalPrefix('api/v1');
   app.use(helmet());
   app.enableCors({
-    origin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map(o => o.trim()),
+    // Reflete a origem solicitante, permitindo acesso a partir de qualquer endereço.
+    // Isso mantém o suporte a cookies/credenciais sem enviar o cabeçalho inválido '*'.
+    origin: true,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });

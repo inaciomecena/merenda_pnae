@@ -8,22 +8,22 @@ export declare class ChamadasPublicasController {
         items: ({
             edital: {
                 id: string;
-                status: import(".prisma/client").$Enums.StatusEdital;
-                objeto: string | null;
                 createdAt: Date;
                 updatedAt: Date;
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
+                escolaId: string | null;
+                municipioId: string | null;
                 numero: string;
                 ano: number;
                 titulo: string;
                 descricao: string | null;
-                municipioId: string | null;
-                escolaId: string | null;
+                status: import(".prisma/client").$Enums.StatusEdital;
+                dataPublicacao: Date | null;
+                objeto: string | null;
                 arquivoFonte: string | null;
                 observacoes: string | null;
-                dataPublicacao: Date | null;
             };
             _count: {
                 inscricoes: number;
@@ -31,19 +31,19 @@ export declare class ChamadasPublicasController {
             };
         } & {
             id: string;
-            editalId: string;
-            status: import(".prisma/client").$Enums.StatusChamadaPublica;
-            objeto: string;
             createdAt: Date;
             updatedAt: Date;
             createdBy: string | null;
             updatedBy: string | null;
-            numero: string;
             municipioId: string | null;
-            observacoes: string | null;
-            exercicio: number;
-            entidadeExecutoraId: string | null;
             dreId: string | null;
+            entidadeExecutoraId: string | null;
+            numero: string;
+            status: import(".prisma/client").$Enums.StatusChamadaPublica;
+            objeto: string;
+            observacoes: string | null;
+            editalId: string;
+            exercicio: number;
             inscricoesInicio: Date;
             inscricoesFim: Date;
             dataAbertura: Date | null;
@@ -66,6 +66,7 @@ export declare class ChamadasPublicasController {
     inscricoes(id: string, req: Request): Promise<({
         produtor: {
             id: string;
+            active: boolean;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
@@ -73,32 +74,31 @@ export declare class ChamadasPublicasController {
             updatedBy: string | null;
             municipioId: string;
             nome: string;
-            cpfCnpj: string | null;
             endereco: string | null;
             telefone: string | null;
+            cpfCnpj: string | null;
             dadosDocumentais: import("@prisma/client/runtime/library").JsonValue | null;
-            active: boolean;
         };
     } & {
         id: string;
+        produtorId: string;
         status: import(".prisma/client").$Enums.StatusInscricaoChamada;
         observacoes: string | null;
-        produtorId: string;
-        chamadaId: string;
         categoria: import(".prisma/client").$Enums.CategoriaParticipante;
         representante: string | null;
         contato: string | null;
+        chamadaId: string;
         inscritoEm: Date;
     })[]>;
     inscrever(id: string, dto: InscricaoDto, req: Request): Promise<{
         id: string;
+        produtorId: string;
         status: import(".prisma/client").$Enums.StatusInscricaoChamada;
         observacoes: string | null;
-        produtorId: string;
-        chamadaId: string;
         categoria: import(".prisma/client").$Enums.CategoriaParticipante;
         representante: string | null;
         contato: string | null;
+        chamadaId: string;
         inscritoEm: Date;
     }>;
     projeto(id: string, dto: ProjetoDto, req: Request): Promise<{
@@ -115,21 +115,21 @@ export declare class ChamadasPublicasController {
             precoUnitario: import("@prisma/client/runtime/library").Decimal | null;
             valorTotal: import("@prisma/client/runtime/library").Decimal | null;
             produto: string;
-            marca: string | null;
-            matchId: string | null;
             propostaId: string;
+            matchId: string | null;
+            marca: string | null;
         }[];
     } & {
         id: string;
-        editalId: string;
-        status: import(".prisma/client").$Enums.StatusProposta;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        numero: string | null;
         produtorId: string | null;
+        numero: string | null;
+        status: import(".prisma/client").$Enums.StatusProposta;
+        editalId: string;
         valorTotal: import("@prisma/client/runtime/library").Decimal | null;
         observacao: string | null;
         tipoDocumento: import(".prisma/client").$Enums.TipoProposta;
@@ -148,15 +148,15 @@ export declare class ChamadasPublicasController {
     }>;
     enviar(id: string, req: Request): Promise<{
         id: string;
-        editalId: string;
-        status: import(".prisma/client").$Enums.StatusProposta;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        numero: string | null;
         produtorId: string | null;
+        numero: string | null;
+        status: import(".prisma/client").$Enums.StatusProposta;
+        editalId: string;
         valorTotal: import("@prisma/client/runtime/library").Decimal | null;
         observacao: string | null;
         tipoDocumento: import(".prisma/client").$Enums.TipoProposta;
@@ -175,15 +175,15 @@ export declare class ChamadasPublicasController {
     }>;
     habilitar(id: string, dto: HabilitacaoDto, req: Request): Promise<{
         id: string;
-        editalId: string;
-        status: import(".prisma/client").$Enums.StatusProposta;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        numero: string | null;
         produtorId: string | null;
+        numero: string | null;
+        status: import(".prisma/client").$Enums.StatusProposta;
+        editalId: string;
         valorTotal: import("@prisma/client/runtime/library").Decimal | null;
         observacao: string | null;
         tipoDocumento: import(".prisma/client").$Enums.TipoProposta;
@@ -202,12 +202,12 @@ export declare class ChamadasPublicasController {
     }>;
     classificar(id: string, dto: ClassificacaoDto, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusSelecaoChamada;
         createdAt: Date;
         updatedAt: Date;
+        status: import(".prisma/client").$Enums.StatusSelecaoChamada;
         editalItemId: string;
-        justificativa: string | null;
         propostaId: string;
+        justificativa: string | null;
         prioridade: number;
         criterio: string;
         valorConsiderado: import("@prisma/client/runtime/library").Decimal | null;
@@ -217,12 +217,12 @@ export declare class ChamadasPublicasController {
     }>;
     selecionar(id: string, dto: SelecaoDto, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusSelecaoChamada;
         createdAt: Date;
         updatedAt: Date;
+        status: import(".prisma/client").$Enums.StatusSelecaoChamada;
         editalItemId: string;
-        justificativa: string | null;
         propostaId: string;
+        justificativa: string | null;
         prioridade: number;
         criterio: string;
         valorConsiderado: import("@prisma/client/runtime/library").Decimal | null;
@@ -232,65 +232,64 @@ export declare class ChamadasPublicasController {
     }>;
     recurso(id: string, dto: RecursoDto, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusRecursoChamada;
         createdAt: Date;
         createdBy: string | null;
         produtorId: string;
-        chamadaId: string;
+        status: import(".prisma/client").$Enums.StatusRecursoChamada;
+        anexosJson: string | null;
         propostaId: string | null;
         fundamentacao: string;
-        anexosJson: string | null;
         prazoFinal: Date | null;
         decisao: string | null;
+        chamadaId: string;
         decididoEm: Date | null;
         decididoPor: string | null;
     }>;
     decidir(id: string, dto: DecisaoRecursoDto, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusRecursoChamada;
         createdAt: Date;
         createdBy: string | null;
         produtorId: string;
-        chamadaId: string;
+        status: import(".prisma/client").$Enums.StatusRecursoChamada;
+        anexosJson: string | null;
         propostaId: string | null;
         fundamentacao: string;
-        anexosJson: string | null;
         prazoFinal: Date | null;
         decisao: string | null;
+        chamadaId: string;
         decididoEm: Date | null;
         decididoPor: string | null;
     }>;
     homologar(id: string, dto: HomologacaoDto, req: Request): Promise<{
         id: string;
-        chamadaId: string;
+        documentoId: string | null;
         fundamentacao: string;
         resultadoId: string | null;
+        chamadaId: string;
         homologadoEm: Date;
         homologadoPor: string;
-        documentoId: string | null;
     }>;
     encaminhar(id: string, req: Request): Promise<{
+        chamadaPublica: string | null;
         id: string;
-        editalId: string;
-        status: import(".prisma/client").$Enums.StatusContrato;
-        objeto: string | null;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        numero: string;
-        municipioId: string | null;
         escolaId: string | null;
-        observacoes: string | null;
+        municipioId: string | null;
+        dreId: string | null;
         produtorId: string;
         vigenciaInicio: Date | null;
         vigenciaFim: Date | null;
-        chamadaPublica: string | null;
-        exercicio: number;
-        dreId: string | null;
+        numero: string;
+        status: import(".prisma/client").$Enums.StatusContrato;
+        objeto: string | null;
+        observacoes: string | null;
+        editalId: string;
         versao: number;
-        propostaId: string;
+        exercicio: number;
         valorInicial: import("@prisma/client/runtime/library").Decimal;
         valorAtualizado: import("@prisma/client/runtime/library").Decimal;
         dataAssinatura: Date | null;
@@ -299,5 +298,6 @@ export declare class ChamadasPublicasController {
         fiscalizacao: string | null;
         instrumentoExternoRegistrado: boolean;
         instrumentoRegistradoEm: Date | null;
+        propostaId: string;
     }>;
 }

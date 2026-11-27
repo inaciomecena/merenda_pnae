@@ -12,11 +12,11 @@ export declare class UsersService {
         items: {
             id: string;
             name: string;
-            municipioId: string | null;
-            escolaId: string | null;
-            active: boolean;
             email: string;
             role: import(".prisma/client").$Enums.Role;
+            active: boolean;
+            escolaId: string | null;
+            municipioId: string | null;
         }[];
         total: number;
         page: number;
@@ -26,35 +26,35 @@ export declare class UsersService {
     create(body: any): Promise<{
         id: string;
         name: string;
-        municipioId: string | null;
-        escolaId: string | null;
-        active: boolean;
         email: string;
         role: import(".prisma/client").$Enums.Role;
+        active: boolean;
+        escolaId: string | null;
+        municipioId: string | null;
     }>;
     update(id: string, body: any, actor?: AuthenticatedUser): Promise<{
         id: string;
         name: string;
-        municipioId: string | null;
-        escolaId: string | null;
-        active: boolean;
         email: string;
         role: import(".prisma/client").$Enums.Role;
+        active: boolean;
+        escolaId: string | null;
+        municipioId: string | null;
     }>;
     remove(id: string, actor?: AuthenticatedUser): Promise<{
         id: string;
+        name: string;
+        email: string;
+        passwordHash: string;
+        role: import(".prisma/client").$Enums.Role;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        name: string;
-        municipioId: string | null;
         escolaId: string | null;
-        active: boolean;
-        email: string;
-        passwordHash: string;
-        role: import(".prisma/client").$Enums.Role;
+        municipioId: string | null;
     }>;
     private validateScope;
 }

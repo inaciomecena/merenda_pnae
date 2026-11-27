@@ -51,8 +51,8 @@ export declare class ContratosService {
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                nome: string;
                 ativo: boolean;
+                nome: string;
                 nomeNormalizado: string | null;
                 uf: string;
                 codigoIbge: string | null;
@@ -74,9 +74,9 @@ export declare class ContratosService {
                 createdBy: string | null;
                 updatedBy: string | null;
                 escolaId: string;
+                dreId: string;
                 vigenciaInicio: Date;
                 vigenciaFim: Date | null;
-                dreId: string;
                 ativo: boolean;
             })[];
         };
@@ -136,22 +136,22 @@ export declare class ContratosService {
         arquivoPath: undefined;
         assinaturaDigital: boolean;
         id: string;
-        arquivoNome: string | null;
         createdAt: Date;
         createdBy: string | null;
         titulo: string;
-        versao: number;
         tipo: import(".prisma/client").$Enums.TipoDocumentoContrato;
         observacao: string | null;
-        geradoEm: Date | null;
-        geradoPor: string | null;
+        arquivoNome: string | null;
+        versao: number;
+        aditivoId: string | null;
         mimeType: string | null;
         tamanhoBytes: number | null;
         hashSha256: string | null;
-        contratoId: string;
         formalizado: boolean;
         origemAssinatura: import(".prisma/client").$Enums.OrigemAssinaturaContrato | null;
-        aditivoId: string | null;
+        geradoEm: Date | null;
+        geradoPor: string | null;
+        contratoId: string;
     }[]>;
     anexar(id: string, arquivo: Express.Multer.File, dto: AnexoDocumentoDto, ctx: ContextoOperacao): Promise<{
         id: string;
@@ -181,6 +181,7 @@ export declare class ContratosService {
         id: string;
         createdAt: Date;
         userId: string | null;
+        ipAddress: string | null;
         userRole: string | null;
         action: string;
         entity: string;
@@ -188,7 +189,6 @@ export declare class ContratosService {
         entityLabel: string | null;
         oldValues: string | null;
         newValues: string | null;
-        ipAddress: string | null;
         userAgent: string | null;
         endpoint: string | null;
         method: string | null;
@@ -200,33 +200,33 @@ export declare class ContratosService {
     criarAditivo(id: string, dto: CreateAditivoDto, ctx: ContextoOperacao): Promise<{
         itens: {
             id: string;
-            contratoItemId: string;
             aditivoId: string;
-            quantidadeAnterior: Prisma.Decimal;
+            contratoItemId: string;
             quantidadeNova: Prisma.Decimal;
-            valorUnitarioAnterior: Prisma.Decimal;
             valorUnitarioNovo: Prisma.Decimal;
+            quantidadeAnterior: Prisma.Decimal;
+            valorUnitarioAnterior: Prisma.Decimal;
             valorTotalAnterior: Prisma.Decimal;
             valorTotalNovo: Prisma.Decimal;
         }[];
     } & {
         id: string;
-        status: import(".prisma/client").$Enums.StatusAditivoContrato;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        data: Date | null;
         vigenciaInicio: Date | null;
         vigenciaFim: Date | null;
+        status: import(".prisma/client").$Enums.StatusAditivoContrato;
+        data: Date | null;
+        tipo: import(".prisma/client").$Enums.TipoAditivoContrato;
         responsavelId: string | null;
         justificativa: string;
-        tipo: import(".prisma/client").$Enums.TipoAditivoContrato;
-        contratoId: string;
-        numeroSequencial: number;
         tipoOutro: string | null;
         valorAlteracao: Prisma.Decimal;
+        numeroSequencial: number;
+        contratoId: string;
         formalizadoEm: Date | null;
     }>;
     formalizarAditivo(id: string, aditivoId: string, ctx: ContextoOperacao): Promise<any>;

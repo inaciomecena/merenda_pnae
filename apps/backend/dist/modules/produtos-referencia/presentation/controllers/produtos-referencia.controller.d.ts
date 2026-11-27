@@ -11,8 +11,8 @@ export declare class ProdutosReferenciaController {
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            nome: string;
             ativo: boolean;
+            nome: string;
             categoria: string | null;
             subcategoria: string | null;
             unidadePadrao: string | null;
@@ -32,8 +32,8 @@ export declare class ProdutosReferenciaController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         categoria: string | null;
         subcategoria: string | null;
         unidadePadrao: string | null;
@@ -48,8 +48,8 @@ export declare class ProdutosReferenciaController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         categoria: string | null;
         subcategoria: string | null;
         unidadePadrao: string | null;
@@ -64,8 +64,8 @@ export declare class ProdutosReferenciaController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         categoria: string | null;
         subcategoria: string | null;
         unidadePadrao: string | null;
@@ -80,8 +80,8 @@ export declare class ProdutosReferenciaController {
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
-        nome: string;
         ativo: boolean;
+        nome: string;
         categoria: string | null;
         subcategoria: string | null;
         unidadePadrao: string | null;

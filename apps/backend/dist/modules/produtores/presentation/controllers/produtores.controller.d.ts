@@ -17,14 +17,15 @@ export declare class ProdutoresController {
                 deletedAt: Date | null;
                 createdBy: string | null;
                 updatedBy: string | null;
-                nome: string;
                 ativo: boolean;
+                nome: string;
                 nomeNormalizado: string | null;
                 uf: string;
                 codigoIbge: string | null;
             };
         } & {
             id: string;
+            active: boolean;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
@@ -32,11 +33,10 @@ export declare class ProdutoresController {
             updatedBy: string | null;
             municipioId: string;
             nome: string;
-            cpfCnpj: string | null;
             endereco: string | null;
             telefone: string | null;
+            cpfCnpj: string | null;
             dadosDocumentais: import("@prisma/client/runtime/library").JsonValue | null;
-            active: boolean;
         })[];
         total: number;
         page: number;
@@ -51,21 +51,21 @@ export declare class ProdutoresController {
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
-            nome: string;
             ativo: boolean;
+            nome: string;
             nomeNormalizado: string | null;
             uf: string;
             codigoIbge: string | null;
         };
         produtos: {
             id: string;
-            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             createdAt: Date;
             updatedAt: Date;
             deletedAt: Date | null;
             createdBy: string | null;
             updatedBy: string | null;
             produtorId: string;
+            status: import(".prisma/client").$Enums.StatusProdutoProdutor;
             unidade: string | null;
             produtoReferenciaId: string | null;
             produto: string;
@@ -76,6 +76,7 @@ export declare class ProdutoresController {
         }[];
     } & {
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -83,21 +84,20 @@ export declare class ProdutoresController {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
-        cpfCnpj: string | null;
         endereco: string | null;
         telefone: string | null;
+        cpfCnpj: string | null;
         dadosDocumentais: import("@prisma/client/runtime/library").JsonValue | null;
-        active: boolean;
     }>;
     findProdutos(id: string, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
+        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         unidade: string | null;
         produtoReferenciaId: string | null;
         produto: string;
@@ -108,13 +108,13 @@ export declare class ProdutoresController {
     }[]>;
     createProduto(id: string, dto: CreateProdutorProdutoDto, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
+        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         unidade: string | null;
         produtoReferenciaId: string | null;
         produto: string;
@@ -125,13 +125,13 @@ export declare class ProdutoresController {
     }>;
     updateProduto(id: string, produtoId: string, dto: UpdateProdutorProdutoDto, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
+        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         unidade: string | null;
         produtoReferenciaId: string | null;
         produto: string;
@@ -142,13 +142,13 @@ export declare class ProdutoresController {
     }>;
     removeProduto(id: string, produtoId: string, req: Request): Promise<{
         id: string;
-        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
         createdBy: string | null;
         updatedBy: string | null;
         produtorId: string;
+        status: import(".prisma/client").$Enums.StatusProdutoProdutor;
         unidade: string | null;
         produtoReferenciaId: string | null;
         produto: string;
@@ -159,6 +159,7 @@ export declare class ProdutoresController {
     }>;
     create(dto: CreateProdutorDto, req: Request): Promise<{
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -166,14 +167,14 @@ export declare class ProdutoresController {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
-        cpfCnpj: string | null;
         endereco: string | null;
         telefone: string | null;
+        cpfCnpj: string | null;
         dadosDocumentais: import("@prisma/client/runtime/library").JsonValue | null;
-        active: boolean;
     }>;
     update(id: string, dto: UpdateProdutorDto, req: Request): Promise<{
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -181,14 +182,14 @@ export declare class ProdutoresController {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
-        cpfCnpj: string | null;
         endereco: string | null;
         telefone: string | null;
+        cpfCnpj: string | null;
         dadosDocumentais: import("@prisma/client/runtime/library").JsonValue | null;
-        active: boolean;
     }>;
     remove(id: string): Promise<{
         id: string;
+        active: boolean;
         createdAt: Date;
         updatedAt: Date;
         deletedAt: Date | null;
@@ -196,10 +197,9 @@ export declare class ProdutoresController {
         updatedBy: string | null;
         municipioId: string;
         nome: string;
-        cpfCnpj: string | null;
         endereco: string | null;
         telefone: string | null;
+        cpfCnpj: string | null;
         dadosDocumentais: import("@prisma/client/runtime/library").JsonValue | null;
-        active: boolean;
     }>;
 }
