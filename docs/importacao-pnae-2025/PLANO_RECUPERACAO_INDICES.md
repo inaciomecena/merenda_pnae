@@ -14,7 +14,11 @@ Este documento entrega: (1) verificação read-only de estado; (2) backup; (3) S
 | 1 | Autorização explícita e datada do responsável técnico/administrativo para escrita no banco ativo | **PENDENTE** |
 | 2 | Diagnóstico read-only executado no host do ativo e resultados anexados (§1) | PENDENTE (script pronto) |
 | 3 | Decisão de produto sobre o estado-alvo do índice (reverter × manter — §7) | PENDENTE |
+<<<<<<< Updated upstream
 | 4 | Backup novo do ativo feito **imediatamente antes** do DDL (§2) — e **1.7/§7.7 sem escrita pós-backup não reconhecida** | PENDENTE (comando pronto) |
+=======
+| 4 | Backup novo do ativo feito **imediatamente antes** do DDL (§2) | PENDENTE (comando pronto) |
+>>>>>>> Stashed changes
 | 5 | Nenhuma escrita concorrente em `pnae_chamadas_publicas` durante a janela (backend em manutenção) | PENDENTE |
 | 6 | Janela, operador nomeado e canal de rollback acordados | PENDENTE |
 | 7 | Validação em cópia isolada concluída | **CONCLUÍDA** (`VALIDACAO_RECUPERACAO_ISOLADA.md`) |
@@ -55,6 +59,7 @@ SELECT SUM(dreId IS NULL) AS sem_dre, COUNT(*) AS total FROM pnae_chamadas_publi
 SELECT (SELECT COUNT(*) FROM pnae_chamadas_publicas) AS chamadas,
        (SELECT COUNT(*) FROM _prisma_migrations)     AS migrations,
        (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()) AS tabelas;
+<<<<<<< Updated upstream
 
 -- 1.7 Alterações legítimas POSTERIORES ao backup de referência
 -- (retrato do ativo: 2026-10-12 22:06:24 local/UTC-4 = 2026-10-13 02:06:24 UTC;
@@ -75,6 +80,10 @@ válido** (um restore a perderia). Nesse caso o §2 deixa de ser "boa prática" 
 pré-condição absoluta, e o §6 "rollback completo" deve ser reavaliado pelo responsável.
 Procedimento detalhado: `INCIDENTE_MIGRATION_BANCO_ATIVO.md` §7.7–7.8.
 
+=======
+```
+
+>>>>>>> Stashed changes
 **Interpretação (matriz de decisão da Fase 1):**
 
 | 1.3 mostra | Estado | Próximo passo |

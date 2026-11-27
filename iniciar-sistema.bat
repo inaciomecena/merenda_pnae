@@ -16,7 +16,16 @@ if errorlevel 1 goto :mysql_error
 echo.
 echo [2/4] Verificando o ALVO da migracao (guarda fail-closed)...
 node "%~dp0apps\backend\scripts\guardiar-migracao.js"
+<<<<<<< Updated upstream
 if errorlevel 1 goto :guard_error
+=======
+if %errorlevel% neq 0 (
+    echo ERRO: Guarda de migracao BLOQUEOU a execucao (identidade do banco ou politica).
+    echo Nenhuma migration foi aplicada. Revise DATABASE_URL em apps\backend\.env.
+    pause
+    exit /b 1
+)
+>>>>>>> Stashed changes
 
 echo.
 echo [3/4] Aplicando Prisma migrations...

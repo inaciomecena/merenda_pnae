@@ -16,7 +16,11 @@ Este documento registra a execução real do procedimento descrito em `PLANO_REC
 | Usuário | `root@localhost` |
 | Schema usado | `merenda_pnae_homolog_2025_validacao` — **criado por esta validação** (antes da criação: `COUNT(*) = 0` schemas com esse nome) |
 | Schema do ativo | **inexistente** (`ERROR 1049 (42000): Unknown database 'merenda_pnae'`) → impossível tocá-lo |
+<<<<<<< Updated upstream
 | Total de schemas | 31 antes → **32** depois (o único acrescentado é o da validação). > **Nota de revisão:** hoje há **34** — o SDD de unicidade acrescentou, depois desta validação, o descartável `merenda_pnae_homolog_2025_unicidade` (16:30) e há um schema vazio `$iso` (0 tabelas, origem não atribuída). O ativo `merenda_pnae` continua **inexistente**. |
+=======
+| Total de schemas | 31 antes → **32** depois (o único acrescentado é o da validação) |
+>>>>>>> Stashed changes
 | Registro de escrita nesta validação | criar 1 schema; `DROP INDEX`/`CREATE UNIQUE INDEX` na tabela do schema isolado; `DELETE` de 1 linha em `_prisma_migrations` **do isolado**; criar/restaurar/dropar um schema temporário de rollback |
 
 Todas as verificações são `SELECT`/`SHOW`. As únicas escritas são as listadas acima e acontecem exclusivamente no(s) schema(s) descartável(is).
@@ -227,7 +231,11 @@ Guarda fail-closed: 7 cenários (1 liberação + 6 bloqueios) — tabela em `INC
 | `merenda_pnae_homolog_2025_validacao` | **mantido** como evidência: índice antigo restaurado, sem a linha da migration (32), 6 chamadas, 84 tabelas. Descartável a qualquer momento. |
 | `merenda_pnae_homolog_2025_rollback` | **removido** (`DROP DATABASE` após a verificação) |
 | `merenda_pnae` (ativo) | **inexistente** neste servidor — intocado |
+<<<<<<< Updated upstream
 | Demais schemas da época (31) | intocados (apenas `SELECT`). Posteriores a esta validação: `merenda_pnae_homolog_2025_unicidade` (criado pelo SDD de unicidade, não por esta validação) e `$iso` (vazio, não atribuído) — nenhum dos dois é o ativo. |
+=======
+| Demais 31 schemas | intocados (apenas `SELECT`) |
+>>>>>>> Stashed changes
 | Repositório | 3 arquivos de documentação novos + `apps/backend/scripts/guardiar-migracao.js` novo + ajustes em `apps/backend/package.json` e `iniciar-sistema.bat`; **nada commitado** |
 | Scripts de apoio da validação | `%TEMP%\opencode\*.sql`, `analisar-dump.js`, `migration_indevida.sql`, `backup_isolado_antes_recuperacao.sql` |
 

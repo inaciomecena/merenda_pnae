@@ -22,9 +22,14 @@ Nenhuma intervenção foi feita (nem poderia ser feita) no banco ativo nesta má
 ## 2. Escopo e regras desta investigação
 
 1. Somente leitura no banco ativo: apenas `SELECT`/`SHOW`. Proibido: DDL/DML, `prisma migrate deploy`, edição de `_prisma_migrations`, restauração de dump **sobre o ativo**.
+<<<<<<< Updated upstream
 2. Nenhum branch, commit ou worktree foi criado por esta investigação.
    > **Correção de estado (2026-10-13 15:10:17, reflog `HEAD@{…}`):** o *checkout* foi movido por um **`git pull --ff`** (fast-forward `4fb1656` → `f61e6b4`), executado nesta máquina por via externa a este diagnóstico. Hoje **`HEAD = f61e6b4 = origin/main`** (`git status -sb` → `## main...origin/main`, sem divergência). Isso **não altera** a cronologia do incidente (§3), mas invalida a redação original desta seção, que afirmava `HEAD = 4fb1656` "7 commits atrás de `origin/main`". Corrigido nesta revisão.
 3. Conteúdo de `origin/main` lido via `git show origin/main:<caminho>` — nada foi *checkoutado*. A partir de 15:10:17 árvore local e `origin/main` são o mesmo commit, o que torna essas comparações triviais (§5.1).
+=======
+2. Nenhum branch, commit ou worktree; a árvore de trabalho não foi movida (`HEAD = 4fb1656`, 7 commits atrás de `origin/main`).
+3. Conteúdo de `origin/main` lido via `git show origin/main:<caminho>` — nada foi *checkoutado*.
+>>>>>>> Stashed changes
 4. Nada foi declarado resolvido; nenhuma escrita em produção; nenhuma retomada da importação histórica.
 
 ---
@@ -40,8 +45,12 @@ Nenhuma intervenção foi feita (nem poderia ser feita) no banco ativo nesta má
 | 2026-10-12 22:06:24 / 22:07:29 / 22:08:51 | Três `mysqldump` do **banco ativo** (`-- Dump completed on …`; os três arquivos são idênticos, divergindo apenas nessa linha) | cabeçalhos + comparação linha a linha dos dumps |
 | 2026-10-12 22:11:46 | Commit `10b241e` publica `preparar-banco-homolog.js`, `banco-homolog-preparado.json` e os dumps | `git log` |
 | 2026-10-13 05:43:12 | Commit `f61e6b4` publica `scripts/diagnostico-incidente.js` (script de apuração — **nenhuma saída dele foi versionada**) | `git log --stat` |
+<<<<<<< Updated upstream
 | 2026-10-13 15:10:15 | `git fetch origin` nesta máquina (`.git/FETCH_HEAD` — timestamp do arquivo) | git |
 | 2026-10-13 15:10:17 | `git pull --ff` move o `HEAD` local de `4fb1656` para `f61e6b4` (= `origin/main`) — **depois** dos eventos do incidente; não interfere na sua cronologia | reflog |
+=======
+| 2026-10-13 09:33:35 | `git fetch origin` nesta máquina (`.git/FETCH_HEAD`) | git |
+>>>>>>> Stashed changes
 
 Consequência temporal importante: **a degradação já existia no banco ativo ~52 minutos antes** de o roteiro de homologação isolada ser executado (`preparar-banco-homolog.js`, 22:06–22:11). Ou seja: o roteiro isolado **não** foi a causa — a causa foi um `prisma migrate deploy` disparado logo após o commit da migration, com `DATABASE_URL` apontando para o ativo.
 
@@ -83,8 +92,11 @@ Contexto de produto: a troca de índice era, de fato, **uma proposta deliberada*
 
 ⇒ O dump é um retrato do **banco ativo `merenda_pnae`** em 2026-10-12 22:06–22:08 (UTC-4).
 
+<<<<<<< Updated upstream
 > **Nota de revisão (2026-10-13):** desde 15:10:17 a árvore local está em `f61e6b4 = origin/main`, de modo que a comparação "arquivo local × `origin/main`" citada acima passou a ser trivial. A prova de identidade continua válida pelos **bytes** (2.882.183 originais ↔ 2.878.704 normalizados ↔ SHA-256 do blob) e pela cadeia de proveniência (`banco-homolog-preparado.json` + `preparar-banco-homolog.js`), não pela diferença de revisão.
 
+=======
+>>>>>>> Stashed changes
 ### 5.2 O que o dump mostra sobre o incidente
 
 Conteúdo extraído do dump (leitura de arquivo, sem executar SQL nenhum):
@@ -123,6 +135,7 @@ Isso demonstra que (a) o método de cálculo está correto e (b) o arquivo aplic
 ## 6. Verificações executadas nesta máquina (todas somente leitura)
 
 ```
+<<<<<<< Updated upstream
 # 1. Schemas existentes — contagem ATUALIZADA (revisão 2026-10-13)
 mysql -e "SELECT COUNT(*) FROM information_schema.SCHEMATA"   → 34   (31 na apuração original)
 # Os 3 acrescentados DEPOIS da apuração, todos descartáveis e NÃO sendo o ativo:
@@ -131,6 +144,10 @@ mysql -e "SELECT COUNT(*) FROM information_schema.SCHEMATA"   → 34   (31 na ap
 #   $iso                                 — schema VAZIO (0 tabelas), artefato não atribuído;
 #                                          origem a confirmar pelo responsável antes de removê-lo
 # A lista da apuração original (31, sem nenhum "merenda*"):
+=======
+# 1. Schemas existentes (31 — nenhum "merenda*")
+mysql -e "SELECT COUNT(*) FROM information_schema.SCHEMATA"        → 31
+>>>>>>> Stashed changes
 mysql -e "SELECT GROUP_CONCAT(...) FROM information_schema.SCHEMATA"
       → agape, agape_hml_35b, agricultura_municipal, apicaf, appantigo, bolicho,
         inaciomecena_sigseaf, information_schema, marketplace, mysql, performance_schema,
@@ -204,6 +221,7 @@ SELECT SUM(dreId IS NULL) AS sem_dre, COUNT(*) AS total FROM pnae_chamadas_publi
 -- 7.6 Volume de migrations e tabelas (contexto)
 SELECT COUNT(*) FROM _prisma_migrations;
 SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = 'merenda_pnae';
+<<<<<<< Updated upstream
 
 -- 7.7 Alterações legítimas POSTERIORES ao backup (atividade "o que foi escrito depois do retrato")
 -- O retrato de referência terminou em 2026-10-12 22:06:24 local (UTC-4) = 2026-10-13 02:06:24 UTC.
@@ -227,6 +245,10 @@ ORDER BY started_at;
 
 > A execução de 7.7 e 7.8 **no host do ativo** é pré-condição da §0 nº 4 do `PLANO_RECUPERACAO_INDICES.md`: se houver escrita pós-backup, o backup de 2026-10-12 **não** serve como canal de rollback e um backup novo (§2 do plano) torna-se obrigatório.
 
+=======
+```
+
+>>>>>>> Stashed changes
 Não executar aqui: `prisma migrate deploy|dev|reset|db push`, `DELETE/UPDATE` em `_prisma_migrations`, qualquer DDL, restauração de dump sobre o ativo.
 
 ---
