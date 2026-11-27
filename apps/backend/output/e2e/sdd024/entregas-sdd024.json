@@ -1,0 +1,87 @@
+[
+  {
+    "contrato": "100463a0-ee66-4bcb-8e4e-cd4676502629",
+    "numero": "CH-CP-014/2026-5b8ba027",
+    "erro": "POST /entregas/1749216f-7633-436d-9635-568b6a9bf89f/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "ce95c9d1-f344-4526-9206-8ffc0209b5ed",
+    "numero": "CH-CP-013/2026-c02eba37",
+    "erro": "POST /entregas/1ff9501a-a89a-42f1-b9cc-e22dc5987a32/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "c0268842-d8ef-460b-9e13-a60e0293acdf",
+    "numero": "CH-CP-012/2026-c02eba37",
+    "erro": "POST /entregas/58d6dfa8-9e9e-47f5-b7f5-94e3b78c8588/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "7e3cc16c-7f08-4f6a-91e0-bad570298c40",
+    "numero": "CH-CP-011/2026-af354036",
+    "erro": "POST /entregas/ce27ea09-4f28-4ac0-af3e-b5f6b2bcf85e/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "4b962839-ada5-40c4-b7dd-ff0fef5010a6",
+    "numero": "CH-CP-010/2026-7e494153",
+    "erro": "POST /entregas/b31401c8-8fcc-4644-bbbd-b0f11adeb19d/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "c58a95b1-771f-4383-8de5-4f4a8b7aaf4c",
+    "numero": "CH-CP-009/2026-2f43caa3",
+    "erro": "POST /entregas/f4de5f7c-51d2-4381-8a12-3a3e4fed5bb5/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "56cecb98-886f-48dc-88d4-c52b00d939f2",
+    "numero": "CH-CP-008/2026-bc1c6b6a",
+    "erro": "POST /entregas/a8111693-c8af-412c-9ca7-b525de20d363/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "c1116ca2-a951-451b-9837-faf9f868a24b",
+    "numero": "CH-CP-007/2026-635f7f7a",
+    "erro": "POST /entregas/ebd53e31-6cf3-4cb5-a771-0a4b8077bbee/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "38726109-0fbb-4e0a-ac42-0da7097f3b2c",
+    "numero": "CH-CP-006/2026-50678a15",
+    "erro": "POST /entregas/6a5aeeef-16a6-4e09-87b9-b2631ea96346/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "5ca081e8-1d43-439a-928d-1dee0d0f22e9",
+    "numero": "CH-CP-005/2026-e3114f86",
+    "erro": "POST /entregas/8e863465-3f25-46df-8283-9da1a263e244/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "6333ec97-a1ad-45fd-bb69-7d62f872384b",
+    "numero": "CH-CP-004/2026-850110c8",
+    "erro": "POST /entregas/4b13b033-62fe-42d5-b197-58dd43e4fb1d/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "30a7d3da-c519-480c-bbf0-7727f7e7edc4",
+    "numero": "CH-CP-003/2026-f29c0b6b",
+    "erro": "POST /entregas/07ed81a9-9a40-4785-81f6-93ae72c6953a/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "3ece39a8-0acf-41aa-b8a2-5786c7548105",
+    "numero": "CH-CP-002/2026-f1e85294",
+    "erro": "POST /entregas/c5a87aa9-5262-47ca-b1d3-927a0e312bec/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "9583b1cc-3de9-440a-aca7-a80eeb70b303",
+    "numero": "CH-CP-001/2026-f1e85294",
+    "erro": "POST /entregas/71555265-95e3-45db-8d25-1250c7a336c0/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "cc82f90e-db56-46ea-825d-80c6d8339d18",
+    "numero": "CH-E2E-1791828254497-b3968c0e",
+    "erro": "POST /entregas/e53a8fec-3b28-48fa-bd7f-6396842a7a73/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "697f612e-f8cd-4190-916d-7c37ac166bdf",
+    "numero": "CH-E2E-1791828234243-b3968c0e",
+    "erro": "POST /entregas/3903e48a-d93e-4eea-9df7-147b394efb7d/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  },
+  {
+    "contrato": "e493732e-03f4-4b38-9c6d-50dc5c287c58",
+    "numero": "CH-E2E-1791822084491-b3968c0e",
+    "erro": "POST /entregas/172b0149-2d75-424e-b7a6-ec7769dfc299/conferir: \"Transição inválida de REGISTRADA para CONFERIDA.\""
+  }
+]

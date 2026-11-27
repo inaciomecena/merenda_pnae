@@ -1,0 +1,87 @@
+[
+  {
+    "nf": "fa23e46f-50b6-4b87-9d9f-930a84d4578f",
+    "numero": "NF-SDD024-00620265",
+    "erro": "POST /notas-fiscais/fa23e46f-50b6-4b87-9d9f-930a84d4578f/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "e9f09c74-f703-4b28-977b-edfd7d5a8524",
+    "numero": "NF-SDD024-00420268",
+    "erro": "POST /notas-fiscais/e9f09c74-f703-4b28-977b-edfd7d5a8524/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "e4f8a2cd-60e0-48fc-8a56-63b421918691",
+    "numero": "NF-SDD024-01220260",
+    "erro": "POST /notas-fiscais/e4f8a2cd-60e0-48fc-8a56-63b421918691/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "d3e978cb-faea-4519-8cc8-7229a5ac1573",
+    "numero": "NF-SDD024-00820261",
+    "erro": "POST /notas-fiscais/d3e978cb-faea-4519-8cc8-7229a5ac1573/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "d2bb8bfd-3eeb-40c5-bfd2-34177df1848d",
+    "numero": "NF-SDD024-00220261",
+    "erro": "POST /notas-fiscais/d2bb8bfd-3eeb-40c5-bfd2-34177df1848d/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "c3649cee-2c4d-4af4-8e24-207ed4374c00",
+    "numero": "NF-SDD024-21791822",
+    "erro": "POST /notas-fiscais/c3649cee-2c4d-4af4-8e24-207ed4374c00/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "aa362b45-dc9c-4cc3-905d-2dfb4def2751",
+    "numero": "NF-SDD024-01320260",
+    "erro": "POST /notas-fiscais/aa362b45-dc9c-4cc3-905d-2dfb4def2751/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "89703960-62cb-4138-947d-29871ae8404c",
+    "numero": "NF-SDD024-01420265",
+    "erro": "POST /notas-fiscais/89703960-62cb-4138-947d-29871ae8404c/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "764ba9b0-656e-4d33-94c5-0e37cf08dff8",
+    "numero": "NF-SDD024-00920262",
+    "erro": "POST /notas-fiscais/764ba9b0-656e-4d33-94c5-0e37cf08dff8/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "7510a152-02dc-457b-8a61-6e95009e806a",
+    "numero": "NF-SDD024-00520263",
+    "erro": "POST /notas-fiscais/7510a152-02dc-457b-8a61-6e95009e806a/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "66367fe3-20f7-453e-9bbe-e9e0f3c9a1f5",
+    "numero": "NF-SDD024-01020267",
+    "erro": "POST /notas-fiscais/66367fe3-20f7-453e-9bbe-e9e0f3c9a1f5/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "5599d1b0-5240-4691-b94c-3782fa05c545",
+    "numero": "NF-SDD024-00720266",
+    "erro": "POST /notas-fiscais/5599d1b0-5240-4691-b94c-3782fa05c545/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "50c4a16b-500f-4bba-9872-e13045ff97b3",
+    "numero": "NF-SDD024-00320262",
+    "erro": "POST /notas-fiscais/50c4a16b-500f-4bba-9872-e13045ff97b3/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "4e1f5298-412a-4c41-b03d-e4704b001587",
+    "numero": "NF-SDD024-01120263",
+    "erro": "POST /notas-fiscais/4e1f5298-412a-4c41-b03d-e4704b001587/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "4d38e6cd-4440-418e-b126-4cd415ebfb41",
+    "numero": "NF-SDD024-00120261",
+    "erro": "POST /notas-fiscais/4d38e6cd-4440-418e-b126-4cd415ebfb41/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "4a7cb6fa-e908-4870-b0ff-aa7b7544b60a",
+    "numero": "NF-SDD024-21791828",
+    "erro": "POST /notas-fiscais/4a7cb6fa-e908-4870-b0ff-aa7b7544b60a/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  },
+  {
+    "nf": "079b9a32-9845-462d-a814-0bcb569a3739",
+    "numero": "NF-SDD024-21791828",
+    "erro": "POST /notas-fiscais/079b9a32-9845-462d-a814-0bcb569a3739/conferencia: \"Resolva as divergências da conciliação antes de aprovar.\""
+  }
+]
